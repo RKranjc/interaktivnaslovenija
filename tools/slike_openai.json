@@ -1,5 +1,5 @@
 {
-  "opis": "Lačne živali: lipicanec jé (prozorno ozadje)",
+  "opis": "Vedno višje: znamenitosti in Zlatorog plezalec",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -10,152 +10,67 @@
     "s/zival_jez.webp",
     "zlogi/slike/jabolko.png"
   ],
-  "mapa": "igre/mat1/slike",
+  "mapa": "igre/visje/slike",
   "znova": false,
-  "popravi": [
-    "lipicanec_je"
-  ],
+  "popravi": [],
   "slike": [
     {
-      "ime": "kosara",
-      "prompt": "an empty woven wicker basket with a handle, seen slightly from above"
+      "ime": "kip_svobode",
+      "prompt": "the Statue of Liberty in New York on its stone pedestal, green copper colour, holding the torch up, full height, front view"
     },
     {
-      "ime": "cesnja",
-      "prompt": "exactly ONE single red cherry with its stem and one small green leaf (only one cherry, not a pair)"
+      "ime": "piramida",
+      "prompt": "the Great Pyramid of Giza, a big sand-coloured stone pyramid with visible stone steps, front view"
     },
     {
-      "ime": "sliva",
-      "prompt": "one purple-blue plum with a short stem and a small leaf"
+      "ime": "eifflov_stolp",
+      "prompt": "the Eiffel Tower in Paris, full height, brown iron lattice, front view"
     },
     {
-      "ime": "metulj",
-      "prompt": "a cute yellow and orange butterfly with open wings, seen from the front"
+      "ime": "smarna_gora",
+      "prompt": "Šmarna gora, a green forested rounded hill near Ljubljana with a small white pilgrimage church with a red roof and a bell tower on its top"
     },
     {
-      "ime": "polz",
-      "prompt": "a cute smiling garden snail with a brown spiral shell, side view"
+      "ime": "neboticnik",
+      "prompt": "a very tall, slim, silvery glass skyscraper with stepped sections getting narrower towards a needle-like top, like the tallest building in the world, full height"
     },
     {
-      "ime": "goba",
-      "prompt": "a cute porcini mushroom (jurček) with a brown cap and thick white stem"
+      "ime": "triglav",
+      "prompt": "Mount Triglav in the Julian Alps: a big grey rocky three-headed mountain with snow patches and a tiny cylindrical metal shelter tower (Aljažev stolp) on the very top"
     },
     {
-      "ime": "travnik",
-      "ozadje": true,
-      "prompt": "a wide sunny green meadow in the Slovenian Alpine foothills seen from a child's eye level: soft rolling green hills, a few distant blue-grey mountains with snowy tops, a light blue sky with two or three soft clouds, a few tiny wildflowers. The lower two thirds of the picture is open, mostly flat, light green grass with very little detail (an empty play area for game objects). No trees in the foreground, no animals, no people, no buildings, no text."
+      "ime": "mont_blanc",
+      "prompt": "Mont Blanc, a huge rounded mountain completely covered with white snow and glaciers, with rocky dark spots"
     },
     {
-      "ime": "drevo",
-      "prompt": "a big friendly apple tree with a thick brown trunk, a few roots and a large round lush green crown, WITHOUT any fruit on it, front view"
+      "ime": "kilimandzaro",
+      "prompt": "Mount Kilimanjaro: a wide flat-topped volcano with a white snowy top and green-brown slopes, a few acacia trees at the bottom"
     },
     {
-      "ime": "lesnik",
-      "prompt": "one single hazelnut in its leafy green husk"
+      "ime": "everest",
+      "prompt": "Mount Everest: the highest, very steep and pointy rocky mountain peak with snow, with a little snow plume blowing from the top"
     },
     {
-      "ime": "korenje",
-      "prompt": "one single orange carrot with a green leafy top"
+      "ime": "letalo",
+      "prompt": "a friendly white passenger airplane flying, side view, facing right, small round windows"
     },
     {
-      "ime": "kostanj",
-      "prompt": "one single shiny brown sweet chestnut"
+      "ime": "raketa",
+      "prompt": "a friendly red and white space rocket flying up with a small orange flame, vertical"
     },
     {
-      "ime": "zlato_jabolko",
-      "prompt": "one single shiny golden apple with a small green leaf and a little sparkle star"
+      "ime": "luna",
+      "prompt": "the full Moon, a big round light-grey ball with craters"
     },
     {
-      "ime": "skleda",
-      "prompt": "an empty round wooden bowl, seen slightly from above, wide and shallow"
+      "ime": "zlatorog_pleza",
+      "lik": "igre/mat1/slike/zlatorog.webp",
+      "prompt": "the same white chamois with golden horns, now climbing upwards: body tilted up, front legs reaching up as if jumping up a rock, determined happy face, seen from the side"
     },
     {
-      "ime": "zlatorog",
-      "prompt": "Zlatorog, the legendary white chamois of the Julian Alps from Slovenian folklore: a white chamois (mountain goat) with shining GOLDEN curved horns, standing on all four legs, full body side view facing left, friendly face. The whole animal including the full horns must be completely inside the image with empty space above the horns."
-    },
-    {
-      "ime": "storz",
-      "prompt": "one single brown spruce pine cone"
-    },
-    {
-      "ime": "medved_je",
-      "lik": "s/zival_medved.webp",
-      "prompt": "the same bear, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "medved_vesel",
-      "lik": "s/zival_medved.webp",
-      "prompt": "the same bear, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "jez_je",
-      "lik": "s/zival_jez.webp",
-      "prompt": "the same hedgehog, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "jez_vesel",
-      "lik": "s/zival_jez.webp",
-      "prompt": "the same hedgehog, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "polh_je",
-      "lik": "s/zival_polh.webp",
-      "prompt": "the same edible dormouse, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "polh_vesel",
-      "lik": "s/zival_polh.webp",
-      "prompt": "the same edible dormouse, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "svizec_je",
-      "lik": "s/zival_svizec.webp",
-      "prompt": "the same alpine marmot, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "svizec_vesel",
-      "lik": "s/zival_svizec.webp",
-      "prompt": "the same alpine marmot, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "vidra_je",
-      "lik": "s/zival_vidra.webp",
-      "prompt": "the same otter, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "vidra_vesel",
-      "lik": "s/zival_vidra.webp",
-      "prompt": "the same otter, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "lipicanec_je",
-      "lik": "s/zival_lipicanec.webp",
-      "prompt": "the same white Lipizzaner pony, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "lipicanec_vesel",
-      "lik": "s/zival_lipicanec.webp",
-      "prompt": "the same white Lipizzaner pony, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "jelen_je",
-      "lik": "s/zival_jelen.webp",
-      "prompt": "the same red deer stag, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "jelen_vesel",
-      "lik": "s/zival_jelen.webp",
-      "prompt": "the same red deer stag, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
-    },
-    {
-      "ime": "prasic_je",
-      "lik": "s/zival_prasic.webp",
-      "prompt": "the same wild boar, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
-    },
-    {
-      "ime": "prasic_vesel",
-      "lik": "s/zival_prasic.webp",
-      "prompt": "the same wild boar, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+      "ime": "zlatorog_vrh",
+      "lik": "igre/mat1/slike/zlatorog.webp",
+      "prompt": "the same white chamois with golden horns, now standing proudly on its hind legs, cheering, holding a small red-white-blue flag with one front leg, big smile"
     }
   ]
 }
