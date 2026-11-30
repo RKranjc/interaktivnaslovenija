@@ -219,8 +219,11 @@ for mapa in sys.argv[1:]:
     ref = glas.get('f0') or REF_F0
     todo = [p for p in fraze if not (os.path.exists(f"{mapa}/zvok/{p['k']}.mp3") and posneto.get(p['k']) == p['t'])]
     print(f'{mapa}: {len(todo)} stavkov za snemanje', flush=True)
-    for i in range(0, len(todo), KOS):
-        kos = todo[i:i + KOS]
+    kosi, i = [], 0
+    while i < len(todo):  # kratke besede v manjših kosih (model jih sicer izgovori skupaj, brez premorov)
+        n = 6 if sum(len(p['t']) for p in todo[i:i + KOS]) / len(todo[i:i + KOS]) < 12 else KOS
+        kosi.append(todo[i:i + n]); i += n
+    for kos in kosi:
         h = record_kos(kos, mapa, ref)
         if h is None:  # kosa ni šlo razrezati – posnami posamič
             for p in kos:
