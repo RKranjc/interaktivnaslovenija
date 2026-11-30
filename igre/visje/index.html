@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vedno višje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Vedno višje – 1. razred: Zlatorog pleza vedno višje, vsaka rešena naloga je korak navzgor.
+   Slog kot Lačne živali in Zlogolov: naslikane sličice, barvice, rjave obrobe. */
+:root{color-scheme:light;--card:#fbf3e1;--line:#5b3a22;--ink:#4a2f1c;--ochre:#e2a93b;--brick:#c4583a;--sage:#8fa86a;--sky:#7d9bb5;--soft:#5b3a2240;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+ --hand:"Patrick Hand","Comic Sans MS",cursive;--print:Andika,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:400 21px/1.3 var(--hand);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:var(--noise),#f3e9d2}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible{outline:3px dashed var(--brick);outline-offset:4px}
+svg.i{width:60%;height:60%;fill:none;stroke:var(--line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp{position:relative;isolation:isolate;color:#4a2f1c}
+.pp::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--noise),var(--bg,var(--card));border:3px solid var(--line);box-shadow:3px 5px 0 var(--soft)}
+.ibtn,.opt,.pill,.tile{border-radius:16px 22px 15px 20px/20px 15px 22px 16px}
+.screen{position:fixed;inset:0;display:none}
+.screen.on{display:flex}
+.pill{min-height:60px;padding:0 28px;font:700 28px var(--print);--bg:var(--ochre);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.pill.alt{--bg:var(--card)}.pill:active,.ibtn:active,.opt:active{transform:translateY(3px)}
+.ibtn{width:54px;height:54px;flex:none;display:grid;place-items:center}.ibtn.off svg.i{opacity:.35}
+
+/* ---------- nebo (barva se spreminja z višino) ---------- */
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--s1,#9ccff0),var(--s2,#e6f5ff));transition:background 1.2s}
+.sky.space{--s1:#070b24;--s2:#1c2457}
+.sky.space::before{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 33% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 51% 28%,#fff,transparent),radial-gradient(2px 2px at 74% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 54%,#fff,transparent),radial-gradient(2px 2px at 22% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 78%,#fff,transparent),radial-gradient(2px 2px at 92% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 52%,#fff,transparent);animation:twinkle 3s infinite}
+@keyframes twinkle{50%{opacity:.6}}
+.cloud{position:absolute;width:160px;height:50px;border-radius:50px;background:#fff;opacity:.85;filter:blur(1px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:70px;height:70px;left:22px;top:-32px}.cloud::after{width:56px;height:56px;left:78px;top:-22px}
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(110vw)}}
+.ground{position:absolute;left:-5%;right:-5%;bottom:0;height:12%;border-radius:50% 50% 0 0/40% 40% 0 0;background:var(--g,#8fa86a)}
+
+/* ---------- domov ---------- */
+#home{flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+#home h1{margin:0;padding:0 56px;font:700 clamp(34px,9.5vw,96px)/1 var(--print);color:var(--ochre);-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:3px 5px 0 var(--soft);position:relative;z-index:2}
+#home h1 span{color:var(--brick)}
+.homebox{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
+.homezr{height:clamp(140px,28vh,260px);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.where{font-size:clamp(22px,4vw,30px);background:#fbf3e1d9;border-radius:16px;padding:4px 18px}
+.where b{font-family:var(--print)}
+.musbtn{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:5}
+
+/* ---------- igra ---------- */
+#game.on{display:grid;grid-template-columns:42% 58%}
+@media (orientation:portrait){#game.on{grid-template-columns:1fr;grid-template-rows:40% 60%}}
+#scene{position:relative}
+.lm{position:absolute;left:46%;bottom:7%;translate:-50% 0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity 1s;filter:drop-shadow(4px 6px 0 #3a281830)}
+.lm.leave{transform:translateY(120%);opacity:0}.lm.come{animation:comein 1.1s cubic-bezier(.3,1.1,.5,1) backwards}
+@keyframes comein{from{transform:translateY(-120%);opacity:0}}
+.zr{position:absolute;z-index:3;translate:-50% 0;transition:left .7s cubic-bezier(.4,1.4,.5,1),bottom .7s cubic-bezier(.4,1.4,.5,1);filter:drop-shadow(3px 5px 0 #3a281840)}
+.zr.jump{animation:jump .7s}
+@keyframes jump{30%{transform:translateY(-18px) rotate(-6deg)}}
+.altm{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;z-index:4;padding:4px 14px;border-radius:14px;font:700 clamp(26px,4.2vw,40px)/1.1 var(--print);--bg:#fffbeb}
+.altm small{display:block;font:400 17px var(--hand)}
+.meter{position:absolute;right:10px;top:12%;bottom:8%;width:46px;z-index:4;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:center}
+.meter::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;translate:-50% 0;border-radius:3px;background:#fbf3e1aa;border:2px solid #5b3a2266}
+.meter i{position:relative;width:30px;height:30px;border-radius:50%;background:#fbf3e1;border:2.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.meter i img{width:90%;height:90%;object-fit:contain}
+.meter i.done{background:var(--ochre)}.meter i.now{width:40px;height:40px;box-shadow:0 0 0 4px #ffd76a}
+.meter i.lock img{filter:grayscale(1) opacity(.45)}
+#side{display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px 12px;gap:10px;min-height:0}
+.bar{display:flex;align-items:center;gap:10px;flex:none}
+.steps{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.steps i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);background:var(--card)}
+.steps i.done{background:var(--ochre)}.steps i.half{background:linear-gradient(90deg,var(--ochre) 50%,var(--card) 50%)}
+.card{flex:1;min-height:0;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.q{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:0}
+.ans{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,18px);flex-wrap:wrap}
+.opt{display:grid;place-items:center;font:700 clamp(40px,6vw,60px)/1 var(--print);min-width:clamp(78px,11vw,110px);min-height:clamp(78px,11vw,110px);padding:6px;animation:popin .35s backwards}
+.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.18s}
+.opt img{width:clamp(80px,min(13vw,16vh),140px);height:clamp(80px,min(13vw,16vh),140px);object-fit:contain;pointer-events:none}
+.opt.no{animation:shake .4s;opacity:.4}.opt.ok{--bg:#dfe8cc}.opt.hint{animation:hop 1s infinite;--bg:#fde9b8}
+@keyframes popin{from{scale:0}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-12px)}}
+.big{font:700 clamp(60px,10vw,110px)/1 var(--print)}
+.tile{display:grid;place-items:center;min-width:1.3em;padding:0 .15em;--bg:#fffbeb}
+.word{font:700 clamp(46px,8vw,84px)/1 var(--print);letter-spacing:.06em}
+.pic{width:clamp(110px,min(20vw,24vh),200px);height:clamp(110px,min(20vw,24vh),200px);object-fit:contain;filter:drop-shadow(3px 5px 0 #3a281830)}
+.pic.shadow{filter:brightness(0) opacity(.8)}
+.pic.say{cursor:pointer}
+.dots{display:inline-grid;gap:6px;padding:10px;border-radius:14px;background:#fffbeb;border:3px solid var(--line)}
+.dots.d3{grid-template-columns:repeat(3,var(--d))}.dots.d5{grid-template-columns:repeat(5,var(--d))}
+.dots i{width:var(--d);height:var(--d);border-radius:50%}
+.dots i.on{background:var(--c,var(--brick));box-shadow:inset -3px -3px 0 #0002}
+.dots.frame i{border:2px dashed #5b3a2244}.dots.frame i.on{border:0}
+.pick{cursor:pointer;border-radius:18px;padding:8px;transition:transform .15s}
+.pick:active{transform:scale(.95)}.pick.no{animation:shake .4s;opacity:.45}.pick.hint{animation:hop 1s infinite;outline:4px dashed var(--ochre)}.pick.ok{outline:4px solid var(--sage)}
+.op{font:700 clamp(44px,7vw,70px)/1 var(--print)}
+.num{font:700 clamp(40px,6.5vw,64px)/1 var(--print)}
+.slot{display:grid;place-items:center;font:700 clamp(40px,6.5vw,64px)/1 var(--print);width:1.5em;height:1.5em;border:4px dashed var(--line);border-radius:14px;background:#fffbeb}
+.mem{display:grid;gap:10px}
+.mc{width:var(--m);height:var(--m);border-radius:14px;perspective:600px;cursor:pointer}
+.mc>div{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up>div,.mc.found>div{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:14px;border:3px solid var(--line);backface-visibility:hidden;display:grid;place-items:center}
+.mc .b{background:var(--noise),repeating-linear-gradient(45deg,#e2a93b,#e2a93b 10px,#eab95a 10px,#eab95a 20px)}
+.mc .f{background:#fffbeb;transform:rotateY(180deg)}.mc .f img{width:82%;height:82%;object-fit:contain}
+.mc.found .f{background:#dfe8cc}
+.cover{width:var(--m);height:var(--m);border-radius:14px;border:3px solid var(--line);background:var(--noise),repeating-linear-gradient(45deg,#e2a93b,#e2a93b 10px,#eab95a 10px,#eab95a 20px);display:grid;place-items:center}
+.shp{width:clamp(56px,8vw,84px);height:clamp(56px,8vw,84px)}
+.claps{display:flex;gap:2px}.claps svg{width:26px;height:26px}
+/* vrh */
+.over{position:fixed;inset:0;background:#3a28184d;display:none;place-items:center;z-index:20;padding:16px}
+.over.on{display:grid}
+.box{border-radius:28px;padding:22px 26px;text-align:center;width:min(460px,100%);rotate:-1deg}
+.box h2{margin:0;font:700 50px/1 var(--print);color:var(--brick);-webkit-text-stroke:2px var(--line);paint-order:stroke fill}
+.box img{height:min(32vh,220px);margin:8px 0}
+.box .h{font:700 34px var(--print);margin:0}
+.box .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.conf{position:fixed;top:-20px;width:14px;height:16px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards;border-radius:40% 60% 45% 55%}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.opt.hint,.pick.hint,.homezr,.cloud{animation:none}}
+@media (max-width:520px){.opt{min-width:68px;min-height:68px}.claps svg{width:18px;height:18px}.ibtn{width:46px;height:46px}.steps i{width:14px;height:14px}.meter{width:36px}.meter i{width:24px;height:24px}.meter i.now{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.6 7.4M6 10v9.6h4.5v-5.4h3v5.4H18V10"/></symbol>
+ <symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9.2h3.6L12.5 5v14l-4.9-4.2H4z"/><path d="M15.6 9.2c1.3 1.6 1.3 4 0 5.6M18.3 6.6c2.7 3 2.7 7.8 0 10.8"/></symbol>
+ <symbol id="i-mus" viewBox="0 0 24 24"><path d="M9 17.5V5.6l10-2.1v11.8"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1"/><ellipse cx="16.6" cy="15.4" rx="2.6" ry="2.1"/><path d="M9 9.2l10-2.1"/></symbol>
+ <symbol id="i-clap" viewBox="0 0 24 24"><path d="M7 13.5 4.6 11a1.4 1.4 0 0 1 2-2l3.6 3.6M9 10.5l-3-3a1.4 1.4 0 0 1 2-2l4.6 4.6M11 8.2 9.6 6.8a1.4 1.4 0 0 1 2-2l5.2 5.2c2 2 2 5.2 0 7.2l-.6.6c-2 2-5.2 2-7.2 0L5.6 14.4a1.4 1.4 0 0 1 2-2"/><path d="M16.5 3.5l.7-1.6M19.4 5.2l1.5-.9M20.3 8.4l1.7.1"/></symbol>
+</svg>
+
+<button class="ibtn pp musbtn" id="mus" aria-label="Glasba"><svg class="i"><use href="#i-mus"/></svg></button>
+
+<section class="screen on sky" id="home">
+ <div class="cloud" style="top:12%;animation-duration:38s"></div><div class="cloud" style="top:30%;animation-duration:52s;animation-delay:-20s"></div>
+ <div class="ground"></div>
+ <h1>VEDNO <span>VIŠJE</span></h1>
+ <div class="homebox">
+  <img class="homezr" src="slike/zlatorog_pleza.webp" alt="Zlatorog" onerror="this.src='../mat1/slike/zlatorog.webp'">
+  <p class="where" id="where"></p>
+  <button class="pill pp" id="go">Plezaj!</button>
+ </div>
+</section>
+
+<section class="screen" id="game">
+ <div id="scene" class="sky">
+  <div class="cloud" style="top:14%;animation-duration:40s"></div><div class="cloud" style="top:44%;animation-duration:58s;animation-delay:-25s;scale:.7"></div>
+  <div class="ground" id="ground"></div>
+  <img class="lm" id="lm" alt="">
+  <img class="zr" id="zr" src="slike/zlatorog_pleza.webp" alt="Zlatorog" onerror="this.onerror=null;this.src='../mat1/slike/zlatorog.webp'">
+  <div class="altm pp" id="alt"></div>
+  <div class="meter" id="meter"></div>
+ </div>
+ <div id="side">
+  <div class="bar">
+   <button class="ibtn pp" id="back" aria-label="Domov"><svg class="i"><use href="#i-home"/></svg></button>
+   <div class="steps" id="steps"></div>
+   <button class="ibtn pp" id="repeat" aria-label="Ponovi navodilo"><svg class="i"><use href="#i-say"/></svg></button>
+   <button class="ibtn pp" id="mus2" aria-label="Glasba"><svg class="i"><use href="#i-mus"/></svg></button>
+  </div>
+  <div class="card pp" id="card"></div>
+ </div>
+</section>
+
+<div class="over" id="over">
+ <div class="box pp">
+  <h2>NA VRHU!</h2>
+  <img id="topimg" alt="">
+  <p class="h" id="toph"></p>
+  <div class="row">
+   <button class="pill pp alt" id="tohome">Domov</button>
+   <button class="pill pp" id="onward">Naprej</button>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.random()*a.length|0];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const DBG=window.__dbg={t:0};
+
+// ---------- znamenitosti: višina vrha v metrih, koliko nalog do vrha, nebo ----------
+const LM=[
+ {k:'hisa',ime:'Hiša',h:10,n:3,img:'../../s/01_kmecka_hisa.webp',sky:0},
+ {k:'drevo',ime:'Drevo',h:30,n:4,img:'../mat1/slike/drevo.webp',sky:0},
+ {k:'kip_svobode',ime:'Kip svobode',h:93,n:5,sky:1},
+ {k:'piramida',ime:'Piramida',h:139,n:5,sky:1},
+ {k:'eifflov_stolp',ime:'Eifflov stolp',h:330,n:5,sky:1},
+ {k:'smarna_gora',ime:'Šmarna gora',h:669,n:5,sky:1},
+ {k:'neboticnik',ime:'Najvišja stavba',h:828,n:5,sky:2},
+ {k:'triglav',ime:'Triglav',h:2864,n:6,sky:3},
+ {k:'mont_blanc',ime:'Mont Blanc',h:4808,n:6,sky:3},
+ {k:'kilimandzaro',ime:'Kilimandžaro',h:5895,n:6,sky:3},
+ {k:'everest',ime:'Mount Everest',h:8849,n:6,sky:3},
+ {k:'letalo',ime:'Letalo',h:11000,n:6,sky:4},
+ {k:'raketa',ime:'Vesolje',h:100000,n:6,sky:5},
+ {k:'luna',ime:'Luna',h:384400000,n:6,sky:5}];
+LM.forEach(l=>l.img=l.img||`slike/${l.k}.webp`);
+const SKY=[['#a9dbf5','#eaf7ff','#8fa86a'],['#8cc6ee','#dff2ff','#8fa86a'],['#78b5e8','#d4ecfb','#9aa58a'],['#5d9fdf','#cfe7fa','#f4f7fb'],['#2f68b8','#8fc0ec',''],['','','']];
+const fmtH=m=>m>=100000?`${Math.round(m/1000).toLocaleString('sl-SI')} km`:`${Math.round(m).toLocaleString('sl-SI')} m`;
+
+// ---------- besede (iz Zlogolova: slika + zlogi) ----------
+const Z='../../zlogi/slike/';
+let WORDS=[];
+const CAT={zival:'zaba muca riba sova koza krava zebra ovca tiger panda zajec metulj pingvin delfin papiga zirafa lisica kamela cebela koala petelin nosorog krokodil kenguru hobotnica gosenica miska raca kaca pikapolonica pajek',
+ hrana:'banana jagoda limona jabolko hruska pomaranca lubenica buca koruza pica torta jajce mleko',
+ vozilo:'avto avtobus kolo ladja traktor raketa helikopter sani',obleka:'hlace kapa klobuk',nebo:'sonce luna zvezda oblak'};
+const catOf={};for(const [c,l] of Object.entries(CAT))for(const w of l.split(' '))catOf[w]=c;
+const first=w=>w.s[0].startsWith('LJ')||w.s[0].startsWith('NJ')?w.s[0].slice(0,2):w.s[0][0];
+const GLASOVI=['A','B','Č','D','G','H','J','K','L','M','N','O','P','R','S','Š','T','U','V','Z','Ž'];
+const CRKE='A B C Č D E F G H I J K L M N O P R S Š T U V Z Ž'.split(' ');
+const PODOBNE={E:'F',F:'E',O:'C',C:'O',M:'N',N:'M',S:'Š',Š:'S',C2:'Č',Č:'C',Z:'Ž',Ž:'Z',P:'R',R:'P',B:'D',D:'B',I:'J',J:'I',U:'V',V:'U'};
+const wimg=w=>Z+w.id+'.png';
+
+// ---------- shranjevanje ----------
+let save={lm:0,pts:0};
+try{save=Object.assign(save,JSON.parse(localStorage.getItem('visje-v1')||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem('visje-v1',JSON.stringify(save))}catch(e){}};
+
+// ---------- zvok: posnetki zvok.mp3 + zvok.json; brez njih slovenski glas brskalnika ----------
+let actx=null,SPR=null,SPRI=null,sprRaw=null,TXT={},seq=0,cur=null,voice=null;
+const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(x=>/^sl/i.test(x.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+fetch('fraze.json').then(r=>r.ok?r.json():[]).then(a=>a.forEach(p=>TXT[p.k]=p.t)).catch(()=>{});
+fetch('besede.json').then(r=>r.json()).then(a=>WORDS=a).catch(()=>{});
+fetch('zvok.json').then(r=>r.ok?r.json():null).then(j=>SPRI=j).catch(()=>{});
+fetch('zvok.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){sprRaw=b;decodeSpr()}}).catch(()=>{});
+function ensureAudio(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)()}
+function decodeSpr(){if(SPR||!sprRaw||!actx)return;const raw=sprRaw;sprRaw=null;try{const p=actx.decodeAudioData(raw,b=>SPR=b,()=>{});p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function stopVoice(){seq++;try{cur&&cur.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function talk(keys){
+ keys=[].concat(keys).filter(Boolean);stopVoice();const my=seq;
+ const tts=k=>new Promise(r=>{if(!voice||!TXT[k])return setTimeout(r,250);try{const u=new SpeechSynthesisUtterance(TXT[k]);u.lang='sl-SI';u.voice=voice;u.rate=.95;u.onend=u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}});
+ const one=k=>new Promise(r=>{decodeSpr();if(!SPR||!SPRI||!SPRI[k])return tts(k).then(r);const [st,du]=SPRI[k],src=actx.createBufferSource();src.buffer=SPR;src.connect(actx.destination);cur=src;src.onended=()=>r();src.start(0,st,du)});
+ return (async()=>{for(const k of keys){if(my!==seq)return false;await one(k)}return my===seq})();
+}
+const say=k=>{talk(k)};
+function sfx(kind){try{ensureAudio();const t=actx.currentTime;
+ const tone=(f,d,at=0,v=.14,type='sine')=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(v,t+at+.01);g.gain.exponentialRampToValueAtTime(.001,t+at+d);o.connect(g).connect(actx.destination);o.start(t+at);o.stop(t+at+d+.05)};
+ if(kind==='up')[523,659,784].forEach((f,i)=>tone(f,.25,i*.08));
+ if(kind==='top')[523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,i*.11,.16,'triangle'));
+ if(kind==='flip')tone(880,.08,0,.08,'square');
+ if(kind==='no')tone(220,.18,0,.1,'triangle');
+}catch(e){}}
+
+// ---------- glasba ----------
+let musicOn=save.music!==false,mEl=null;
+function startMusic(){if(!musicOn)return;try{if(!mEl){mEl=new Audio('../../zlogi/glasba/3.mp3');mEl.loop=true;mEl.volume=.2}mEl.play().catch(()=>{})}catch(e){}}
+function stopMusic(){try{mEl&&mEl.pause()}catch(e){}}
+function musIcons(){for(const id of ['mus','mus2']){$(id).classList.toggle('off',!musicOn);$(id).setAttribute('aria-label',musicOn?'Glasba vklopljena':'Glasba izklopljena')}}
+$('mus').onclick=$('mus2').onclick=()=>{musicOn=!musicOn;save.music=musicOn;store();musicOn?startMusic():stopMusic();musIcons()};musIcons();
+let greeted=false;
+addEventListener('pointerdown',e=>{try{ensureAudio();actx.resume();decodeSpr()}catch(_){}
+ if(!e.target.closest('#mus,#mus2'))startMusic();
+ if(!greeted&&$('home').classList.contains('on')&&!e.target.closest('#go')){greeted=true;say('i-uvod')}});
+
+// ---------- nebo in prizor ----------
+function paintSky(el,i){const s=SKY[LM[i].sky];el.classList.toggle('space',LM[i].sky===5);
+ if(s[0]){el.style.setProperty('--s1',s[0]);el.style.setProperty('--s2',s[1])}else{el.style.removeProperty('--s1');el.style.removeProperty('--s2')}
+ const g=el.querySelector('.ground');if(g){g.style.display=s[2]?'':'none';g.style.setProperty('--g',s[2])}
+ el.querySelectorAll('.cloud').forEach(c=>c.style.display=LM[i].sky>=5?'none':'')}
+const need=()=>LM[save.lm].n*2;           // točke do vrha: prvi poskus 2, s pomočjo 1
+const frac=()=>Math.min(1,save.pts/need());
+const altNow=()=>{const b=save.lm?LM[save.lm-1].h:0;return b+(LM[save.lm].h-b)*frac()};
+function home(){
+ stopVoice();run++;$('over').classList.remove('on');$('game').classList.remove('on');$('home').classList.add('on');$('mus').style.display='';
+ paintSky($('home'),Math.min(save.lm,LM.length-1));
+ if(save.lm>=LM.length){$('where').innerHTML='Zlatorog je prišel <b>do Lune</b>! Kakšna pot!';$('go').textContent='Začni znova';return}
+ const l=LM[save.lm];
+ $('where').innerHTML=save.lm===0&&save.pts===0?'Pomagaj Zlatorogu plezati <b>vedno višje</b>!':`Zlatorog je na višini <b>${fmtH(altNow())}</b><br>Pleza na: <b>${l.ime}</b>`;
+ $('go').textContent=save.lm===0&&save.pts===0?'Plezaj!':'Plezaj naprej!';
+}
+function meter(){$('meter').innerHTML=LM.map((l,i)=>`<i class="${i<save.lm?'done':i===save.lm?'now':'lock'}" title="${l.ime}"><img src="${l.img}" alt=""></i>`).join('')}
+function steps(){const n=LM[save.lm].n,p=save.pts;$('steps').innerHTML=Array.from({length:n},(_,i)=>`<i class="${p>=2*(i+1)?'done':p>=2*i+1?'half':''}"></i>`).join('')}
+function layoutScene(anim){
+ const S=$('scene'),W=S.clientWidth,H=S.clientHeight,l=LM[save.lm],im=$('lm');
+ const lw=Math.min(W*.62,H*.8),lh=H*.8;
+ im.src=l.img;im.alt=l.ime;Object.assign(im.style,{width:px(lw),height:px(lh),objectFit:'contain',objectPosition:'50% 100%'});
+ paintSky(S,save.lm);meter();steps();
+ // Zlatorog: od tal do vrha znamenitosti, desno od sredine, na vrhu na sredini
+ const f=frac(),zw=Math.min(W*.22,H*.2),z=$('zr');
+ const bottom=H*.07+f*(lh*.88);
+ Object.assign(z.style,{width:px(zw),left:px(W*.46+(1-f)*lw*.28),bottom:px(bottom)});
+ $('alt').innerHTML=`${fmtH(altNow())}<small>${l.ime}: ${fmtH(l.h)}</small>`;
+}
+const px=v=>Math.round(v)+'px';
+
+// ---------- izbor nalog: predmeti se izmenjujejo, ista vrsta nikoli dvakrat zapored ----------
+const TYPES={mat:['kocka','vec','vsota','manjka'],log:['spomin','nesodi','vzorec','senca','izginila'],slo:['glas','crka','zlogi','beseda']};
+let lastSub=null,lastType={},run=0,busy=false,taskMiss=0;
+function nextType(){
+ const subs=shuffle(Object.keys(TYPES).filter(s=>s!==lastSub)),sub=subs[0];
+ let opts=TYPES[sub].filter(t=>t!==lastType[sub]);if(save.lm<7)opts=opts.filter(t=>t!=='beseda');
+ const t=pick(opts);lastSub=sub;lastType[sub]=t;return t}
+// težavnost raste z višino
+const maxN=()=>save.lm<2?5:save.lm<7?10:20;
+const maxSum=()=>save.lm<2?5:10;
+
+async function start(){
+ if(save.lm>=LM.length){save.lm=0;save.pts=0;store()}
+ for(let i=0;i<30&&!WORDS.length;i++)await wait(100);
+ $('home').classList.remove('on');$('game').classList.add('on');$('mus').style.display='none';
+ layoutScene();
+ talk([save.pts||save.lm?'f-dobrodosel':null,'z-'+LM[save.lm].k]).then(()=>nextTask());
+}
+function nextTask(){
+ const r=++run;busy=false;taskMiss=0;const t=nextType();DBG.type=t;DBG.t++;
+ const C=$('card');C.innerHTML='';C.classList.remove('pp');void C.offsetWidth;C.classList.add('pp');
+ T[t](C,r);
+}
+const alive=r=>r===run&&$('game').classList.contains('on');
+function praise(){return pick(['f-bravo','f-odlicno','f-super','f-takoje'])}
+// rešena naloga: Zlatorog spleza višje (prvi poskus cel korak, s pomočjo pol)
+async function done(r,first=taskMiss===0){
+ if(!alive(r))return;busy=true;save.pts+=first?2:1;store();sfx('up');
+ const z=$('zr');z.classList.remove('jump');void z.offsetWidth;z.classList.add('jump');layoutScene();
+ if(frac()>=1){await wait(700);return summit(r)}
+ await wait(650);if(alive(r))nextTask();
+}
+async function summit(r){
+ const l=LM[save.lm];$('zr').src='slike/zlatorog_vrh.webp';sfx('top');confetti(60);
+ await talk('v-'+l.k);if(!alive(r))return;
+ $('topimg').src=l.img;$('toph').textContent=`${l.ime}: ${fmtH(l.h)}`;
+ const last=save.lm===LM.length-1;$('onward').style.display=last?'none':'';
+ save.lm++;save.pts=0;store();$('over').classList.add('on');
+ if(last)talk('f-konec');
+}
+$('onward').onclick=async()=>{$('over').classList.remove('on');const im=$('lm');im.classList.add('leave');$('zr').style.opacity=0;await wait(900);
+ im.classList.remove('leave');$('zr').src='slike/zlatorog_pleza.webp';$('zr').style.opacity=1;layoutScene();im.classList.remove('come');void im.offsetWidth;im.classList.add('come');
+ const r=++run;await talk('z-'+LM[save.lm].k);if(alive(r))nextTask()};
+$('tohome').onclick=home;
+function confetti(k){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const C=['#e2a93b','#c4583a','#8fa86a','#7d9bb5'];
+ for(let i=0;i<k;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%4];d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+
+// ---------- skupno: izbira odgovora (napaka: poskusi še enkrat; druga napaka: namig) ----------
+function choose(C,r,list,ok,{onWrong,onRight,cls='opt pp'}={}){
+ const A=document.createElement('div');A.className='ans';
+ A.innerHTML=list.map((h,i)=>`<button class="${cls}" data-i="${i}"${i===ok?' data-c="1"':''}>${h}</button>`).join('');C.appendChild(A);
+ A.querySelectorAll('button').forEach(b=>b.onclick=async()=>{if(busy||b.classList.contains('no')||!alive(r))return;const i=+b.dataset.i;
+  if(i===ok){busy=true;b.classList.remove('hint');b.classList.add('ok');await (onRight?onRight():talk(praise()));done(r);return}
+  taskMiss++;b.classList.add('no');sfx('no');if(onWrong)await onWrong(i);
+  if(taskMiss>=2)A.querySelector('[data-c]').classList.add('hint');say('f-poskusi')});
+ return A}
+function q(C,html){const d=document.createElement('div');d.className='q';d.innerHTML=html;C.appendChild(d);return d}
+function rep(keys){$('repeat').onclick=()=>say(keys)}
+// pike: do 6 kot na kocki, do 10 desetiški okvir, do 20 dva okvirja – število se vidi, ni treba šteti vsake
+const DICE={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dots(n,c='',d=26){
+ if(n<=6&&!c.includes('frame'))return `<span class="dots d3" style="--d:${d}px">${Array.from({length:9},(_,i)=>`<i class="${DICE[n].includes(i)?'on':''}"></i>`).join('')}</span>`;
+ const fr=k=>`<span class="dots d5 frame" style="--d:${d}px">${Array.from({length:10},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
+ return n<=10?fr(n):`<span style="display:inline-flex;flex-direction:column;gap:6px">${fr(10)}${fr(n-10)}</span>`}
+function near(n,lo,hi,k=3){const s=new Set([n]);for(const x of shuffle([-2,-1,1,2,3].map(d=>n+d).filter(x=>x>=lo&&x<=hi))){if(s.size>=k)break;s.add(x)}return [...s].sort((a,b)=>a-b)}
+
+// ---------- NALOGE ----------
+const T={
+ // MATEMATIKA (malo štetja)
+ kocka(C,r){const n=rnd(1,maxN()===5?6:Math.min(10,maxN()));q(C,dots(n,'',Math.min(38,innerHeight*.045)));
+  const o=near(n,1,10);choose(C,r,o,o.indexOf(n),{onRight:()=>talk([praise(),'n-'+n])});say('i-kocka');rep('i-kocka')},
+ vec(C,r){const m=maxN()>10&&save.lm>=8,manj=save.lm>=4&&Math.random()<.4;let a,b;do{a=rnd(1,m?20:10);b=rnd(1,m?20:10)}while(Math.abs(a-b)<(save.lm<2?2:1));
+  const want=manj?(a<b?0:1):(a>b?0:1),k=manj?'i-manj':'i-vec';
+  const show=n=>m?`<span class="num">${n}</span>`:dots(n,'frame',22);
+  choose(C,r,[show(a),show(b)],want,{cls:'opt pp pick',onRight:()=>talk(praise())});say(k);rep(k)},
+ vsota(C,r){const s=rnd(2,maxSum()),a=rnd(1,s-1),b=s-a;
+  q(C,`<span style="display:inline-flex;flex-direction:column;align-items:center;gap:6px">${dots(a,'',20)}<span class="num">${a}</span></span><span class="op">+</span><span style="display:inline-flex;flex-direction:column;align-items:center;gap:6px">${dots(b,'',20)}<span class="num">${b}</span></span><span class="op">=</span><span class="slot">?</span>`);
+  const o=near(s,1,maxSum()+2);choose(C,r,o,o.indexOf(s),{onRight:async()=>{C.querySelector('.slot').textContent=s;await talk([praise(),'n-'+s])}});say('i-vsota');rep('i-vsota')},
+ manjka(C,r){const len=save.lm<3?4:5,st=rnd(1,Math.max(1,maxN()-len+1)),hole=rnd(1,len-2),x=st+hole;
+  q(C,Array.from({length:len},(_,i)=>i===hole?'<span class="slot">?</span>':`<span class="slot" style="border-style:solid">${st+i}</span>`).join(''));
+  const o=near(x,1,maxN()+1);choose(C,r,o,o.indexOf(x),{onRight:async()=>{C.querySelector('.q').children[hole].textContent=x;await talk([praise(),'n-'+x])}});say('i-manjka');rep('i-manjka')},
+
+ // LOGIKA IN SPOMIN
+ spomin(C,r){const P=save.lm<3?3:save.lm<8?4:6,ws=shuffle(WORDS).slice(0,P),cards=shuffle([...ws,...ws]);
+  const cols=P===3?3:4,m=Math.min((C.clientWidth-40)/cols-10,(C.clientHeight-40)/Math.ceil(cards.length/cols)-10,130);
+  const G=document.createElement('div');G.className='mem';G.style.cssText=`grid-template-columns:repeat(${cols},${m}px);--m:${m}px`;
+  G.innerHTML=cards.map((w,i)=>`<button class="mc" data-w="${w.id}" data-i="${i}" aria-label="Kartica"><div><span class="b"></span><span class="f"><img src="${wimg(w)}" alt=""></span></div></button>`).join('');C.appendChild(G);
+  let open=[],found=0,wrong=0,lock=false;
+  G.querySelectorAll('.mc').forEach(b=>b.onclick=async()=>{if(lock||busy||b.classList.contains('up')||b.classList.contains('found'))return;
+   b.classList.add('up');sfx('flip');open.push(b);say('w-'+b.dataset.w);if(open.length<2)return;lock=true;
+   const [x,y]=open;open=[];await wait(700);
+   if(x.dataset.w===y.dataset.w){x.classList.add('found');y.classList.add('found');found++;if(found===P){await talk(praise());done(r,wrong<=P);return}}
+   else{wrong++;await wait(300);x.classList.remove('up');y.classList.remove('up')}lock=false});
+  DBG.pairs=cards.map(w=>w.id);say('i-pari');rep('i-pari')},
+ nesodi(C,r){const cs=shuffle(Object.keys(CAT)),A=cs[0],B=cs.find(c=>c!==A&&c!=='obleka')||cs[1];
+  const pool=c=>shuffle(WORDS.filter(w=>catOf[w.id]===c));const three=pool(A).slice(0,3),odd=pool(B)[0],all=shuffle([...three,odd]);
+  choose(C,r,all.map(w=>`<img src="${wimg(w)}" alt="">`),all.indexOf(odd),{onRight:()=>talk(praise()),onWrong:i=>talk('w-'+all[i].id)});say('i-nesodi');rep('i-nesodi')},
+ vzorec(C,r){const SH={krog:'<circle cx="50" cy="50" r="40"/>',kvadrat:'<rect x="12" y="12" width="76" height="76" rx="6"/>',trikotnik:'<path d="M50 8 92 88H8z"/>',zvezda:'<path d="M50 6l12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 38l32-2z"/>',srce:'<path d="M50 88S8 62 8 34C8 20 19 10 31 10c9 0 15 5 19 12 4-7 10-12 19-12 12 0 23 10 23 24 0 28-42 54-42 54z"/>'};
+  const COL=['#c4583a','#4f86c6','#e2a93b','#6f9a3e','#9b5fb4'];
+  const kinds=save.lm<3?['AB']:save.lm<8?['AB','ABB','AAB']:['ABC','AABB','ABB'];const kind=pick(kinds);
+  const shapes=shuffle(Object.keys(SH)),cols=shuffle(COL);const el=j=>({s:shapes[j],c:cols[j]});
+  const unit=[...kind].map(ch=>el('ABC'.indexOf(ch))),len=kind.length<=2?6:kind.length===4?8:7,seqA=Array.from({length:len},(_,i)=>unit[i%unit.length]),ans=unit[len%unit.length];
+  const svg=e=>`<svg class="shp" viewBox="0 0 100 100"><g fill="${e.c}" stroke="#5b3a22" stroke-width="5">${SH[e.s]}</g></svg>`;
+  q(C,seqA.map(svg).join('')+'<span class="slot">?</span>');
+  const others=[el(0),el(1),el(2),el(3)].filter(e=>e.s!==ans.s).slice(0,2),o=shuffle([ans,...others]);
+  choose(C,r,o.map(svg),o.indexOf(ans),{onRight:async()=>{C.querySelector('.q .slot').outerHTML=svg(ans);await talk(praise())}});say('i-vzorec');rep('i-vzorec')},
+ senca(C,r){const ws=shuffle(WORDS).slice(0,3),w=ws[0];q(C,`<img class="pic shadow" src="${wimg(w)}" alt="Senca">`);
+  const o=shuffle(ws);choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(w),{onRight:async()=>{C.querySelector('.pic').classList.remove('shadow');await talk([praise(),'w-'+w.id])}});say('i-senca');rep('i-senca')},
+ async izginila(C,r){const k=save.lm<4?3:save.lm<9?4:5,ws=shuffle(WORDS).slice(0,k+2),show=ws.slice(0,k),gone=rnd(0,k-1),m=Math.min((C.clientWidth-40)/k-12,150);
+  const Q=q(C,show.map(w=>`<span class="cover" style="--m:${m}px;background:#fffbeb"><img src="${wimg(w)}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`).join(''));
+  await talk('i-zapomni');rep('i-zapomni');await wait(Math.max(1500,3200-save.lm*80));if(!alive(r))return;
+  Q.innerHTML=show.map(()=>`<span class="cover" style="--m:${m}px"></span>`).join('');sfx('flip');await wait(900);if(!alive(r))return;
+  Q.innerHTML=show.map((w,i)=>i===gone?`<span class="slot" style="width:${m}px;height:${m}px">?</span>`:`<span class="cover" style="--m:${m}px;background:#fffbeb"><img src="${wimg(w)}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`).join('');
+  const o=shuffle([show[gone],ws[k],ws[k+1]]);
+  choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(show[gone]),{onRight:async()=>{Q.children[gone].outerHTML=`<span class="cover" style="--m:${m}px;background:#dfe8cc"><img src="${wimg(show[gone])}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`;await talk([praise(),'w-'+show[gone].id])}});
+  say('i-izginila');rep('i-izginila')},
+
+ // SLOVENŠČINA
+ glas(C,r){const L=pick(GLASOVI.filter(l=>WORDS.some(w=>first(w)===l))),w=pick(WORDS.filter(x=>first(x)===L)),others=shuffle(WORDS.filter(x=>first(x)!==L&&first(x)!==PODOBNE[L])).slice(0,2),o=shuffle([w,...others]);
+  q(C,`<span class="big tile pp">${L}</span>`);
+  choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(w),{onRight:()=>talk(['w-'+w.id,praise()]),onWrong:i=>talk('w-'+o[i].id)});say('g-'+L);rep('g-'+L)},
+ crka(C,r){const L=pick(CRKE),sim=save.lm>=5&&PODOBNE[L]?[PODOBNE[L]]:[],o=shuffle([L,...sim,...shuffle(CRKE.filter(x=>x!==L&&!sim.includes(x))).slice(0,3-sim.length)]);
+  choose(C,r,o,o.indexOf(L),{onRight:()=>talk(praise())});say('c-'+L);rep('c-'+L)},
+ zlogi(C,r){const w=pick(WORDS.filter(x=>x.s.length<=4)),n=w.s.length,Q=q(C,`<img class="pic say" src="${wimg(w)}" alt="">`);
+  Q.querySelector('img').onclick=()=>say('w-'+w.id);
+  const clap=k=>`<span style="display:flex;flex-direction:column;align-items:center;gap:4px">${k}<span class="claps">${'<svg class="i"><use href="#i-clap"/></svg>'.repeat(k)}</span></span>`;
+  choose(C,r,[1,2,3,4].map(clap),n-1,{onRight:async()=>{Q.insertAdjacentHTML('beforeend',`<span class="word" style="font-size:clamp(34px,5vw,54px)">${w.s.join(' - ')}</span>`);await talk([praise(),'w-'+w.id])}});
+  talk(['w-'+w.id,'i-zlogi']);rep(['w-'+w.id,'i-zlogi'])},
+ beseda(C,r){const w=pick(WORDS.filter(x=>x.s.length===2&&x.s.join('').length<=5)),others=shuffle(WORDS.filter(x=>x.id!==w.id&&first(x)===first(w))).concat(shuffle(WORDS.filter(x=>x.id!==w.id))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,2),o=shuffle([w,...others]);
+  q(C,`<span class="word tile pp">${w.s.join('')}</span>`);
+  choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(w),{onRight:()=>talk([praise(),'w-'+w.id]),onWrong:i=>talk('w-'+o[i].id)});say('i-preberi');rep('i-preberi')}
+};
+
+$('go').onclick=start;
+$('back').onclick=home;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('game').classList.contains('on'))layoutScene()},150)});
+home();
+}
+</script>
+</body>
+</html>

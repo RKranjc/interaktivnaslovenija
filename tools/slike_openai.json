@@ -1,5 +1,5 @@
 {
-  "opis": "Vedno višje: znamenitosti in Zlatorog plezalec",
+  "opis": "Vedno višje: Zlatorog na vrhu s slovensko zastavo",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -12,7 +12,9 @@
   ],
   "mapa": "igre/visje/slike",
   "znova": false,
-  "popravi": [],
+  "popravi": [
+    "zlatorog_vrh"
+  ],
   "slike": [
     {
       "ime": "kip_svobode",
@@ -70,7 +72,7 @@
     {
       "ime": "zlatorog_vrh",
       "lik": "igre/mat1/slike/zlatorog.webp",
-      "prompt": "the same white chamois with golden horns, now standing proudly on its hind legs, cheering, holding a small red-white-blue flag with one front leg, big smile"
+      "prompt": "the same white chamois with golden horns, now standing proudly on its hind legs, cheering with a big smile, holding up a small flag of Slovenia with one front leg: three horizontal stripes WHITE on top, BLUE in the middle, RED at the bottom"
     }
   ]
 }
