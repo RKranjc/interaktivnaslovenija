@@ -156,16 +156,16 @@
 "f-super": "Super!",
 "f-takoje": "Tako je!",
 "f-poskusi": "Skoraj! Poskusi še enkrat.",
-"f-vse": "Nahranil si vse živali!",
+"f-vse": "Vse živali so site!",
 "f-nova": "Na tvoj travnik je prišla nova žival!",
-"f-odklenil": "Odklenil si novo stopnjo!",
-"f-konec": "Prišel si do konca!",
+"f-odklenil": "Nova stopnja je odklenjena!",
+"f-konec": "Bravo, prišli smo do konca!",
 "i-naslednje": "Kaj pride naslednje?",
 "i-vsota": "Koliko jih je skupaj?",
 "i-levo": "Pokaži žival, ki je levo od drevesa.",
 "i-desno": "Pokaži žival, ki je desno od drevesa.",
 "i-na": "Pokaži žival, ki je na drevesu.",
-"i-pod": "Pokaži žival, ki je pod drevesom.",
+"i-pod": "Pokaži žival, ki je pred drevesom.",
 "i-najvecji": "Pokaži največji korenček.",
 "i-najmanjsi": "Pokaži najmanjši korenček.",
 "i-uredi": "Tapni jih po vrsti, od najmanjšega do največjega.",
@@ -183,5 +183,6 @@
 "i-pazi-z": "Pazi, koliko jih bo pojedla!",
 "i-pojedla": "Koliko jih je pojedla?",
 "f-niz": "Trikrat zapored brez napake! Zdaj pride zlata naloga.",
-"f-brez": "Vse brez napake! Za nagrado so tri zlata jabolka!"
+"f-brez": "Vse brez napake! Za nagrado so tri zlata jabolka!",
+"f-raste": "Tvoj travnik je zrasel!"
 }
