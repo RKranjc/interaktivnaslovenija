@@ -159,5 +159,16 @@
 "f-vse": "Nahranil si vse živali!",
 "f-nova": "Na tvoj travnik je prišla nova žival!",
 "f-odklenil": "Odklenil si novo stopnjo!",
-"f-konec": "Prišel si do konca!"
+"f-konec": "Prišel si do konca!",
+"i-naslednje": "Kaj pride naslednje?",
+"i-vsota": "Koliko jih je skupaj?",
+"i-levo": "Pokaži žival, ki je levo od drevesa.",
+"i-desno": "Pokaži žival, ki je desno od drevesa.",
+"i-na": "Pokaži žival, ki je na drevesu.",
+"i-pod": "Pokaži žival, ki je pod drevesom.",
+"i-najvecji": "Pokaži največji korenček.",
+"i-najmanjsi": "Pokaži najmanjši korenček.",
+"i-uredi": "Tapni jih po vrsti, od najmanjšega do največjega.",
+"i-ujemi": "Ujemi jih s košaro!",
+"f-storz": "Ups, to je storž!"
 }
