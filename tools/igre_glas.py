@@ -52,6 +52,18 @@ def check(path, p):
     return ok, txt
 
 
+
+def check_del(path, p):
+    """Izrezan del kosa: dolžina prepisa mora ustrezati stavku (ujame del brez druge povedi ali z delom sosednjega)."""
+    with open(path, 'rb') as f:
+        txt = cl.audio.transcriptions.create(model='gpt-4o-mini-transcribe', file=f, language='sl').text
+    got, want = plain(txt), plain(p['t'])
+    if len(want) <= 10:
+        return len(got.split()) <= 3 and len(got) <= 2 * len(want) + 6, txt
+    razmerje = len(got) / max(1, len(want))
+    return 0.65 <= razmerje <= 1.45 and difflib.SequenceMatcher(None, got, want).ratio() >= 0.5, txt
+
+
 def save(wav, out):
     open('/tmp/x.wav', 'wb').write(wav)
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/x.wav', '-af',
@@ -111,7 +123,7 @@ def speak_kos(kos):
 def razrezi(wav_path, n):
     """Poišče n delov govora med premori; poskusi več pragov tišine."""
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav_path]))
-    for d in (0.7, 0.55, 0.45, 0.9, 0.35, 1.1):
+    for d in (1.2, 1.0, 0.85, 0.7, 0.55, 0.45):
         for db in (-38, -32, -44):
             log = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav_path, '-af', f'silencedetect=noise={db}dB:d={d}', '-f', 'null', '-'],
                                  capture_output=True, text=True).stderr
@@ -147,10 +159,20 @@ def record_kos(kos, mapa, ref):
                   f"{' (ref %.0f)' % ref if ref else ''} {'PONOVI' if slab else 'ok'}", flush=True)
             if slab:
                 continue
-            for p, (a, b) in zip(kos, meje):
+            dobri = True
+            for j, (p, (a, b)) in enumerate(zip(kos, meje)):
                 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/kos.wav', '-ss', f'{max(0, a - 0.05):.3f}',
                                 '-to', f'{b + 0.05:.3f}', '/tmp/del.wav'], check=True)
-                save(open('/tmp/del.wav', 'rb').read(), f"{mapa}/zvok/{p['k']}.mp3")
+                save(open('/tmp/del.wav', 'rb').read(), f'/tmp/del{j}.mp3')
+                ok, t = check_del(f'/tmp/del{j}.mp3', p)
+                if not ok:
+                    print(f"   del {p['k']}: «{t}» ne ustreza «{p['t']}»", flush=True)
+                    dobri = False
+                    break
+            if not dobri:
+                continue
+            for j, p in enumerate(kos):
+                os.replace(f'/tmp/del{j}.mp3', f"{mapa}/zvok/{p['k']}.mp3")
             return h
         except Exception as e:
             print(f"kos {kos[0]['k']} napaka: {e}", flush=True)

@@ -1,10 +1,12 @@
 // Lačne živali – delovanje brez interneta. Ob vsaki objavi povečaj različico.
-const C='zivali-v2';
+const C='zivali-v3';
 const PRE=['zivali.html', 'fraze.json', 'zvok.json', 'zvok.mp3', 'manifest.webmanifest', 'slike/cesnja.webp', 'slike/drevo.webp', 'slike/goba.webp', 'slike/ikona-180.png', 'slike/ikona-192.png', 'slike/ikona-512.png', 'slike/jelen_je.webp', 'slike/jelen_vesel.webp', 'slike/jez_je.webp', 'slike/jez_vesel.webp', 'slike/korenje.webp', 'slike/kosara.webp', 'slike/kostanj.webp', 'slike/lesnik.webp', 'slike/lipicanec_je.webp', 'slike/lipicanec_vesel.webp', 'slike/medved_je.webp', 'slike/medved_vesel.webp', 'slike/metulj.webp', 'slike/polh_je.webp', 'slike/polh_vesel.webp', 'slike/polz.webp', 'slike/prasic_je.webp', 'slike/prasic_vesel.webp', 'slike/skleda.webp', 'slike/sliva.webp', 'slike/storz.webp', 'slike/svizec_je.webp', 'slike/svizec_vesel.webp', 'slike/travnik.webp', 'slike/vidra_je.webp', 'slike/vidra_vesel.webp', 'slike/zlato_jabolko.webp', 'slike/zlatorog.webp', '../../zlogi/slike/jabolko.png', '../../zlogi/slike/hruska.png', '../../zlogi/slike/riba.png', '../../zlogi/slike/marjetica.png', '../../zlogi/slike/cebela.png', '../../s/zival_medved.webp', '../../s/zival_jez.webp', '../../s/zival_polh.webp', '../../s/zival_svizec.webp', '../../s/zival_vidra.webp', '../../s/zival_lipicanec.webp', '../../s/zival_jelen.webp', '../../s/zival_prasic.webp', '../../s/02_kozolec.webp', '../../s/01_kmecka_hisa.webp', '../../zlogi/glasba/2.mp3'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('zivali-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // najprej iz predpomnilnika (hitro, brez interneta), v ozadju osveži
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+ // stran sama: najprej splet (da je vedno najnovejša), brez interneta iz predpomnilnika
+ if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match('zivali.html'))));return}
  e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(e.request,{ignoreSearch:true});
   const net=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==='opaque'))c.put(e.request,r.clone());return r}).catch(()=>hit);
   return hit||net}))});

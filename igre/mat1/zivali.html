@@ -65,7 +65,7 @@ h1 span{color:var(--brick)}
 .stage.golden .it img,.stage.golden .bubble img{filter:sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(1.12)}
 .stage.golden::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px 20px #ffd76a88}
 .homejar{margin-top:14px;display:inline-flex}.dots i.now{background:var(--sage);transform:scale(1.2)}
-.stage{position:absolute;inset:0}
+.stage{position:absolute;inset:0;touch-action:none}
 .spr{position:absolute;pointer-events:none}
 .spr img,.it img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
 .animal{transform-origin:50% 100%;filter:drop-shadow(4px 6px 0 #3a281830)}
@@ -435,7 +435,7 @@ function feed(a){fedNow.add(a);if(!save.fed.includes(a)){save.fed.push(a);store(
 function praise(){return pick(['f-bravo','f-odlicno','f-super','f-takoje'])}
 async function leave(A,r){await wait(900);if(!alive(r))return;A.classList.remove('happy');A.classList.add('out');await wait(800);if(alive(r)){t++;next()}}
 function numbers(G,n,hi,y,onAnswer){ // 1.–2. stopnja: tri ponujena števila; potem številčnica 1..hi
- if(lv.pad){const top=Math.max(hi,n),cols=top<=10?5:7,k=Math.min(G.W*.92/cols-8,G.H*.085,64);
+ if(lv.pad){const top=Math.max(hi,n),cols=top<=10||G.W<560?5:7,k=Math.min(G.W*.92/cols-8,G.H*.085,64);
   const d=el('nums pad pp',Array.from({length:top},(_,i)=>`<button class="num pp" data-n="${i+1}">${i+1}</button>`).join(''),{left:'50%',top:px(G.top+6),gridTemplateColumns:`repeat(${cols},${k}px)`,'--k':k+'px'});
   d.querySelectorAll('.num').forEach(b=>b.onclick=()=>onAnswer(b,+b.dataset.n));return d}
  const c=new Set([n]);for(const x of shuffle([-2,-1,1,2].map(d=>n+d).filter(x=>x>=1&&x<=hi+2))){if(c.size>=3)break;c.add(x)}
