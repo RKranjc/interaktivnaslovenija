@@ -57,7 +57,8 @@
 },
 {
 "k": "n-15",
-"t": "Petnajst."
+"t": "Petnajst.",
+"n": "petnájst"
 },
 {
 "k": "n-16",
@@ -117,7 +118,8 @@
 },
 {
 "k": "v-polz",
-"t": "Koliko je polžev?"
+"t": "Koliko je polžev?",
+"n": "Kóliko je pólžev?"
 },
 {
 "k": "v-metulj",
