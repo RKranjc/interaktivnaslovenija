@@ -176,5 +176,13 @@
 "i-pazi-m": "Pazi, koliko jih bo pojedel!",
 "i-pazi-z": "Pazi, koliko jih bo pojedla!",
 "i-pojedla": "Koliko jih je pojedla?",
-"f-raste": "Tvoj travnik je zrasel!"
+"f-raste": "Tvoj travnik je zrasel!",
+"i-uvod": "Lačne živali! Nahrani jih in pomagaj jim šteti.",
+"f-hvala": "Hvala! Mmm, slastno!",
+"f-njam": "Njam, njam! Hvala!",
+"f-premalo": "To je premalo. Dodaj še kakšnega.",
+"f-prevec": "Ojoj, to je preveč! Nekaj jih vzemi ven.",
+"f-poskusi": "Skoraj! Poskusi še enkrat.",
+"f-niz": "Trikrat zapored brez napake! Zdaj pride zlata naloga.",
+"f-brez": "Vse brez napake! Za nagrado so tri zlata jabolka!"
 }
