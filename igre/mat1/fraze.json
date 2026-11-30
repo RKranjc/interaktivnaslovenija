@@ -629,7 +629,7 @@
 },
 {
 "k": "f-vse",
-"t": "Nahranil si vse živali!"
+"t": "Vse živali so site!"
 },
 {
 "k": "f-nova",
@@ -637,11 +637,11 @@
 },
 {
 "k": "f-odklenil",
-"t": "Odklenil si novo stopnjo!"
+"t": "Nova stopnja je odklenjena!"
 },
 {
 "k": "f-konec",
-"t": "Prišel si do konca!"
+"t": "Bravo, prišli smo do konca!"
 },
 {
 "k": "i-naslednje",
@@ -665,7 +665,7 @@
 },
 {
 "k": "i-pod",
-"t": "Pokaži žival, ki je pod drevesom."
+"t": "Pokaži žival, ki je pred drevesom."
 },
 {
 "k": "i-najvecji",
@@ -738,5 +738,9 @@
 {
 "k": "f-brez",
 "t": "Vse brez napake! Za nagrado so tri zlata jabolka!"
+},
+{
+"k": "f-raste",
+"t": "Tvoj travnik je zrasel!"
 }
 ]

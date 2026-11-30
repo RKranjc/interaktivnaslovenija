@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="slike/travnik.webp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="slike/ikona-180.png">
+<meta name="theme-color" content="#e2a93b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lačne živali">
 <style>
 /* Lačne živali – matematika 1. razred. Slog kot Moja Slovenija in Zlogolov: naslikane sličice, barvice, rjave obrobe. */
 :root{color-scheme:light;--card:#fbf3e1;--line:#5b3a22;--ink:#4a2f1c;--ochre:#e2a93b;--brick:#c4583a;--sage:#8fa86a;--soft:#5b3a2240;
@@ -52,7 +58,7 @@ h1 span{color:var(--brick)}
 .ibtn{width:54px;height:54px;flex:none;display:grid;place-items:center}
 .ibtn:active{transform:translateY(3px)}.ibtn.off svg.i{opacity:.35}
 .dots{flex:1;display:flex;justify-content:center;gap:10px}
-.dots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);box-shadow:2px 3px 0 var(--soft)}
+.dots i{flex:none;width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);box-shadow:2px 3px 0 var(--soft)}
 .dots i.done{background:#d9ccb0}
 .dots i.gold{border:0;background:none;box-shadow:none;width:30px;height:30px;margin:-5px;animation:popin .4s}.dots i.gold svg{width:100%;height:100%}
 .jar{display:flex;align-items:center;gap:4px;font:700 26px var(--print);border-radius:16px;padding:4px 12px 4px 6px;white-space:nowrap}.jar img{height:40px}.jar.bump{animation:bump .3s}
@@ -101,6 +107,8 @@ h1 span{color:var(--brick)}
 .num{width:clamp(76px,min(17vw,13vh),112px);aspect-ratio:1;display:grid;place-items:center;font:700 clamp(40px,min(9vw,7.5vh),62px)/1 var(--print);animation:popin .35s backwards}
 .num:nth-child(2){animation-delay:.08s;rotate:1.5deg}.num:nth-child(3){animation-delay:.16s;rotate:-1.5deg}
 .num:active{transform:translateY(3px)}
+.nums.pad{display:grid;gap:8px;padding:12px;border-radius:22px;--bg:#fbf3e1ee}
+.nums.pad .num{width:var(--k);font-size:calc(var(--k)*.5);animation-delay:0s!important;rotate:0deg!important;border-radius:12px}
 .num.no{animation:shake .4s;opacity:.45}.num.ok{--bg:#dfe8cc}
 .num.hint,.hintme{animation:hop 1s infinite}.num.hint{--bg:#fde9b8}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
@@ -117,6 +125,11 @@ h1 span{color:var(--brick)}
 .mfield .m.not img{filter:brightness(0) opacity(.22)}
 .mfield .m.not::after{content:"?";position:absolute;left:50%;top:40%;translate:-50% -50%;font:700 44px var(--print);color:#fbf3e1;-webkit-text-stroke:2px var(--line)}
 .mfield .m:not(.not){animation:bob 2.6s ease-in-out infinite}
+.mfield .deco{position:absolute;translate:-50% -100%;pointer-events:none;z-index:0}
+.mfield .deco.fly{animation:flutter 5s ease-in-out infinite}.mfield .deco.gold{filter:sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(1.12)}
+.mfield .m{z-index:1}
+@keyframes flutter{25%{transform:translate(30px,-14px) rotate(6deg)}50%{transform:translate(0,-24px)}75%{transform:translate(-30px,-10px) rotate(-6deg)}}
+.mnext{display:flex;align-items:center;gap:6px;margin:2px 0 0}.mnext img{height:34px}
 .mback{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px}
 /* konec */
 .over{position:fixed;inset:0;background:#3a28184d;display:none;place-items:center;z-index:20;padding:16px}
@@ -128,6 +141,8 @@ h1 span{color:var(--brick)}
 .box .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .conf{position:fixed;top:-20px;width:14px;height:16px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards;border-radius:40% 60% 45% 55%}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:520px){.dots{gap:5px}.dots i{width:15px;height:15px}.dots i.gold{width:22px;height:22px;margin:-3px}.jar img{height:30px}.jar{font-size:20px;padding:3px 8px 3px 4px}.ibtn{width:46px;height:46px}}
+h1{-webkit-touch-callout:none}
 @media (prefers-reduced-motion:reduce){.conf,.heart{display:none}.num.hint,.hintme,.lvl.cur::after,.parade img,.mfield .m{animation:none}}
 </style>
 </head>
@@ -169,9 +184,19 @@ h1 span{color:var(--brick)}
  <button class="ibtn pp mback" id="mback" aria-label="Domov"><svg class="i"><use href="#i-home"/></svg></button>
  <h2>MOJ TRAVNIK</h2>
  <p class="sub" id="msub"></p>
+ <p class="sub mnext" id="mnext"></p>
  <div class="mfield" id="mfield"></div>
 </section>
 
+<div class="over" id="parent">
+ <div class="box pp" style="width:min(560px,100%);rotate:0deg;text-align:left">
+  <h2 style="font-size:36px;text-align:center">Za starše</h2>
+  <p style="margin:6px 0 10px;font-size:19px">Uspešnost v prvem poskusu po vrstah nalog (zadnjih 10 nalog v oklepaju). Igra se sama prilagaja: po napakah ponudi manjša števila, po zaporednih uspehih večja.</p>
+  <table id="ptable" style="width:100%;border-collapse:collapse;font-size:19px"></table>
+  <p id="psum" style="margin:10px 0 0;font-size:19px"></p>
+  <div class="row"><button class="pill pp alt" id="preset">Izbriši napredek</button><button class="pill pp" id="pclose">Zapri</button></div>
+ </div>
+</div>
 <div class="over" id="over">
  <div class="box pp">
   <h2>BRAVO!</h2>
@@ -201,8 +226,18 @@ const FOOD={jabolko:Z+'jabolko.png',hruska:Z+'hruska.png',sliva:M+'sliva.webp',c
 // žival: hrana, ki jo prosi; sadje z drevesa (če ga je)
 const AN={medved:{f:['jabolko'],tree:['jabolko','cesnja']},jez:{f:['goba']},polh:{f:['lesnik']},svizec:{f:['marjetica']},
  vidra:{f:['riba']},lipicanec:{f:['korenje']},jelen:{f:['kostanj']},prasic:{f:['sliva'],tree:['hruska','sliva']},zlatorog:{f:[]}};
+// okraski travnika: pridejo sami, ko je zbranih dovolj zlatih jabolk
+const GROW=[[5,'marjetice',Z+'marjetica.png'],[10,'metulji',M+'metulj.webp'],[15,'gobe',M+'goba.webp'],[25,'drevo',M+'drevo.webp'],
+ [40,'kozolec','../../s/02_kozolec.webp'],[60,'čebele',Z+'cebela.png'],[80,'hiša','../../s/01_kmecka_hisa.webp'],[100,'zlato drevo',M+'drevo.webp']];
+// položaji okraskov [x%, y%, širina v deležu, razred] za ležeči in pokončni zaslon
+const DECO={marjetice:[[[6,98,.07],[47,99,.06],[95,97,.07]],[[8,99,.12],[50,99,.1],[92,99,.12]]],metulji:[[[30,30,.06,'fly'],[72,26,.05,'fly']],[[30,22,.12,'fly'],[72,20,.1,'fly']]],
+ gobe:[[[22,99,.05],[61,99,.05],[78,98,.045]],[[30,80,.09],[66,80,.09],[50,100,.08]]],drevo:[[[4,64,.22]],[[10,50,.32]]],kozolec:[[[96,62,.2]],[[90,50,.3]]],
+ 'čebele':[[[42,40,.035,'fly'],[56,36,.03,'fly']],[[40,28,.07,'fly'],[60,26,.06,'fly']]],'hiša':[[[74,44,.12]],[[50,30,.22]]],'zlato drevo':[[[50,46,.13,'gold']],[[66,28,.2,'gold']]]};
 const MEADOW=['medved','jez','polh','svizec','vidra','lipicanec','jelen','prasic','zlatorog'];
 const img=k=>k==='zlatorog'?M+'zlatorog.webp':S+k+'.webp';
+const POSE=['medved','jez','polh','svizec','vidra','lipicanec','jelen','prasic'];
+function pose(A,kind){const a=A&&A.dataset.a;if(!a||!POSE.includes(a))return;const im=A.querySelector('img');
+ im.onerror=()=>{im.onerror=null;im.src=img(a)};im.src=kind?`${M}${a}_${kind}.webp`:img(a)}
 
 // ---- stopnje (1. razred: štetje in primerjanje do 20, seštevanje/odštevanje do 10) ----
 // naloge: daj = daj mi točno N; drevo = otresi in preštej; vec = kdo ima več/manj; pojedel = koliko je pojedel
@@ -210,10 +245,10 @@ const ALL4=['levo','desno','na','pod'];
 // vsaka runda: 6 nalog, premešanih iz nabora stopnje; hranjenje (daj, drevo, pojedel) največ dvakrat
 const LEVELS=[
  {name:'Do 5', lo:1,hi:5, pool:['daj','drevo','ujemi','vzorec','kje','dolzina'],an:['jez','medved','polh'],glas:true,vz:['AB'],kje:['levo','desno'],sum:5},
- {name:'Do 10',lo:3,hi:10,pool:['daj','drevo','vec','ujemi','vzorec','skupaj','kje'],an:['jez','medved','polh','svizec','vidra'],glas:true,vz:['AB','ABB','AAB'],kje:ALL4,sum:10},
- {name:'Do 10',lo:3,hi:10,pool:['pojedel','skupaj','vec','vzorec','dolzina','ujemi','daj','kje'],an:['polh','svizec','vidra','lipicanec','medved'],glas:true,opis:'odštevanje',vz:['ABC','ABB','AABB'],kje:ALL4,sum:10,ured:true},
- {name:'Do 20',lo:8,hi:20,pool:['drevo','vec','skupaj','pojedel','ujemi','vzorec','dolzina'],an:['lipicanec','jelen','prasic','vidra','svizec'],glas:true,vz:['ABC','AABB','ABB'],kje:ALL4,sum:20,ured:true},
- {name:'Do 20',lo:8,hi:20,pool:['drevo','vec','skupaj','pojedel','ujemi','vzorec','dolzina','kje','daj'],an:['jelen','prasic','medved','jez','lipicanec'],glas:false,opis:'štej sam',vz:['ABC','AABB','ABB','AAB'],kje:ALL4,sum:20,ured:true}];
+ {name:'Do 10',lo:3,hi:10,pool:['daj','drevo','vec','ujemi','vzorec','skupaj','kje'],an:['jez','medved','polh','svizec','vidra'],glas:false,vz:['AB','ABB','AAB'],kje:ALL4,sum:10},
+ {name:'Do 10',lo:3,hi:10,pool:['pojedel','skupaj','vec','vzorec','dolzina','ujemi','daj','kje'],an:['polh','svizec','vidra','lipicanec','medved'],glas:false,pad:true,opis:'odštevanje',vz:['ABC','ABB','AABB'],kje:ALL4,sum:10,ured:true},
+ {name:'Do 20',lo:8,hi:20,pool:['drevo','vec','skupaj','pojedel','ujemi','vzorec','dolzina'],an:['lipicanec','jelen','prasic','vidra','svizec'],glas:false,pad:true,vz:['ABC','AABB','ABB'],kje:ALL4,sum:20,ured:true},
+ {name:'Do 20',lo:8,hi:20,pool:['drevo','vec','skupaj','pojedel','ujemi','vzorec','dolzina','kje','daj'],an:['jelen','prasic','medved','jez','lipicanec'],glas:false,pad:true,opis:'izziv',vz:['ABC','AABB','ABB','AAB'],kje:ALL4,sum:20,ured:true}];
 const FEED=['daj','drevo','pojedel'];
 function makePlan(){
  for(let tries=0;tries<300;tries++){
@@ -286,14 +321,30 @@ function home(){
 function meadow(){
  stopVoice();show('meadow');
  const got=MEADOW.filter(a=>save.fed.includes(a)).length;
- $('msub').textContent=got?`Nahranil si že ${got} od ${MEADOW.length} živali`:'Nahrani živali in prišle bodo na tvoj travnik';
+ $('msub').textContent=got?`Sitih živali: ${got} od ${MEADOW.length}`:'Nahrani živali in prišle bodo na tvoj travnik';
  const F=$('mfield'),W=F.clientWidth,H=F.clientHeight;
  const tall=W<H*.9,pos=tall?[[18,38],[50,36],[82,38],[18,64],[82,64],[18,92],[50,92],[82,92],[50,66]]:[[13,52],[37,50],[63,50],[87,52],[10,92],[30,90],[70,90],[90,92],[50,94]];
- F.innerHTML=MEADOW.map((a,i)=>{const [x,y]=pos[i],w=(tall?Math.min(W*.3,H*.2):Math.min(W*.19,H*.36,220))*(a==='zlatorog'?1.2:1);
+ const ap=save.apples||0,nxt=GROW.find(g=>ap<g[0]);
+ const deco=GROW.filter(g=>ap>=g[0]).flatMap(([,k,src])=>DECO[k][tall?1:0].map(([x,y,w,c])=>`<img class="deco ${c||''}" src="${src}" alt="" style="left:${x}%;top:${y}%;width:${w*W}px">`)).join('');
+ $('mnext').innerHTML=nxt?`Še ${nxt[0]-ap} <img src="slike/zlato_jabolko.webp" alt="zlatih jabolk"> do: <img src="${nxt[2]}" alt="${nxt[1]}">`:'Tvoj travnik je ves zrasel!';
+ F.innerHTML=deco+MEADOW.map((a,i)=>{const [x,y]=pos[i],w=(tall?Math.min(W*.3,H*.2):Math.min(W*.19,H*.36,220))*(a==='zlatorog'?1.2:1);
   return `<button class="m${save.fed.includes(a)?'':' not'}" data-a="${a}" style="left:${x}%;top:${y}%;width:${w}px;animation-delay:${-i*.37}s" aria-label="${a}"><img src="${img(a)}" alt=""></button>`}).join('');
  F.querySelectorAll('.m:not(.not)').forEach(b=>b.onclick=()=>{say('z-'+b.dataset.a);b.animate([{transform:'none'},{transform:'translateY(-24px) rotate(-5deg)'},{transform:'none'}],{duration:500})});
 }
 $('toMeadow').onclick=meadow;$('mback').onclick=home;
+const NAMES={daj:'Daj mi N (ustvari količino)',drevo:'Štetje do 20',ujemi:'Ujemi (štetje)',vec:'Več / manj',skupaj:'Seštevanje',pojedel:'Odštevanje',vzorec:'Vzorci',kje:'Levo, desno, na, pred',dolzina:'Velikost, urejanje'};
+function parent(){const S=save.stats||{};
+ $('ptable').innerHTML='<tr><th style="text-align:left">Naloga</th><th>Nalog</th><th>Uspeh</th></tr>'+Object.keys(NAMES).map(k=>{const x=S[k];if(!x)return `<tr><td>${NAMES[k]}</td><td style="text-align:center">0</td><td style="text-align:center">–</td></tr>`;
+  const pc=Math.round(x.ok/x.n*100),l=x.last||[],lp=l.length?Math.round(l.reduce((a,b)=>a+b,0)/l.length*100):pc,c=lp<60?'#c4583a':lp<80?'#b07a1c':'#5f7a3e';
+  return `<tr style="border-top:1px solid #5b3a2233"><td>${NAMES[k]}</td><td style="text-align:center">${x.n}</td><td style="text-align:center;color:${c};font-weight:700">${pc} % (${lp} %)</td></tr>`}).join('');
+ const weak=Object.keys(NAMES).filter(k=>S[k]&&S[k].n>=3&&(S[k].last||[]).reduce((a,b)=>a+b,0)/(S[k].last||[1]).length<.6);
+ $('psum').textContent=`Zlata jabolka: ${save.apples||0}. `+(weak.length?'Več vaje bi koristilo pri: '+weak.map(k=>NAMES[k]).join(', ')+'.':'Nobena vrsta nalog trenutno ne izstopa kot težavna.');
+ $('preset').textContent='Izbriši napredek';$('parent').classList.add('on')}
+let lp;const h1=document.querySelector('#home h1');
+h1.addEventListener('pointerdown',()=>{lp=setTimeout(parent,1500)});['pointerup','pointerleave','pointercancel'].forEach(ev=>h1.addEventListener(ev,()=>clearTimeout(lp)));
+$('pclose').onclick=()=>$('parent').classList.remove('on');
+$('preset').onclick=()=>{if($('preset').textContent!=='Res izbrišem?'){$('preset').textContent='Res izbrišem?';return}
+ save={stars:{},fed:[],music:save.music};store();$('parent').classList.remove('on');home()};
 
 // ---- igra ----
 let L=0,lv=null,t=0,miss=0,plan=[],run=0,fedNow=new Set(),lastAn=null,results=[],missStart=0,streak=0,golden=false,roundApples=0;
@@ -312,11 +363,16 @@ function award(k){roundApples+=k;const j=$('jar').getBoundingClientRect();for(le
  a.animate([{transform:'translate(0,0) scale(.3)'},{transform:'translate(0,-40px) scale(1.2)',offset:.3},{transform:`translate(${j.left+20-innerWidth/2}px,${j.top+20-innerHeight*.45}px) scale(.4)`}],{duration:900,easing:'ease-in-out'}).onfinish=()=>{a.remove();
   save.apples=(save.apples||0)+1;store();$('apples').textContent=save.apples;bump($('jar'));sfx('chime')}},i*250)}
 const DBG=window.__dbg={};
+// prilagajanje: po napaki lažja števila (spodnja polovica), po zaporednih pravilnih težja (zgornja)
+function pickN(type){const sk=(save.skill||{})[type]||0,lo=lv.lo,hi=lv.hi,mid=(lo+hi)/2;
+ return sk<=-1?rnd(lo,Math.floor(mid)):sk>=1?rnd(Math.ceil(mid),hi):rnd(lo,hi)}
+function learn(type,ok){save.skill=save.skill||{};const v=save.skill[type]||0;save.skill[type]=ok?Math.min(1,v+.5):Math.max(-1,v-1);
+ save.stats=save.stats||{};const x=save.stats[type]||{n:0,ok:0,last:[]};x.n++;if(ok)x.ok++;x.last=[...(x.last||[]),ok?1:0].slice(-10);save.stats[type]=x;store()}
 async function next(){
- if(t>0&&results.length<t){const ok=miss===missStart;results.push(ok);dots();
+ if(t>0&&results.length<t){const ok=miss===missStart;results.push(ok);learn(plan[t-1].type,ok);dots();
   if(ok){award(golden?2:1);streak++}else streak=0;golden=false;
   if(ok&&streak>=3&&t<plan.length){streak=0;golden=true;const r0=run;confetti(50);await talk('f-niz');if(r0!==run||!$('game').classList.contains('on'))return}}
- missStart=miss;if(t>=plan.length)return finish();dots();st.innerHTML='';st.classList.toggle('golden',golden);const p=plan[t];DBG.type=p.type;DBG.ured=!!lv.ured;st.onpointerdown=st.onpointermove=null;({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel,vzorec:taskVzorec,skupaj:taskSkupaj,kje:taskKje,dolzina:taskDolzina,ujemi:taskUjemi})[p.type](p.n,++run)}
+ missStart=miss;if(t>=plan.length)return finish();dots();st.innerHTML='';st.classList.toggle('golden',golden);const p=plan[t];p.n=pickN(p.type);DBG.type=p.type;DBG.t=t;DBG.ured=!!lv.ured;st.onpointerdown=st.onpointermove=null;({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel,vzorec:taskVzorec,skupaj:taskSkupaj,kje:taskKje,dolzina:taskDolzina,ujemi:taskUjemi})[p.type](p.n,++run)}
 const alive=r=>r===run&&$('game').classList.contains('on');
 function chooseAnimal(filter=()=>true){const c=lv.an.filter(a=>a!==lastAn&&filter(a));const a=pick(c.length?c:lv.an.filter(filter));lastAn=a;return a}
 
@@ -324,7 +380,8 @@ function chooseAnimal(filter=()=>true){const c=lv.an.filter(a=>a!==lastAn&&filte
 function el(cls,html,css){const d=document.createElement('div');d.className=cls;d.innerHTML=html||'';Object.assign(d.style,css||{});st.appendChild(d);return d}
 const px=v=>Math.round(v)+'px';
 function placeAnimal(a,x,bottom,w,cls=''){
- const {H}=box();const d=el('spr animal in '+cls,`<img src="${img(a)}" alt="">`,{left:px(x-w/2),width:px(w),height:px(w),bottom:px(bottom)});
+ const {H}=box();const d=el('spr animal in '+cls,`<img src="${img(a)}" alt="">`,{left:px(x-w/2),width:px(w),height:px(w),bottom:px(bottom)});d.dataset.a=a;
+ if(POSE.includes(a))for(const k of ['je','vesel'])new Image().src=`${M}${a}_${k}.webp`;
  el('shadow','',{left:px(x-w*.4),width:px(w*.8),height:px(w*.1),bottom:px(bottom-w*.04)});
  return d}
 const rectOf=e=>e.getBoundingClientRect();
@@ -369,7 +426,7 @@ function item(food,x,y,s,delay=0){const d=el('it show',`<img src="${FOOD[food]}"
 async function eat(A,elems,r){ // predmeti poletijo k živali, žival je
  const ar=rectOf(A);
  for(const e of elems){if(!alive(r))return;e.style.visibility='hidden';flyTo(e,ar.left+ar.width*.3,ar.top+ar.height*.4,380,.3);await wait(140)}
- await wait(260);sfx('njam');A.classList.remove('in');A.classList.add('munch');await wait(520);A.classList.remove('munch');A.classList.add('happy');hearts(A);
+ await wait(200);pose(A,'je');sfx('njam');A.classList.remove('in');A.classList.add('munch');await wait(700);A.classList.remove('munch');pose(A,'vesel');A.classList.add('happy');hearts(A);
 }
 const ZENSKA=['vidra'];
 function intro(a,lacen=true){const first=!(save.met||[]).includes(a);if(first){save.met=[...(save.met||[]),a];store()}
@@ -377,16 +434,24 @@ function intro(a,lacen=true){const first=!(save.met||[]).includes(a);if(first){s
 function feed(a){fedNow.add(a);if(!save.fed.includes(a)){save.fed.push(a);store()}}
 function praise(){return pick(['f-bravo','f-odlicno','f-super','f-takoje'])}
 async function leave(A,r){await wait(900);if(!alive(r))return;A.classList.remove('happy');A.classList.add('out');await wait(800);if(alive(r)){t++;next()}}
-function numbers(G,n,hi,y,onAnswer){ // tri ponujena števila
+function numbers(G,n,hi,y,onAnswer){ // 1.–2. stopnja: tri ponujena števila; potem številčnica 1..hi
+ if(lv.pad){const top=Math.max(hi,n),cols=top<=10?5:7,k=Math.min(G.W*.92/cols-8,G.H*.085,64);
+  const d=el('nums pad pp',Array.from({length:top},(_,i)=>`<button class="num pp" data-n="${i+1}">${i+1}</button>`).join(''),{left:'50%',top:px(G.top+6),gridTemplateColumns:`repeat(${cols},${k}px)`,'--k':k+'px'});
+  d.querySelectorAll('.num').forEach(b=>b.onclick=()=>onAnswer(b,+b.dataset.n));return d}
  const c=new Set([n]);for(const x of shuffle([-2,-1,1,2].map(d=>n+d).filter(x=>x>=1&&x<=hi+2))){if(c.size>=3)break;c.add(x)}
  const d=el('nums',[...c].sort((a,b)=>a-b).map(x=>`<button class="num pp" data-n="${x}">${x}</button>`).join(''),{left:'50%',top:px(y)});
  d.querySelectorAll('.num').forEach(b=>b.onclick=()=>onAnswer(b,+b.dataset.n));return d}
+// hitro glasno štetje z osvetlitvijo; tap kamorkoli ga preskoči
+let skipFlag=false;
+async function countAloud(items,n,r){skipFlag=false;const h=()=>{skipFlag=true};st.addEventListener('pointerdown',h);
+ for(let i=0;i<n;i++){if(!alive(r)||skipFlag)break;const e=items&&items[i];e&&e.classList.add('hl');say(`n-${i+1}`);
+  const d=SPRI&&SPRI[`n-${i+1}`]?SPRI[`n-${i+1}`][1]:.6;await wait(Math.max(430,d*820));e&&e.classList.remove('hl')}
+ st.removeEventListener('pointerdown',h)}
 async function wrongAnswer(b,tm,n,r,hl){ // napaka: 1. poskusi še enkrat; 2. preštejva skupaj
  miss++;b.classList.add('no');
  if(tm<2){say('f-poskusi');return}
  const ok=[...b.parentNode.children].find(e=>+e.dataset.n===n);
- stopVoice();say('i-skupaj');await wait(900);
- for(let i=0;i<n;i++){if(!alive(r))return;hl&&hl[i]&&hl[i].classList.add('hl');await talk(`n-${i+1}`);hl&&hl[i]&&hl[i].classList.remove('hl')}
+ stopVoice();await talk('i-skupaj');if(!alive(r))return;await countAloud(hl,n,r);
  ok&&ok.classList.add('hint');
 }
 
@@ -465,12 +530,12 @@ function taskVec(n,r){
    items.push(item(food,x+(cc-(rowN-1)/2)*s*.92,G.H-bb-bw*.4-rr*s*.62,s,.5+k*.03))}
   items.forEach(e=>e.style.pointerEvents='none');
   const choose=async()=>{if(busy)return;
-   if(c===win){busy=true;feed(a1);feed(a2);A.classList.add('happy');hearts(A);await talk([praise()]);if(!alive(r))return;await talk(`n-${c}`);await wait(400);t++;if(alive(r))next();return}
+   if(c===win){busy=true;feed(a1);feed(a2);pose(A,'vesel');A.classList.add('happy');hearts(A);await talk([praise()]);if(!alive(r))return;await talk(`n-${c}`);await wait(400);t++;if(alive(r))next();return}
    miss++;tm++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
    if(tm>=2){ // namig: preštejva obe skledi
-    busy=true;say('i-skupaj');await wait(900);const all=[...st.querySelectorAll('.it')];
+    busy=true;await talk('i-skupaj');const all=[...st.querySelectorAll('.it')];
     const L1=all.slice(0,counts[0]),L2=all.slice(counts[0]);
-    for(const grp of [L1,L2]){for(let k=0;k<grp.length;k++){if(!alive(r))return;grp[k].classList.add('hl');await talk(`n-${k+1}`);grp[k].classList.remove('hl')}await wait(400)}
+    for(const grp of [L1,L2]){if(!alive(r))return;await countAloud(grp,grp.length,r);await wait(300)}
     busy=false;say(manj?'i-manj':'i-vec')}else say('f-poskusi')};
   A.onclick=choose;B.style.pointerEvents='auto';B.style.cursor='pointer';B.onclick=choose;
  });
@@ -485,15 +550,14 @@ function taskPojedel(n,r){
  const its=[];for(let i=0;i<n;i++){const rr=i/per|0,c=i%per;its.push(item(food,x0+c*s*1.15,y0+rr*s*1.25,s,.4+i*.04))}
  its.forEach(e=>e.style.pointerEvents='none');let busy=false,tm=0;
  (async()=>{await talk(intro(a));if(!alive(r))return;
-  // najprej skupaj preštejemo, koliko jih je
-  for(let i=0;i<n;i++){if(!alive(r))return;its[i].classList.add('hl');if(lv.glas)await talk(`n-${i+1}`);else await wait(350);its[i].classList.remove('hl')}
-  await wait(300);await talk(ZENSKA.includes(a)?'i-pazi-z':'i-pazi-m');if(!alive(r))return;
+  // obrisi pojedenih ostanejo, zato otrok lahko prešteje sam – brez dolgega štetja vnaprej
+  await wait(500);await talk(ZENSKA.includes(a)?'i-pazi-z':'i-pazi-m');if(!alive(r))return;
   const eaten=its.slice(n-k),ar=rectOf(A);
   for(const e of eaten){if(!alive(r))return;const g=el('ghost','',{left:e.style.left,top:e.style.top,width:px(s*.9),height:px(s*.9)});e.style.visibility='hidden';flyTo(e,ar.left+ar.width*.3,ar.top+ar.height*.4,420,.3);await wait(320);sfx('njam')}
-  A.classList.remove('in');A.classList.add('munch');await wait(600);if(!alive(r))return;
+  pose(A,'je');A.classList.remove('in');A.classList.add('munch');await wait(700);pose(A,null);if(!alive(r))return;
   const qk=ZENSKA.includes(a)?'i-pojedla':'i-pojedel';say(qk);$('repeat').onclick=()=>say(qk);
-  numbers(G,k,5,G.tall?G.H*.6:G.H-G.H*.06-Math.min(G.W*.17,G.H*.13,112),async(b,x)=>{if(busy||b.classList.contains('no'))return;
-   if(x===k){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);A.classList.remove('munch');A.classList.add('happy');hearts(A);await talk([praise(),`n-${k}`]);if(!alive(r))return;b.parentNode.remove();leave(A,r);return}
+  numbers(G,k,lv.pad?n:5,G.tall?G.H*.6:G.H-G.H*.06-Math.min(G.W*.17,G.H*.13,112),async(b,x)=>{if(busy||b.classList.contains('no'))return;
+   if(x===k){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);A.classList.remove('munch');pose(A,'vesel');A.classList.add('happy');hearts(A);await talk([praise(),`n-${k}`]);if(!alive(r))return;b.parentNode.remove();leave(A,r);return}
    tm++;wrongAnswer(b,tm,k,r,[...st.querySelectorAll('.ghost')])});
  })();
 }
@@ -515,10 +579,10 @@ function taskVzorec(n,r){
  d.querySelectorAll('.num').forEach(b=>b.onclick=async()=>{if(busy||b.classList.contains('no'))return;
   if(b.dataset.f===ans){busy=true;b.classList.add('ok');b.classList.remove('hint');Q.remove();const e=item(ans,qx,qy,s);e.style.rotate='0deg';e.style.pointerEvents='none';sfx('pop',3);
    await talk(praise());if(!alive(r))return;
-   for(const x of [...its,e]){x.classList.add('hl');await wait(110);x.classList.remove('hl')}
+   for(const x of [...its,e]){x.classList.add('hl');await wait(70);x.classList.remove('hl')}
    await wait(500);t++;if(alive(r))next();return}
   miss++;tm++;b.classList.add('no');
-  if(tm>=2){for(let k=0;k<2;k++)for(const x of its.slice(0,unit.length)){x.classList.add('hl');await wait(380);x.classList.remove('hl')}
+  if(tm>=2){for(let k=0;k<2;k++)for(const x of its.slice(0,unit.length)){x.classList.add('hl');await wait(300);x.classList.remove('hl')}
    d.querySelector(`[data-f="${ans}"]`).classList.add('hint')}else say('f-poskusi')});
  talk('i-naslednje');$('repeat').onclick=()=>say('i-naslednje');
 }
@@ -540,7 +604,7 @@ function taskSkupaj(n,r){
    const e=item(food,x+(cc-(rowN-1)/2)*s*.92,G.H-bb-bw*.4-rr*s*.62,s,.4+k*.03);all.push(e)}});
  all.forEach(e=>e.onclick=()=>{if(e.dataset.c)return;counted++;e.dataset.c=counted;e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),250);e.style.filter='drop-shadow(0 0 6px #fff) drop-shadow(2px 4px 0 #3a281830)';sfx('pop',counted);if(lv.glas)say(`n-${counted}`)});
  let busy=false,tm=0;
- numbers(G,sum,(lv.sum||10)+2,G.tall?G.H*.66:G.H*.74,async(b,x)=>{if(busy||b.classList.contains('no'))return;
+ numbers(G,sum,(lv.sum||10)+(lv.pad?0:2),G.tall?G.H*.66:G.H*.74,async(b,x)=>{if(busy||b.classList.contains('no'))return;
   if(x===sum){busy=true;b.classList.add('ok');b.classList.remove('hint');hearts(b);await talk([praise(),`n-${sum}`]);if(!alive(r))return;await wait(300);t++;next();return}
   tm++;wrongAnswer(b,tm,sum,r,all)});
  talk('i-vsota');$('repeat').onclick=()=>say('i-vsota');
@@ -557,7 +621,7 @@ function taskKje(n,r){
   na:[cx+tw*.12,tb+tw*.62,aw*.62],pod:[cx,G.H*.03,aw*.72]};
  roles.forEach((role,i)=>{const [x,b,w]=P[role],A=placeAnimal(who[i],x,b,w,'tap');A.dataset.role=role;
   A.onclick=async()=>{if(busy)return;
-   if(role===q){busy=true;A.classList.remove('in');A.classList.add('happy');hearts(A);await talk([praise(),'z-'+who[i]]);if(!alive(r))return;await wait(300);t++;next();return}
+   if(role===q){busy=true;A.classList.remove('in');pose(A,'vesel');A.classList.add('happy');hearts(A);await talk([praise(),'z-'+who[i]]);if(!alive(r))return;await wait(300);t++;next();return}
    miss++;tm++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
    if(tm>=2)st.querySelector(`[data-role="${q}"]`).classList.add('hintme');say('f-poskusi')}});
  say('i-'+q);$('repeat').onclick=()=>say('i-'+q);
@@ -617,12 +681,14 @@ async function finish(){
  save.stars[L]=Math.max(save.stars[L]||0,stars);
  const last=L===LEVELS.length-1;if(last)feed('zlatorog');store();
  $('endstars').innerHTML=STARS(stars);
- $('endmsg').textContent=perfect?'Vse brez napake!':stars==3?'Odlično!':stars==2?'Zelo dobro!':'Zmogel si! Poskusi še enkrat za več zvezdic.';
+ $('endmsg').textContent=perfect?'Vse brez napake!':stars==3?'Odlično!':stars==2?'Zelo dobro!':'Dobro! Poskusi še enkrat za več zvezdic.';
  $('endapples').innerHTML=roundApples?`+${roundApples} <img src="slike/zlato_jabolko.webp" alt="zlata jabolka" style="height:44px">`:'';
+ const before=(save.apples||0)-roundApples,grew=GROW.filter(g=>before<g[0]&&(save.apples||0)>=g[0]);
  $('endfed').innerHTML=[...fedNow,...(last?['zlatorog']:[])].map(a=>`<img src="${img(a)}" alt="">`).join('');
  $('next').textContent=last?'Moj travnik':'Naprej';
  $('over').classList.add('on');confetti(40);
- say(['f-vse',...(last?['z-zlatorog','f-konec']:first?['f-odklenil']:[])]);
+ if(grew.length)$('endfed').innerHTML+=grew.map(g=>`<img src="${g[2]}" alt="${g[1]}" style="filter:drop-shadow(0 0 8px #ffd76a)">`).join('');
+ say(['f-vse',...(grew.length?['f-raste']:[]),...(last?['z-zlatorog','f-konec']:first?['f-odklenil']:[])]);
 }
 function confetti(k){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const C=['#e2a93b','#c4583a','#8fa86a','#7d9bb5'];
@@ -632,6 +698,7 @@ $('again').onclick=()=>{$('over').classList.remove('on');start(L)};
 $('next').onclick=()=>{$('over').classList.remove('on');L===LEVELS.length-1?meadow():start(L+1)};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('meadow').classList.contains('on'))meadow()},200)});
 home();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>

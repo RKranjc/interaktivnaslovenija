@@ -1,5 +1,5 @@
 {
-  "opis": "Lačne živali: pozi jem in vesel za živali",
+  "opis": "Lačne živali: lipicanec jé (prozorno ozadje)",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -12,7 +12,9 @@
   ],
   "mapa": "igre/mat1/slike",
   "znova": false,
-  "popravi": [],
+  "popravi": [
+    "lipicanec_je"
+  ],
   "slike": [
     {
       "ime": "kosara",
