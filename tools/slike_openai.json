@@ -1,5 +1,5 @@
 {
-  "opis": "Preštej in poberi: ena sama češnja",
+  "opis": "Lačne živali: travnik, drevo, hrana",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -12,9 +12,7 @@
   ],
   "mapa": "igre/mat1/slike",
   "znova": false,
-  "popravi": [
-    "cesnja"
-  ],
+  "popravi": [],
   "slike": [
     {
       "ime": "kosara",
@@ -39,6 +37,35 @@
     {
       "ime": "goba",
       "prompt": "a cute porcini mushroom (jurček) with a brown cap and thick white stem"
+    },
+    {
+      "ime": "travnik",
+      "ozadje": true,
+      "prompt": "a wide sunny green meadow in the Slovenian Alpine foothills seen from a child's eye level: soft rolling green hills, a few distant blue-grey mountains with snowy tops, a light blue sky with two or three soft clouds, a few tiny wildflowers. The lower two thirds of the picture is open, mostly flat, light green grass with very little detail (an empty play area for game objects). No trees in the foreground, no animals, no people, no buildings, no text."
+    },
+    {
+      "ime": "drevo",
+      "prompt": "a big friendly apple tree with a thick brown trunk, a few roots and a large round lush green crown, WITHOUT any fruit on it, front view"
+    },
+    {
+      "ime": "lesnik",
+      "prompt": "one single hazelnut in its leafy green husk"
+    },
+    {
+      "ime": "korenje",
+      "prompt": "one single orange carrot with a green leafy top"
+    },
+    {
+      "ime": "kostanj",
+      "prompt": "one single shiny brown sweet chestnut"
+    },
+    {
+      "ime": "zlato_jabolko",
+      "prompt": "one single shiny golden apple with a small green leaf and a little sparkle star"
+    },
+    {
+      "ime": "skleda",
+      "prompt": "an empty round wooden bowl, seen slightly from above, wide and shallow"
     }
   ]
 }

@@ -31,15 +31,23 @@ def referenca():
     return files
 
 
-def narisi(prompt):
+SLOG_OZADJE = (
+    "Hand-painted 2D cartoon background for a children's game, warm and cozy, colored-pencil / crayon texture, "
+    "soft painted shading, gentle rounded shapes, light from the top-left, calm colors so that game objects stand out. "
+    "No text, no frame, no characters unless asked."
+)
+
+
+def narisi(prompt, ozadje=False):
     full = ("The attached images are ONLY a style reference – match their drawing style, outlines, texture and colors, "
-            "but do NOT draw their subjects. Draw: " + prompt + "\n\n" + SLOG)
+            "but do NOT draw their subjects. Draw: " + prompt + "\n\n" + (SLOG_OZADJE if ozadje else SLOG))
     napaka = None
     for model in CFG['modeli']:
         try:
             refs = referenca()
-            kw = dict(model=model, prompt=full, size='1024x1024', quality=CFG.get('kakovost', 'medium'),
-                      background='transparent', output_format='png')
+            kw = dict(model=model, prompt=full, size='1536x1024' if ozadje else '1024x1024',
+                      quality=CFG.get('kakovost', 'medium'), background='opaque' if ozadje else 'transparent',
+                      output_format='png')
             r = cl.images.edit(image=refs, **kw) if refs else cl.images.generate(**kw)
             print(f'   model: {model}')
             return base64.b64decode(r.data[0].b64_json)
@@ -60,6 +68,7 @@ def obreži(png, out, maks=512):
 
 def pregled(mapa, imena):
     ims = [(n, Image.open(f'{mapa}/{n}.webp').convert('RGBA')) for n in imena if os.path.exists(f'{mapa}/{n}.webp')]
+    ims = [x for x in ims if x[1].width < 1000]  # ozadja ne gredo v pregled
     if not ims:
         return
     c, s = 4, 260
@@ -84,7 +93,10 @@ def main():
         if os.path.exists(out) and not CFG.get('znova') and s['ime'] not in CFG.get('popravi', []):
             continue
         print(f"-> {s['ime']}")
-        obreži(narisi(s['prompt']), out)
+        if s.get('ozadje'):
+            Image.open(io.BytesIO(narisi(s['prompt'], True))).convert('RGB').save(out, 'WEBP', quality=86, method=6)
+        else:
+            obreži(narisi(s['prompt']), out)
     pregled(mapa, imena)
 
 
