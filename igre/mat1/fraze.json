@@ -730,5 +730,13 @@
 {
 "k": "i-pojedla",
 "t": "Koliko jih je pojedla?"
+},
+{
+"k": "f-niz",
+"t": "Trikrat zapored brez napake! Zdaj pride zlata naloga."
+},
+{
+"k": "f-brez",
+"t": "Vse brez napake! Za nagrado so tri zlata jabolka!"
 }
 ]
