@@ -57,8 +57,7 @@
 },
 {
 "k": "n-15",
-"t": "Petnajst.",
-"n": "petnájst"
+"t": "Petnajst."
 },
 {
 "k": "n-16",
@@ -81,6 +80,406 @@
 "t": "Dvajset."
 },
 {
+"k": "d-jabolko-1",
+"t": "Daj mi eno jabolko."
+},
+{
+"k": "d-jabolko-2",
+"t": "Daj mi dve jabolki."
+},
+{
+"k": "d-jabolko-3",
+"t": "Daj mi tri jabolka."
+},
+{
+"k": "d-jabolko-4",
+"t": "Daj mi štiri jabolka."
+},
+{
+"k": "d-jabolko-5",
+"t": "Daj mi pet jabolk."
+},
+{
+"k": "d-jabolko-6",
+"t": "Daj mi šest jabolk."
+},
+{
+"k": "d-jabolko-7",
+"t": "Daj mi sedem jabolk."
+},
+{
+"k": "d-jabolko-8",
+"t": "Daj mi osem jabolk."
+},
+{
+"k": "d-jabolko-9",
+"t": "Daj mi devet jabolk."
+},
+{
+"k": "d-jabolko-10",
+"t": "Daj mi deset jabolk."
+},
+{
+"k": "d-hruska-1",
+"t": "Daj mi eno hruško."
+},
+{
+"k": "d-hruska-2",
+"t": "Daj mi dve hruški."
+},
+{
+"k": "d-hruska-3",
+"t": "Daj mi tri hruške."
+},
+{
+"k": "d-hruska-4",
+"t": "Daj mi štiri hruške."
+},
+{
+"k": "d-hruska-5",
+"t": "Daj mi pet hrušk."
+},
+{
+"k": "d-hruska-6",
+"t": "Daj mi šest hrušk."
+},
+{
+"k": "d-hruska-7",
+"t": "Daj mi sedem hrušk."
+},
+{
+"k": "d-hruska-8",
+"t": "Daj mi osem hrušk."
+},
+{
+"k": "d-hruska-9",
+"t": "Daj mi devet hrušk."
+},
+{
+"k": "d-hruska-10",
+"t": "Daj mi deset hrušk."
+},
+{
+"k": "d-sliva-1",
+"t": "Daj mi eno slivo."
+},
+{
+"k": "d-sliva-2",
+"t": "Daj mi dve slivi."
+},
+{
+"k": "d-sliva-3",
+"t": "Daj mi tri slive."
+},
+{
+"k": "d-sliva-4",
+"t": "Daj mi štiri slive."
+},
+{
+"k": "d-sliva-5",
+"t": "Daj mi pet sliv."
+},
+{
+"k": "d-sliva-6",
+"t": "Daj mi šest sliv."
+},
+{
+"k": "d-sliva-7",
+"t": "Daj mi sedem sliv."
+},
+{
+"k": "d-sliva-8",
+"t": "Daj mi osem sliv."
+},
+{
+"k": "d-sliva-9",
+"t": "Daj mi devet sliv."
+},
+{
+"k": "d-sliva-10",
+"t": "Daj mi deset sliv."
+},
+{
+"k": "d-cesnja-1",
+"t": "Daj mi eno češnjo."
+},
+{
+"k": "d-cesnja-2",
+"t": "Daj mi dve češnji."
+},
+{
+"k": "d-cesnja-3",
+"t": "Daj mi tri češnje."
+},
+{
+"k": "d-cesnja-4",
+"t": "Daj mi štiri češnje."
+},
+{
+"k": "d-cesnja-5",
+"t": "Daj mi pet češenj."
+},
+{
+"k": "d-cesnja-6",
+"t": "Daj mi šest češenj."
+},
+{
+"k": "d-cesnja-7",
+"t": "Daj mi sedem češenj."
+},
+{
+"k": "d-cesnja-8",
+"t": "Daj mi osem češenj."
+},
+{
+"k": "d-cesnja-9",
+"t": "Daj mi devet češenj."
+},
+{
+"k": "d-cesnja-10",
+"t": "Daj mi deset češenj."
+},
+{
+"k": "d-goba-1",
+"t": "Daj mi eno gobo."
+},
+{
+"k": "d-goba-2",
+"t": "Daj mi dve gobi."
+},
+{
+"k": "d-goba-3",
+"t": "Daj mi tri gobe."
+},
+{
+"k": "d-goba-4",
+"t": "Daj mi štiri gobe."
+},
+{
+"k": "d-goba-5",
+"t": "Daj mi pet gob."
+},
+{
+"k": "d-goba-6",
+"t": "Daj mi šest gob."
+},
+{
+"k": "d-goba-7",
+"t": "Daj mi sedem gob."
+},
+{
+"k": "d-goba-8",
+"t": "Daj mi osem gob."
+},
+{
+"k": "d-goba-9",
+"t": "Daj mi devet gob."
+},
+{
+"k": "d-goba-10",
+"t": "Daj mi deset gob."
+},
+{
+"k": "d-lesnik-1",
+"t": "Daj mi en lešnik."
+},
+{
+"k": "d-lesnik-2",
+"t": "Daj mi dva lešnika."
+},
+{
+"k": "d-lesnik-3",
+"t": "Daj mi tri lešnike."
+},
+{
+"k": "d-lesnik-4",
+"t": "Daj mi štiri lešnike."
+},
+{
+"k": "d-lesnik-5",
+"t": "Daj mi pet lešnikov."
+},
+{
+"k": "d-lesnik-6",
+"t": "Daj mi šest lešnikov."
+},
+{
+"k": "d-lesnik-7",
+"t": "Daj mi sedem lešnikov."
+},
+{
+"k": "d-lesnik-8",
+"t": "Daj mi osem lešnikov."
+},
+{
+"k": "d-lesnik-9",
+"t": "Daj mi devet lešnikov."
+},
+{
+"k": "d-lesnik-10",
+"t": "Daj mi deset lešnikov."
+},
+{
+"k": "d-korenje-1",
+"t": "Daj mi en korenček."
+},
+{
+"k": "d-korenje-2",
+"t": "Daj mi dva korenčka."
+},
+{
+"k": "d-korenje-3",
+"t": "Daj mi tri korenčke."
+},
+{
+"k": "d-korenje-4",
+"t": "Daj mi štiri korenčke."
+},
+{
+"k": "d-korenje-5",
+"t": "Daj mi pet korenčkov."
+},
+{
+"k": "d-korenje-6",
+"t": "Daj mi šest korenčkov."
+},
+{
+"k": "d-korenje-7",
+"t": "Daj mi sedem korenčkov."
+},
+{
+"k": "d-korenje-8",
+"t": "Daj mi osem korenčkov."
+},
+{
+"k": "d-korenje-9",
+"t": "Daj mi devet korenčkov."
+},
+{
+"k": "d-korenje-10",
+"t": "Daj mi deset korenčkov."
+},
+{
+"k": "d-kostanj-1",
+"t": "Daj mi en kostanj."
+},
+{
+"k": "d-kostanj-2",
+"t": "Daj mi dva kostanja."
+},
+{
+"k": "d-kostanj-3",
+"t": "Daj mi tri kostanje."
+},
+{
+"k": "d-kostanj-4",
+"t": "Daj mi štiri kostanje."
+},
+{
+"k": "d-kostanj-5",
+"t": "Daj mi pet kostanjev."
+},
+{
+"k": "d-kostanj-6",
+"t": "Daj mi šest kostanjev."
+},
+{
+"k": "d-kostanj-7",
+"t": "Daj mi sedem kostanjev."
+},
+{
+"k": "d-kostanj-8",
+"t": "Daj mi osem kostanjev."
+},
+{
+"k": "d-kostanj-9",
+"t": "Daj mi devet kostanjev."
+},
+{
+"k": "d-kostanj-10",
+"t": "Daj mi deset kostanjev."
+},
+{
+"k": "d-riba-1",
+"t": "Daj mi eno ribo."
+},
+{
+"k": "d-riba-2",
+"t": "Daj mi dve ribi."
+},
+{
+"k": "d-riba-3",
+"t": "Daj mi tri ribe."
+},
+{
+"k": "d-riba-4",
+"t": "Daj mi štiri ribe."
+},
+{
+"k": "d-riba-5",
+"t": "Daj mi pet rib."
+},
+{
+"k": "d-riba-6",
+"t": "Daj mi šest rib."
+},
+{
+"k": "d-riba-7",
+"t": "Daj mi sedem rib."
+},
+{
+"k": "d-riba-8",
+"t": "Daj mi osem rib."
+},
+{
+"k": "d-riba-9",
+"t": "Daj mi devet rib."
+},
+{
+"k": "d-riba-10",
+"t": "Daj mi deset rib."
+},
+{
+"k": "d-marjetica-1",
+"t": "Daj mi eno marjetico."
+},
+{
+"k": "d-marjetica-2",
+"t": "Daj mi dve marjetici."
+},
+{
+"k": "d-marjetica-3",
+"t": "Daj mi tri marjetice."
+},
+{
+"k": "d-marjetica-4",
+"t": "Daj mi štiri marjetice."
+},
+{
+"k": "d-marjetica-5",
+"t": "Daj mi pet marjetic."
+},
+{
+"k": "d-marjetica-6",
+"t": "Daj mi šest marjetic."
+},
+{
+"k": "d-marjetica-7",
+"t": "Daj mi sedem marjetic."
+},
+{
+"k": "d-marjetica-8",
+"t": "Daj mi osem marjetic."
+},
+{
+"k": "d-marjetica-9",
+"t": "Daj mi devet marjetic."
+},
+{
+"k": "d-marjetica-10",
+"t": "Daj mi deset marjetic."
+},
+{
 "k": "v-jabolko",
 "t": "Koliko je jabolk?"
 },
@@ -89,65 +488,80 @@
 "t": "Koliko je hrušk?"
 },
 {
-"k": "v-jagoda",
-"t": "Koliko je jagod?"
-},
-{
-"k": "v-banana",
-"t": "Koliko je banan?"
-},
-{
-"k": "v-limona",
-"t": "Koliko je limon?"
-},
-{
-"k": "v-pomaranca",
-"t": "Koliko je pomaranč?"
+"k": "v-sliva",
+"t": "Koliko je sliv?"
 },
 {
 "k": "v-cesnja",
 "t": "Koliko je češenj?"
 },
 {
-"k": "v-sliva",
-"t": "Koliko je sliv?"
-},
-{
 "k": "v-goba",
 "t": "Koliko je gob?"
 },
 {
-"k": "v-polz",
-"t": "Koliko je polžev?",
-"n": "Kóliko je pólžev?"
+"k": "v-lesnik",
+"t": "Koliko je lešnikov?"
 },
 {
-"k": "v-metulj",
-"t": "Koliko je metuljev?"
+"k": "v-korenje",
+"t": "Koliko je korenčkov?"
 },
 {
-"k": "v-cebela",
-"t": "Koliko je čebel?"
-},
-{
-"k": "v-pikapolonica",
-"t": "Koliko je pikapolonic?"
-},
-{
-"k": "v-marjetica",
-"t": "Koliko je marjetic?"
+"k": "v-kostanj",
+"t": "Koliko je kostanjev?"
 },
 {
 "k": "v-riba",
 "t": "Koliko je rib?"
 },
 {
-"k": "v-zvezda",
-"t": "Koliko je zvezd?"
+"k": "v-marjetica",
+"t": "Koliko je marjetic?"
+},
+{
+"k": "z-medved",
+"t": "Živijo, jaz sem medved!"
+},
+{
+"k": "z-jez",
+"t": "Živijo, jaz sem jež!"
+},
+{
+"k": "z-polh",
+"t": "Živijo, jaz sem polh!"
+},
+{
+"k": "z-svizec",
+"t": "Živijo, jaz sem svizec!"
+},
+{
+"k": "z-lipicanec",
+"t": "Živijo, jaz sem lipicanec!"
+},
+{
+"k": "z-vidra",
+"t": "Živijo, jaz sem vidra!"
+},
+{
+"k": "z-jelen",
+"t": "Živijo, jaz sem jelen!"
+},
+{
+"k": "z-prasic",
+"t": "Živijo, jaz sem pujs!"
+},
+{
+"k": "z-zlatorog",
+"t": "Živijo, jaz sem Zlatorog!"
 },
 {
 "k": "i-uvod",
-"t": "Preštej in poberi! Izberi stopnjo."
+"t": "Lačne živali! Nahrani jih in pomagaj jim šteti."
+},
+{
+"k": "i-drevo",
+"t": "Otresi drevo!"
 },
 {
 "k": "i-poberi",
@@ -158,8 +572,40 @@
 "t": "Koliko jih je v košari?"
 },
 {
+"k": "i-daj",
+"t": "Ko jih imaš dovolj, pritisni Daj."
+},
+{
+"k": "i-vec",
+"t": "Kdo ima več?"
+},
+{
+"k": "i-manj",
+"t": "Kdo ima manj?"
+},
+{
+"k": "i-pojedel",
+"t": "Koliko jih je pojedel?"
+},
+{
 "k": "i-skupaj",
 "t": "Preštejva skupaj."
+},
+{
+"k": "f-hvala",
+"t": "Hvala! Mmm, slastno!"
+},
+{
+"k": "f-njam",
+"t": "Njam, njam! Hvala!"
+},
+{
+"k": "f-premalo",
+"t": "To je premalo. Dodaj še kakšnega."
+},
+{
+"k": "f-prevec",
+"t": "Ojoj, to je preveč! Nekaj jih vzemi ven."
 },
 {
 "k": "f-bravo",
@@ -183,7 +629,11 @@
 },
 {
 "k": "f-vse",
-"t": "Preštel si vse!"
+"t": "Nahranil si vse živali!"
+},
+{
+"k": "f-nova",
+"t": "Na tvoj travnik je prišla nova žival!"
 },
 {
 "k": "f-odklenil",
