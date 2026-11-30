@@ -139,7 +139,7 @@
 "z-prasic": "Živijo, jaz sem divji prašič!",
 "z-zlatorog": "Živijo, jaz sem Zlatorog!",
 "i-uvod": "Lačne živali! Nahrani jih in pomagaj jim šteti.",
-"i-drevo": "Otresi drevo!",
+"i-drevo": "Otresi drevo in mu naberi sadeže!",
 "i-poberi": "Poberi jih v košaro in štej.",
 "i-koliko": "Koliko jih je v košari?",
 "i-daj": "Ko jih imaš dovolj, pritisni Daj.",
@@ -169,6 +169,17 @@
 "i-najvecji": "Pokaži največji korenček.",
 "i-najmanjsi": "Pokaži najmanjši korenček.",
 "i-uredi": "Tapni jih po vrsti, od najmanjšega do največjega.",
-"i-ujemi": "Ujemi jih s košaro!",
-"f-storz": "Ups, to je storž!"
+"i-ujemi": "Ujemi hrano s košaro!",
+"f-storz": "Ups, to je storž!",
+"l-medved": "Medved je lačen!",
+"l-jez": "Jež je lačen!",
+"l-polh": "Polh je lačen!",
+"l-svizec": "Svizec je lačen!",
+"l-vidra": "Vidra je lačna!",
+"l-lipicanec": "Lipicanec je lačen!",
+"l-jelen": "Jelen je lačen!",
+"l-prasic": "Divji prašič je lačen!",
+"i-pazi-m": "Pazi, koliko jih bo pojedel!",
+"i-pazi-z": "Pazi, koliko jih bo pojedla!",
+"i-pojedla": "Koliko jih je pojedla?"
 }
