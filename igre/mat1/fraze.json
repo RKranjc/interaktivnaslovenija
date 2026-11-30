@@ -561,7 +561,7 @@
 },
 {
 "k": "i-drevo",
-"t": "Otresi drevo!"
+"t": "Otresi drevo in mu naberi sadeže!"
 },
 {
 "k": "i-poberi",
@@ -681,10 +681,54 @@
 },
 {
 "k": "i-ujemi",
-"t": "Ujemi jih s košaro!"
+"t": "Ujemi hrano s košaro!"
 },
 {
 "k": "f-storz",
 "t": "Ups, to je storž!"
+},
+{
+"k": "l-medved",
+"t": "Medved je lačen!"
+},
+{
+"k": "l-jez",
+"t": "Jež je lačen!"
+},
+{
+"k": "l-polh",
+"t": "Polh je lačen!"
+},
+{
+"k": "l-svizec",
+"t": "Svizec je lačen!"
+},
+{
+"k": "l-vidra",
+"t": "Vidra je lačna!"
+},
+{
+"k": "l-lipicanec",
+"t": "Lipicanec je lačen!"
+},
+{
+"k": "l-jelen",
+"t": "Jelen je lačen!"
+},
+{
+"k": "l-prasic",
+"t": "Divji prašič je lačen!"
+},
+{
+"k": "i-pazi-m",
+"t": "Pazi, koliko jih bo pojedel!"
+},
+{
+"k": "i-pazi-z",
+"t": "Pazi, koliko jih bo pojedla!"
+},
+{
+"k": "i-pojedla",
+"t": "Koliko jih je pojedla?"
 }
 ]

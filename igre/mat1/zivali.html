@@ -352,6 +352,9 @@ async function eat(A,elems,r){ // predmeti poletijo k živali, žival je
  for(const e of elems){if(!alive(r))return;e.style.visibility='hidden';flyTo(e,ar.left+ar.width*.3,ar.top+ar.height*.4,380,.3);await wait(140)}
  await wait(260);sfx('njam');A.classList.remove('in');A.classList.add('munch');await wait(520);A.classList.remove('munch');A.classList.add('happy');hearts(A);
 }
+const ZENSKA=['vidra'];
+function intro(a,lacen=true){const first=!(save.met||[]).includes(a);if(first){save.met=[...(save.met||[]),a];store()}
+ return first?['z-'+a]:lacen?['l-'+a]:[]}
 function feed(a){fedNow.add(a);if(!save.fed.includes(a)){save.fed.push(a);store()}}
 function praise(){return pick(['f-bravo','f-odlicno','f-super','f-takoje'])}
 async function leave(A,r){await wait(900);if(!alive(r))return;A.classList.remove('happy');A.classList.add('out');await wait(800);if(alive(r)){t++;next()}}
@@ -391,7 +394,7 @@ function taskDaj(n,r){let R0w;
   miss++;tries++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
   say(k<n?'f-premalo':'f-prevec');
   if(tries>=2){bub.classList.add('hintme');setTimeout(()=>bub.classList.remove('hintme'),3000)}};
- talk(['z-'+a,`d-${food}-${n}`,t<2&&L<2?'i-daj':null]);
+ talk([...intro(a),`d-${food}-${n}`,t<2&&L<2?'i-daj':null]);
  $('repeat').onclick=()=>say([`d-${food}-${n}`]);
 }
 
@@ -424,7 +427,7 @@ function taskDrevo(n,r){
   numbers(G,n,lv.hi,G.H-G.bb-G.bw-Math.min(G.W*.17,G.H*.13,112)-24,async(b,x)=>{if(busy||b.classList.contains('no'))return;
    if(x===n){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);await talk([praise(),`n-${n}`]);b.parentNode.remove();await eat(A,[...K.items],r);if(!alive(r))return;say(pick(['f-hvala','f-njam']));leave(A,r);return}
    tm++;wrongAnswer(b,tm,n,r,K.items)})};
- talk(['z-'+a,'i-drevo']);$('repeat').onclick=()=>say('i-drevo');
+ talk([...intro(a),'i-drevo']);$('repeat').onclick=()=>say('i-drevo');
 }
 
 // 3) KDO IMA VEČ / MANJ: dve živali, vsaka s svojo skledo
@@ -462,14 +465,14 @@ function taskPojedel(n,r){
  const fw=G.tall?G.W:G.ax-G.aw*.55,per=5,rows=Math.ceil(n/per),s=Math.min(fw/(per*1.25),G.H*.15,110),x0=fw/2-(per-1)*s*1.15/2,y0=(G.tall?G.H*.42:G.H*.5)-(rows-1)*s*.6;
  const its=[];for(let i=0;i<n;i++){const rr=i/per|0,c=i%per;its.push(item(food,x0+c*s*1.15,y0+rr*s*1.25,s,.4+i*.04))}
  its.forEach(e=>e.style.pointerEvents='none');let busy=false,tm=0;
- (async()=>{await talk('z-'+a);if(!alive(r))return;
+ (async()=>{await talk(intro(a));if(!alive(r))return;
   // najprej skupaj preštejemo, koliko jih je
   for(let i=0;i<n;i++){if(!alive(r))return;its[i].classList.add('hl');if(lv.glas)await talk(`n-${i+1}`);else await wait(350);its[i].classList.remove('hl')}
-  await wait(500);
+  await wait(300);await talk(ZENSKA.includes(a)?'i-pazi-z':'i-pazi-m');if(!alive(r))return;
   const eaten=its.slice(n-k),ar=rectOf(A);
   for(const e of eaten){if(!alive(r))return;const g=el('ghost','',{left:e.style.left,top:e.style.top,width:px(s*.9),height:px(s*.9)});e.style.visibility='hidden';flyTo(e,ar.left+ar.width*.3,ar.top+ar.height*.4,420,.3);await wait(320);sfx('njam')}
   A.classList.remove('in');A.classList.add('munch');await wait(600);if(!alive(r))return;
-  say('i-pojedel');$('repeat').onclick=()=>say('i-pojedel');
+  const qk=ZENSKA.includes(a)?'i-pojedla':'i-pojedel';say(qk);$('repeat').onclick=()=>say(qk);
   numbers(G,k,5,G.tall?G.H*.6:G.H-G.H*.06-Math.min(G.W*.17,G.H*.13,112),async(b,x)=>{if(busy||b.classList.contains('no'))return;
    if(x===k){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);A.classList.remove('munch');A.classList.add('happy');hearts(A);await talk([praise(),`n-${k}`]);if(!alive(r))return;b.parentNode.remove();leave(A,r);return}
    tm++;wrongAnswer(b,tm,k,r,[...st.querySelectorAll('.ghost')])});
@@ -498,7 +501,7 @@ function taskVzorec(n,r){
   miss++;tm++;b.classList.add('no');
   if(tm>=2){for(let k=0;k<2;k++)for(const x of its.slice(0,unit.length)){x.classList.add('hl');await wait(380);x.classList.remove('hl')}
    d.querySelector(`[data-f="${ans}"]`).classList.add('hint')}else say('f-poskusi')});
- talk(['z-'+a,'i-naslednje']);$('repeat').onclick=()=>say('i-naslednje');
+ talk('i-naslednje');$('repeat').onclick=()=>say('i-naslednje');
 }
 
 // 6) SKUPAJ: dve skledi, koliko jih je skupaj (seštevanje do 10 / do 20 brez prehoda)
@@ -521,7 +524,7 @@ function taskSkupaj(n,r){
  numbers(G,sum,(lv.sum||10)+2,G.tall?G.H*.66:G.H*.74,async(b,x)=>{if(busy||b.classList.contains('no'))return;
   if(x===sum){busy=true;b.classList.add('ok');b.classList.remove('hint');hearts(b);await talk([praise(),`n-${sum}`]);if(!alive(r))return;await wait(300);t++;next();return}
   tm++;wrongAnswer(b,tm,sum,r,all)});
- talk(['z-'+a,'i-vsota']);$('repeat').onclick=()=>say('i-vsota');
+ talk('i-vsota');$('repeat').onclick=()=>say('i-vsota');
 }
 
 // 7) KJE JE: levo, desno, na drevesu, pod drevesom
@@ -557,7 +560,7 @@ function taskDolzina(n,r){
     busy=true;await talk(praise());if(!alive(r))return;await wait(300);t++;next();return}
    miss++;tm++;e.animate([{transform:'none'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:400});say('f-poskusi');
    if(tm>=2){const h=st.querySelector(`.it[data-r="${want}"]`);h&&h.classList.add('hintme')}}});
- talk(['z-'+a,q]);$('repeat').onclick=()=>say(q);
+ talk(q);$('repeat').onclick=()=>say(q);
 }
 
 // 9) UJEMI: sadeži padajo z neba, otrok jih lovi s košaro (pazi na storže)
@@ -585,7 +588,7 @@ function taskUjemi(n,r){
    else if(o.y>G.H+s){o.e.remove();falling.splice(falling.indexOf(o),1)}}
   requestAnimationFrame(loop)};
  const finishU=async()=>{falling.forEach(o=>o.e.remove());await wait(600);if(!alive(r))return;bub.remove();feed(a);await eat(A,[...K.items],r);if(!alive(r))return;await talk([pick(['f-hvala','f-njam']),`n-${N}`]);leave(A,r)};
- (async()=>{await talk(['z-'+a,`d-${food}-${N}`,'i-ujemi']);if(alive(r))requestAnimationFrame(loop)})();
+ (async()=>{await talk([...intro(a),`d-${food}-${N}`,'i-ujemi']);if(alive(r))requestAnimationFrame(loop)})();
  $('repeat').onclick=()=>say([`d-${food}-${N}`,'i-ujemi']);
 }
 
