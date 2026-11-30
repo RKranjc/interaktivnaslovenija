@@ -642,5 +642,49 @@
 {
 "k": "f-konec",
 "t": "Prišel si do konca!"
+},
+{
+"k": "i-naslednje",
+"t": "Kaj pride naslednje?"
+},
+{
+"k": "i-vsota",
+"t": "Koliko jih je skupaj?"
+},
+{
+"k": "i-levo",
+"t": "Pokaži žival, ki je levo od drevesa."
+},
+{
+"k": "i-desno",
+"t": "Pokaži žival, ki je desno od drevesa."
+},
+{
+"k": "i-na",
+"t": "Pokaži žival, ki je na drevesu."
+},
+{
+"k": "i-pod",
+"t": "Pokaži žival, ki je pod drevesom."
+},
+{
+"k": "i-najvecji",
+"t": "Pokaži največji korenček."
+},
+{
+"k": "i-najmanjsi",
+"t": "Pokaži najmanjši korenček."
+},
+{
+"k": "i-uredi",
+"t": "Tapni jih po vrsti, od najmanjšega do največjega."
+},
+{
+"k": "i-ujemi",
+"t": "Ujemi jih s košaro!"
+},
+{
+"k": "f-storz",
+"t": "Ups, to je storž!"
 }
 ]

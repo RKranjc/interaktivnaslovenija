@@ -1,5 +1,5 @@
 {
-  "opis": "Lačne živali: travnik, drevo, hrana",
+  "opis": "Lačne živali: Zlatorog (cel) in storž",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -66,6 +66,14 @@
     {
       "ime": "skleda",
       "prompt": "an empty round wooden bowl, seen slightly from above, wide and shallow"
+    },
+    {
+      "ime": "zlatorog",
+      "prompt": "Zlatorog, the legendary white chamois of the Julian Alps from Slovenian folklore: a white chamois (mountain goat) with shining GOLDEN curved horns, standing on all four legs, full body side view facing left, friendly face. The whole animal including the full horns must be completely inside the image with empty space above the horns."
+    },
+    {
+      "ime": "storz",
+      "prompt": "one single brown spruce pine cone"
     }
   ]
 }
