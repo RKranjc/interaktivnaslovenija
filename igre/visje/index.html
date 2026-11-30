@@ -108,6 +108,7 @@ svg.i{width:60%;height:60%;fill:none;stroke:var(--line);stroke-width:2.4;stroke-
 .mc .f{background:#fffbeb;transform:rotateY(180deg)}.mc .f img{width:82%;height:82%;object-fit:contain}
 .mc.found .f{background:#dfe8cc}
 .cover{width:var(--m);height:var(--m);border-radius:14px;border:3px solid var(--line);background:var(--noise),repeating-linear-gradient(45deg,#e2a93b,#e2a93b 10px,#eab95a 10px,#eab95a 20px);display:grid;place-items:center}
+.cover.shown{background:none;border:0}.q:has(.shown){padding-bottom:12px;border-bottom:3px dashed #5b3a2255}
 .shp{width:clamp(56px,8vw,84px);height:clamp(56px,8vw,84px)}
 .claps{display:flex;gap:2px}.claps svg{width:26px;height:26px}
 /* vrh */
@@ -409,12 +410,12 @@ const T={
  senca(C,r){const ws=shuffle(WORDS).slice(0,3),w=ws[0];q(C,`<img class="pic shadow" src="${wimg(w)}" alt="Senca">`);
   const o=shuffle(ws);choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(w),{onRight:async()=>{C.querySelector('.pic').classList.remove('shadow');await talk([praise(),'w-'+w.id])}});say('i-senca');rep('i-senca')},
  async izginila(C,r){const k=save.lm<4?3:save.lm<9?4:5,ws=shuffle(WORDS).slice(0,k+2),show=ws.slice(0,k),gone=rnd(0,k-1),m=Math.min((C.clientWidth-40)/k-12,150);
-  const Q=q(C,show.map(w=>`<span class="cover" style="--m:${m}px;background:#fffbeb"><img src="${wimg(w)}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`).join(''));
+  const Q=q(C,show.map(w=>`<span class="cover shown" style="--m:${m}px"><img src="${wimg(w)}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`).join(''));
   await talk('i-zapomni');rep('i-zapomni');await wait(Math.max(1500,3200-save.lm*80));if(!alive(r))return;
   Q.innerHTML=show.map(()=>`<span class="cover" style="--m:${m}px"></span>`).join('');sfx('flip');await wait(900);if(!alive(r))return;
-  Q.innerHTML=show.map((w,i)=>i===gone?`<span class="slot" style="width:${m}px;height:${m}px">?</span>`:`<span class="cover" style="--m:${m}px;background:#fffbeb"><img src="${wimg(w)}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`).join('');
+  Q.innerHTML=show.map((w,i)=>i===gone?`<span class="slot" style="width:${m}px;height:${m}px">?</span>`:`<span class="cover shown" style="--m:${m}px"><img src="${wimg(w)}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`).join('');
   const o=shuffle([show[gone],ws[k],ws[k+1]]);
-  choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(show[gone]),{onRight:async()=>{Q.children[gone].outerHTML=`<span class="cover" style="--m:${m}px;background:#dfe8cc"><img src="${wimg(show[gone])}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`;await talk([praise(),'w-'+show[gone].id])}});
+  choose(C,r,o.map(x=>`<img src="${wimg(x)}" alt="">`),o.indexOf(show[gone]),{onRight:async()=>{Q.children[gone].outerHTML=`<span class="cover shown" style="--m:${m}px"><img src="${wimg(show[gone])}" alt="" style="width:85%;height:85%;object-fit:contain"></span>`;await talk([praise(),'w-'+show[gone].id])}});
   say('i-izginila');rep('i-izginila')},
 
  // SLOVENŠČINA
