@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lačne živali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="slike/travnik.webp">
+<style>
+/* Lačne živali – matematika 1. razred. Slog kot Moja Slovenija in Zlogolov: naslikane sličice, barvice, rjave obrobe. */
+:root{color-scheme:light;--card:#fbf3e1;--line:#5b3a22;--ink:#4a2f1c;--ochre:#e2a93b;--brick:#c4583a;--sage:#8fa86a;--soft:#5b3a2240;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+ --hand:"Patrick Hand","Comic Sans MS",cursive;--print:Andika,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:400 21px/1.3 var(--hand);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+ background:#9cc65a url(slike/travnik.webp) center 30%/cover no-repeat}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible{outline:3px dashed var(--brick);outline-offset:4px}
+svg.i{width:60%;height:60%;fill:none;stroke:var(--line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp{position:relative;isolation:isolate;color:#4a2f1c}
+.pp::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--noise),var(--bg,var(--card));border:3px solid var(--line);box-shadow:3px 5px 0 var(--soft)}
+.ibtn,.num,.pill,.lvl,.bubble{border-radius:16px 22px 15px 20px/20px 15px 22px 16px}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center}
+.screen.on{display:flex}
+/* domov */
+#home{padding:max(16px,env(safe-area-inset-top)) 14px 14px;overflow-y:auto}
+h1{margin:clamp(6px,4vh,40px) 0 0;font:700 clamp(40px,9vw,86px)/1.05 var(--print);text-align:center;color:var(--ochre);-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:3px 5px 0 var(--soft)}
+h1 span{color:var(--brick)}
+.sub{margin:6px 0 10px;font-size:25px;text-align:center;background:#fbf3e1cc;border-radius:14px;padding:2px 14px}
+.parade{display:flex;align-items:flex-end;justify-content:center;gap:2vw;height:clamp(90px,17vh,160px);margin:4px 0 12px}
+.parade img{height:100%;animation:bob 2.4s ease-in-out infinite}.parade img:nth-child(2){animation-delay:-.8s;height:80%}.parade img:nth-child(3){animation-delay:-1.6s;height:90%}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.levels{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.5vw,20px);width:min(820px,100%)}
+.lvl{width:clamp(130px,27vw,150px);padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s}
+.lvl:active{transform:translateY(3px)}
+.lvl b{font:700 42px/1 var(--print)}.lvl small{font-size:19px;line-height:1.1;text-align:center}
+.lvl .who{display:flex;gap:2px;height:34px;margin-top:2px}.lvl .who img{height:100%}
+.lvl.lock{--bg:#e3d6ba;cursor:default;opacity:.8}.lvl.lock svg.i{width:46px;height:46px;margin:22px 0}
+.lvl.cur{--bg:#fff7df}.lvl.cur::after{content:"";position:absolute;inset:-8px;border:3px dashed var(--ochre);border-radius:20px;animation:glow 1.6s infinite}
+@keyframes glow{50%{opacity:.3}}
+.st{display:flex;gap:1px}.st svg{width:20px;height:20px}
+.star{fill:#e6dbc2;stroke:#b8a684;stroke-width:1.6}.star.on{fill:var(--ochre);stroke:var(--line)}
+.pill{min-height:58px;padding:0 24px;font-size:26px;--bg:var(--ochre);display:inline-flex;align-items:center;gap:10px}.pill.alt{--bg:var(--card)}
+.pill:active{transform:translateY(3px)}
+#toMeadow{margin-top:18px}
+.musbtn{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:5}
+/* igra */
+.bar{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 0}
+.ibtn{width:54px;height:54px;flex:none;display:grid;place-items:center}
+.ibtn:active{transform:translateY(3px)}.ibtn.off svg.i{opacity:.35}
+.dots{flex:1;display:flex;justify-content:center;gap:10px}
+.dots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);box-shadow:2px 3px 0 var(--soft)}
+.dots i.done{background:var(--ochre)}.dots i.now{background:var(--sage);transform:scale(1.2)}
+.stage{position:absolute;inset:0}
+.spr{position:absolute;pointer-events:none}
+.spr img,.it img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.animal{transform-origin:50% 100%;filter:drop-shadow(4px 6px 0 #3a281830)}
+.animal.in{animation:walkin .9s cubic-bezier(.3,1.2,.5,1) backwards}
+.animal.out{transition:translate .8s ease-in,opacity .8s;translate:60vw 0;opacity:0}
+.animal.happy{animation:happy .5s 3}
+.animal.munch{animation:munch .25s 2}
+.animal.tap{pointer-events:auto;cursor:pointer}
+.animal.right{animation-name:walkinR}
+@keyframes walkin{from{translate:45vw 0;opacity:0}}
+@keyframes walkinR{from{translate:-45vw 0;opacity:0}}
+@keyframes happy{50%{transform:translateY(-22px) rotate(-4deg)}}
+@keyframes munch{50%{transform:scale(1.05,.93)}}
+.shadow{position:absolute;border-radius:50%;background:#3a281826;filter:blur(3px);pointer-events:none}
+.bubble{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;padding:6px 14px 6px 16px;font:700 clamp(40px,7vh,60px)/1 var(--print);animation:popin .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.bubble img{height:clamp(44px,7.5vh,64px)}
+.bubble::after{content:"";position:absolute;bottom:-14px;right:30%;width:22px;height:22px;background:var(--card);border-right:3px solid var(--line);border-bottom:3px solid var(--line);rotate:45deg;border-radius:0 0 6px 0}
+@keyframes popin{from{scale:0}}
+.tree{transform-origin:50% 95%}
+.tree.shake{animation:shake2 .5s}
+.tree.tap{pointer-events:auto;cursor:pointer}
+.tree.hintme{animation:wiggle 1.4s infinite}
+@keyframes shake2{20%{rotate:-4deg}40%{rotate:4deg}60%{rotate:-3deg}80%{rotate:2deg}}
+@keyframes wiggle{0%,70%,100%{rotate:0}80%{rotate:-2deg}90%{rotate:2deg}}
+.it{position:absolute;translate:-50% -50%;cursor:pointer;transition:scale .15s;filter:drop-shadow(2px 4px 0 #3a281830)}
+.it:active{scale:.9}
+.it.show{animation:popin .35s backwards}
+.it.hl{scale:1.25;transition:scale .2s}
+.ghost{position:absolute;translate:-50% -50%;border:3px dashed #5b3a22aa;border-radius:50%;background:#fbf3e155;pointer-events:none;animation:popin .3s}
+.basket{z-index:2}
+.basket.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.08,.92)}}
+.pile{position:absolute;z-index:3}
+.pile .it{transition:left .25s,top .25s}
+.daj{position:absolute;z-index:5;min-height:68px;font:700 34px var(--print);padding:0 26px;--bg:var(--sage);color:#fff;-webkit-text-stroke:1px var(--line);animation:popin .4s backwards}
+.daj svg.i{width:38px;height:38px;stroke:#fff}
+.nums{position:absolute;z-index:5;display:flex;gap:clamp(10px,2.5vw,20px);translate:-50% 0}
+.num{width:clamp(76px,min(17vw,13vh),112px);aspect-ratio:1;display:grid;place-items:center;font:700 clamp(40px,min(9vw,7.5vh),62px)/1 var(--print);animation:popin .35s backwards}
+.num:nth-child(2){animation-delay:.08s;rotate:1.5deg}.num:nth-child(3){animation-delay:.16s;rotate:-1.5deg}
+.num:active{transform:translateY(3px)}
+.num.no{animation:shake .4s;opacity:.45}.num.ok{--bg:#dfe8cc}
+.num.hint,.hintme{animation:hop 1s infinite}.num.hint{--bg:#fde9b8}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-12px)}}
+.heart{position:fixed;z-index:30;width:34px;height:34px;pointer-events:none;animation:float 1.4s ease-out forwards}
+@keyframes float{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+/* travnik */
+#meadow{padding:max(10px,env(safe-area-inset-top)) 12px 12px}
+#meadow h2{margin:8px 0 0;font:700 clamp(34px,7vw,60px)/1 var(--print);color:var(--ochre);-webkit-text-stroke:2.5px var(--line);paint-order:stroke fill;text-shadow:3px 4px 0 var(--soft)}
+#meadow .sub{margin-top:8px}
+.mfield{position:relative;flex:1;width:100%}
+.mfield .m{position:absolute;translate:-50% -100%;transform-origin:50% 100%;cursor:pointer}
+.mfield .m img{width:100%;display:block}
+.mfield .m.not img{filter:brightness(0) opacity(.22)}
+.mfield .m.not::after{content:"?";position:absolute;left:50%;top:40%;translate:-50% -50%;font:700 44px var(--print);color:#fbf3e1;-webkit-text-stroke:2px var(--line)}
+.mfield .m:not(.not){animation:bob 2.6s ease-in-out infinite}
+.mback{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px}
+/* konec */
+.over{position:fixed;inset:0;background:#3a28184d;display:none;place-items:center;z-index:20;padding:16px}
+.over.on{display:grid}
+.box{border-radius:28px;padding:24px 28px;text-align:center;width:min(440px,100%);rotate:-1deg}
+.box h2{margin:0;font:700 54px/1 var(--print);color:var(--brick);-webkit-text-stroke:2px var(--line);paint-order:stroke fill}
+.big{display:flex;justify-content:center;gap:6px;margin:10px 0}.big svg{width:60px;height:60px}
+.box .fed{display:flex;justify-content:center;gap:4px;height:70px;margin:6px 0}.box .fed img{height:100%}
+.box .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.conf{position:fixed;top:-20px;width:14px;height:16px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards;border-radius:40% 60% 45% 55%}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf,.heart{display:none}.num.hint,.hintme,.lvl.cur::after,.parade img,.mfield .m{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.6 7.4M6 10v9.6h4.5v-5.4h3v5.4H18V10"/></symbol>
+ <symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9.2h3.6L12.5 5v14l-4.9-4.2H4z"/><path d="M15.6 9.2c1.3 1.6 1.3 4 0 5.6M18.3 6.6c2.7 3 2.7 7.8 0 10.8"/></symbol>
+ <symbol id="i-mus" viewBox="0 0 24 24"><path d="M9 17.5V5.6l10-2.1v11.8"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1"/><ellipse cx="16.6" cy="15.4" rx="2.6" ry="2.1"/><path d="M9 9.2l10-2.1"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7M12 14.5v2.4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.3.6-4.8 4.2 1.5 6.3L12 16.5l-5.7 3.3 1.5-6.3L3 9.3l6.3-.6z"/></symbol>
+ <symbol id="i-give" viewBox="0 0 24 24"><path d="M3 13.5h3.5l3.2 2.3h4.6a1.6 1.6 0 0 1 0 3.2H9.6M13.8 16l4.6-2.6a1.6 1.6 0 0 1 2 2.4l-6 4.4H6.5L3 20"/><path d="M12 3.8c1.2-1.4 3.6-.9 3.6 1.2 0 1.9-3.6 4.2-3.6 4.2S8.4 6.9 8.4 5c0-2.1 2.4-2.6 3.6-1.2z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 14.8 3 8.8C3 5.9 5.2 4 7.6 4c1.8 0 3.3 1 4.4 2.6C13.1 5 14.6 4 16.4 4 18.8 4 21 5.9 21 8.8c0 6-9 11.7-9 11.7z"/></symbol>
+ <symbol id="i-meadow" viewBox="0 0 24 24"><path d="M2.5 19.5c3-3.5 6-5 9.5-5s6.5 1.5 9.5 5M7 11.5V8M7 8c-1.6 0-2.6-1-2.6-2.4C6 5.6 7 6.6 7 8zm0 0c1.6 0 2.6-1 2.6-2.4C8 5.6 7 6.6 7 8zM17 12V7.5"/><circle cx="17" cy="6" r="1.8"/></symbol>
+</svg>
+
+<button class="ibtn pp musbtn" id="mus" aria-label="Glasba"><svg class="i"><use href="#i-mus"/></svg></button>
+
+<section class="screen on" id="home">
+ <h1>LAČNE <span>ŽIVALI</span></h1>
+ <p class="sub">Nahrani živali in jim pomagaj šteti</p>
+ <div class="parade"><img src="../../s/zival_jez.webp" alt=""><img src="../../s/zival_polh.webp" alt=""><img src="../../s/zival_medved.webp" alt=""></div>
+ <div class="levels" id="levels"></div>
+ <button class="pill pp alt" id="toMeadow"><svg class="i" style="width:34px;height:34px"><use href="#i-meadow"/></svg>Moj travnik</button>
+</section>
+
+<section class="screen" id="game">
+ <div class="stage" id="stage"></div>
+ <div class="bar">
+  <button class="ibtn pp" id="back" aria-label="Domov"><svg class="i"><use href="#i-home"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button class="ibtn pp" id="repeat" aria-label="Ponovi navodilo"><svg class="i"><use href="#i-say"/></svg></button>
+  <button class="ibtn pp" id="mus2" aria-label="Glasba"><svg class="i"><use href="#i-mus"/></svg></button>
+ </div>
+</section>
+
+<section class="screen" id="meadow">
+ <button class="ibtn pp mback" id="mback" aria-label="Domov"><svg class="i"><use href="#i-home"/></svg></button>
+ <h2>MOJ TRAVNIK</h2>
+ <p class="sub" id="msub"></p>
+ <div class="mfield" id="mfield"></div>
+</section>
+
+<div class="over" id="over">
+ <div class="box pp">
+  <h2>BRAVO!</h2>
+  <div class="big" id="endstars"></div>
+  <p id="endmsg"></p>
+  <div class="fed" id="endfed"></div>
+  <div class="row">
+   <button class="pill pp alt" id="again">Še enkrat</button>
+   <button class="pill pp" id="next">Naprej</button>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.random()*a.length|0];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ---- slike ----
+const Z='../../zlogi/slike/',M='slike/',S='../../s/zival_';
+const FOOD={jabolko:Z+'jabolko.png',hruska:Z+'hruska.png',sliva:M+'sliva.webp',cesnja:M+'cesnja.webp',goba:M+'goba.webp',lesnik:M+'lesnik.webp',
+ korenje:M+'korenje.webp',kostanj:M+'kostanj.webp',riba:Z+'riba.png',marjetica:Z+'marjetica.png'};
+// žival: hrana, ki jo prosi; sadje z drevesa (če ga je)
+const AN={medved:{f:['jabolko'],tree:['jabolko','cesnja']},jez:{f:['goba']},polh:{f:['lesnik']},svizec:{f:['marjetica']},
+ vidra:{f:['riba']},lipicanec:{f:['korenje']},jelen:{f:['kostanj']},prasic:{f:['sliva'],tree:['hruska','sliva']},zlatorog:{f:[]}};
+const MEADOW=['medved','jez','polh','svizec','vidra','lipicanec','jelen','prasic','zlatorog'];
+const img=k=>S+k+'.webp';
+
+// ---- stopnje (1. razred: štetje in primerjanje do 20, seštevanje/odštevanje do 10) ----
+// naloge: daj = daj mi točno N; drevo = otresi in preštej; vec = kdo ima več/manj; pojedel = koliko je pojedel
+const LEVELS=[
+ {name:'Do 5', lo:1,hi:5, types:['daj','drevo','daj','drevo','daj','drevo'],an:['jez','medved','polh'],glas:true},
+ {name:'Do 10',lo:3,hi:10,types:['daj','drevo','vec','daj','drevo','vec'],an:['jez','medved','polh','svizec','vidra'],glas:true},
+ {name:'Do 10',lo:3,hi:10,types:['daj','pojedel','drevo','vec','pojedel','daj'],an:['polh','svizec','vidra','lipicanec','medved'],glas:true,opis:'pojedel'},
+ {name:'Do 20',lo:8,hi:20,types:['drevo','vec','daj','pojedel','drevo','vec'],an:['lipicanec','jelen','prasic','vidra','svizec'],glas:true},
+ {name:'Do 20',lo:8,hi:20,types:['drevo','vec','daj','pojedel','vec','drevo'],an:['jelen','prasic','medved','jez','lipicanec'],glas:false,opis:'štej sam'}];
+
+// ---- shranjevanje ----
+let save={stars:{},fed:[]};
+try{save=Object.assign(save,JSON.parse(localStorage.getItem('mat1-zivali-v1')||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem('mat1-zivali-v1',JSON.stringify(save))}catch(e){}};
+const STARS=n=>[0,1,2].map(k=>`<svg class="star${k<n?' on':''}"><use href="#i-star"/></svg>`).join('');
+const unlocked=i=>i==0||!!save.stars[i-1];
+
+// ---- zvok ----
+let actx=null,SPR=null,SPRI=null,sprRaw=null,TXT={},seq=0,cur=null,voice=null;
+const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(x=>/^sl/i.test(x.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+fetch('fraze.json').then(r=>r.ok?r.json():[]).then(a=>a.forEach(p=>TXT[p.k]=p.t)).catch(()=>{});
+fetch('zvok.json').then(r=>r.ok?r.json():null).then(j=>SPRI=j).catch(()=>{});
+fetch('zvok.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){sprRaw=b;decodeSpr()}}).catch(()=>{});
+function ensureAudio(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)()}
+function decodeSpr(){if(SPR||!sprRaw||!actx)return;const raw=sprRaw;sprRaw=null;try{const p=actx.decodeAudioData(raw,b=>SPR=b,()=>{});p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function stopVoice(){seq++;try{cur&&cur.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function talk(keys){
+ keys=[].concat(keys).filter(Boolean);stopVoice();const my=seq;
+ const tts=k=>new Promise(r=>{if(!voice||!TXT[k])return setTimeout(r,250);try{const u=new SpeechSynthesisUtterance(TXT[k]);u.lang='sl-SI';u.voice=voice;u.rate=.95;u.onend=u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}});
+ const one=k=>new Promise(r=>{decodeSpr();if(!SPR||!SPRI||!SPRI[k])return tts(k).then(r);const [st,du]=SPRI[k],src=actx.createBufferSource();src.buffer=SPR;src.connect(actx.destination);cur=src;src.onended=()=>r();src.start(0,st,du)});
+ return (async()=>{for(const k of keys){if(my!==seq)return false;await one(k)}return my===seq})();
+}
+const say=k=>{talk(k)};
+function sfx(kind,n=0){try{ensureAudio();const t=actx.currentTime;
+ if(kind==='pop'){const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(420+n*30,t);o.frequency.exponentialRampToValueAtTime(820+n*30,t+.08);
+  g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.18)}
+ if(kind==='back'){const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(380,t+.1);
+  g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.16)}
+ if(kind==='njam'){for(let i=0;i<2;i++){const b=actx.createBuffer(1,actx.sampleRate*.09,actx.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);
+  const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=900;g.gain.value=.5;s.connect(f).connect(g).connect(actx.destination);s.start(t+i*.13)}}
+ if(kind==='shake'){for(let i=0;i<6;i++){const b=actx.createBuffer(1,actx.sampleRate*.06,actx.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);
+  const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=b;f.type='highpass';f.frequency.value=2500;g.gain.value=.25;s.connect(f).connect(g).connect(actx.destination);s.start(t+i*.07)}}
+ if(kind==='thud'){const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(70,t+.1);
+  g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.15)}
+}catch(e){}}
+
+// ---- glasba ----
+let musicOn=save.music!==false,mEl=null;
+function startMusic(){if(!musicOn)return;try{if(!mEl){mEl=new Audio('../../zlogi/glasba/2.mp3');mEl.loop=true;mEl.volume=.22}mEl.play().catch(()=>{})}catch(e){}}
+function stopMusic(){try{mEl&&mEl.pause()}catch(e){}}
+function musIcons(){for(const id of ['mus','mus2']){$(id).classList.toggle('off',!musicOn);$(id).setAttribute('aria-label',musicOn?'Glasba vklopljena':'Glasba izklopljena')}}
+$('mus').onclick=$('mus2').onclick=()=>{musicOn=!musicOn;save.music=musicOn;store();musicOn?startMusic():stopMusic();musIcons()};musIcons();
+let greeted=false;
+addEventListener('pointerdown',e=>{try{ensureAudio();actx.resume();decodeSpr()}catch(_){}
+ if(!e.target.closest('#mus,#mus2'))startMusic();
+ if(!greeted&&$('home').classList.contains('on')&&!e.target.closest('.lvl,#toMeadow')){greeted=true;say('i-uvod')}});
+
+// ---- zasloni ----
+function show(id){for(const s of ['home','game','meadow'])$(s).classList.toggle('on',s===id);$('mus').style.display=id==='game'?'none':''}
+function home(){
+ stopVoice();run++;$('over').classList.remove('on');show('home');
+ const c=LEVELS.findIndex((_,i)=>!save.stars[i]);
+ $('levels').innerHTML=LEVELS.map((l,i)=>{const open=unlocked(i);
+  return `<button class="lvl pp${open?'':' lock'}${i===c?' cur':''}" data-l="${i}" ${open?'':'disabled'} aria-label="${open?'Stopnja '+(i+1)+': '+l.name:'Zaklenjeno'}">`+
+   (open?`<b>${i+1}</b><small>${l.name}${l.opis?' · '+l.opis:''}</small><span class="who">${l.an.slice(0,3).map(a=>`<img src="${img(a)}" alt="">`).join('')}</span><span class="st">${STARS(save.stars[i]||0)}</span>`:'<svg class="i"><use href="#i-lock"/></svg>')+'</button>'}).join('');
+ $('levels').querySelectorAll('.lvl:not(.lock)').forEach(b=>b.onclick=()=>start(+b.dataset.l));
+}
+function meadow(){
+ stopVoice();show('meadow');
+ const got=MEADOW.filter(a=>save.fed.includes(a)).length;
+ $('msub').textContent=got?`Nahranil si že ${got} od ${MEADOW.length} živali`:'Nahrani živali in prišle bodo na tvoj travnik';
+ const F=$('mfield'),W=F.clientWidth,H=F.clientHeight;
+ const pos=[[13,52],[37,50],[63,50],[87,52],[10,92],[30,90],[70,90],[90,92],[50,94]];
+ F.innerHTML=MEADOW.map((a,i)=>{const [x,y]=pos[i],w=Math.min(W*.19,H*.36,220)*(a==='zlatorog'?1.2:1);
+  return `<button class="m${save.fed.includes(a)?'':' not'}" data-a="${a}" style="left:${x}%;top:${y}%;width:${w}px;animation-delay:${-i*.37}s" aria-label="${a}"><img src="${img(a)}" alt=""></button>`}).join('');
+ F.querySelectorAll('.m:not(.not)').forEach(b=>b.onclick=()=>{say('z-'+b.dataset.a);b.animate([{transform:'none'},{transform:'translateY(-24px) rotate(-5deg)'},{transform:'none'}],{duration:500})});
+}
+$('toMeadow').onclick=meadow;$('mback').onclick=home;
+
+// ---- igra ----
+let L=0,lv=null,t=0,miss=0,plan=[],run=0,fedNow=new Set(),lastAn=null;
+const st=$('stage');
+const box=()=>({W:st.clientWidth,H:st.clientHeight});
+function start(l){
+ L=l;lv=LEVELS[l];t=0;miss=0;fedNow=new Set();
+ const pool=shuffle(Array.from({length:lv.hi-lv.lo+1},(_,i)=>lv.lo+i));
+ plan=lv.types.map((type,i)=>({type,n:pool[i%pool.length]}));
+ show('game');next();
+}
+function dots(){$('dots').innerHTML=lv.types.map((_,i)=>`<i class="${i<t?'done':i===t?'now':''}"></i>`).join('')}
+const DBG=window.__dbg={};
+function next(){if(t>=plan.length)return finish();dots();st.innerHTML='';const p=plan[t];({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel})[p.type](p.n,++run)}
+const alive=r=>r===run&&$('game').classList.contains('on');
+function chooseAnimal(filter=()=>true){const c=lv.an.filter(a=>a!==lastAn&&filter(a));const a=pick(c.length?c:lv.an.filter(filter));lastAn=a;return a}
+
+// elementi na sceni
+function el(cls,html,css){const d=document.createElement('div');d.className=cls;d.innerHTML=html||'';Object.assign(d.style,css||{});st.appendChild(d);return d}
+const px=v=>Math.round(v)+'px';
+function placeAnimal(a,x,bottom,w,cls=''){
+ const {H}=box();const d=el('spr animal in '+cls,`<img src="${img(a)}" alt="">`,{left:px(x-w/2),width:px(w),height:px(w),bottom:px(bottom)});
+ el('shadow','',{left:px(x-w*.4),width:px(w*.8),height:px(w*.1),bottom:px(bottom-w*.04)});
+ return d}
+const rectOf=e=>e.getBoundingClientRect();
+function layoutBase(withTree){
+ const {W,H}=box(),top=Math.max(80,H*.1);
+ const aw=Math.min(W*(W<H?.4:.3),H*.36,300),ax=W-aw*.55-W*.02,ab=H*.05;
+ const bw=Math.min(W*(W<H?.3:.24),H*.22,210),bx=W*.5,bb=H*.03;
+ const tw=withTree?Math.min(W*(W<H*.8?.75:.5),H*.62):0;
+ const tall=W<H*.8,fx1=tall?W*.97:ax-aw*.45,fy1=tall?H-Math.max(bb+bw,ab+aw)-14:H-bb-bw*.15;
+ return {W,H,top,aw,ax,ab,bw,bx,bb,tw,tall,fx1,fy1}
+}
+function makeBasket(G){
+ const b=el('spr basket','<img src="slike/kosara.webp" alt="">',{left:px(G.bx-G.bw/2),width:px(G.bw),height:px(G.bw),bottom:px(G.bb)});
+ // kupček v košari: nad odprtino, sličice se nalagajo od spodaj navzgor
+ const bh=G.bw*.88,top=G.H-G.bb-bh;
+ const pile=el('pile','',{left:px(G.bx-G.bw*.4),width:px(G.bw*.8),top:px(top-G.bw*.18),height:px(G.bw*.62)});
+ return {b,pile,items:[]}
+}
+function relayPile(K){
+ const n=K.items.length,w=K.pile.clientWidth,h=K.pile.clientHeight,per=n<=4?2:n<=9?3:n<=16?4:5,s=w/per*1.25;
+ K.items.forEach((e,i)=>{const r=i/per|0,c=i%per,rowN=Math.min(per,n-r*per),off=(per-rowN)*s/2/1.12;
+  Object.assign(e.style,{width:px(s),height:px(s),left:px(off+c*w/per+w/per/2),top:px(h-s*.45-r*s*.36)});e.style.zIndex=r});
+}
+function flyTo(fromEl,toX,toY,ms=420,scale=.5){
+ const a=rectOf(fromEl),f=fromEl.cloneNode(true);f.className='it';
+ Object.assign(f.style,{position:'fixed',left:px(a.left+a.width/2),top:px(a.top+a.height/2),width:px(a.width),height:px(a.height),zIndex:40,pointerEvents:'none',visibility:'visible',scale:''});
+ document.body.appendChild(f);
+ return new Promise(r=>{f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${toX-(a.left+a.width/2)}px,${toY-(a.top+a.height/2)}px) scale(${scale})`}],{duration:ms,easing:'cubic-bezier(.5,0,.6,1)'}).onfinish=()=>{f.remove();r()}})
+}
+function bump(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+function hearts(e,k=4){const r=rectOf(e);for(let i=0;i<k;i++){const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('class','heart');h.innerHTML='<use href="#i-heart"/>';
+ h.style.fill=['#c4583a','#e2a93b','#d9776a'][i%3];h.style.stroke='#5b3a22';h.style.left=px(r.left+r.width*(.25+Math.random()*.5));h.style.top=px(r.top+r.height*.2);h.style.animationDelay=i*.12+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),2000)}}
+// prosta mesta za predmete na travi (brez prekrivanja, mimo živali, košare, drevesa)
+function spots(n,s,R,avoid){const pts=[];
+ for(let i=0;i<n;i++){let best=null,bd=-1;
+  for(let k=0;k<80;k++){const p=[R.x0+s/2+Math.random()*(R.x1-R.x0-s),R.y0+s/2+Math.random()*(R.y1-R.y0-s)];
+   if(avoid.some(a=>p[0]>a[0]-s/2&&p[0]<a[2]+s/2&&p[1]>a[1]-s/2&&p[1]<a[3]+s/2))continue;
+   const d=Math.min(1e9,...pts.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])));if(d>bd){bd=d;best=p}if(d>s*1.05)break}
+  pts.push(best||[R.x0+Math.random()*(R.x1-R.x0),R.y0+Math.random()*(R.y1-R.y0)])}
+ return pts}
+function item(food,x,y,s,delay=0){const d=el('it show',`<img src="${FOOD[food]}" alt="">`,{left:px(x),top:px(y),width:px(s),height:px(s),animationDelay:delay+'s',rotate:rnd(-15,15)+'deg'});d.setAttribute('role','button');d.setAttribute('aria-label',TXT['v-'+food]||food);return d}
+async function eat(A,elems,r){ // predmeti poletijo k živali, žival je
+ const ar=rectOf(A);
+ for(const e of elems){if(!alive(r))return;e.style.visibility='hidden';flyTo(e,ar.left+ar.width*.3,ar.top+ar.height*.4,380,.3);await wait(140)}
+ await wait(260);sfx('njam');A.classList.remove('in');A.classList.add('munch');await wait(520);A.classList.remove('munch');A.classList.add('happy');hearts(A);
+}
+function feed(a){fedNow.add(a);if(!save.fed.includes(a)){save.fed.push(a);store()}}
+function praise(){return pick(['f-bravo','f-odlicno','f-super','f-takoje'])}
+async function leave(A,r){await wait(900);if(!alive(r))return;A.classList.remove('happy');A.classList.add('out');await wait(800);if(alive(r)){t++;next()}}
+function numbers(G,n,hi,y,onAnswer){ // tri ponujena števila
+ const c=new Set([n]);for(const x of shuffle([-2,-1,1,2].map(d=>n+d).filter(x=>x>=1&&x<=hi+2))){if(c.size>=3)break;c.add(x)}
+ const d=el('nums',[...c].sort((a,b)=>a-b).map(x=>`<button class="num pp" data-n="${x}">${x}</button>`).join(''),{left:'50%',top:px(y)});
+ d.querySelectorAll('.num').forEach(b=>b.onclick=()=>onAnswer(b,+b.dataset.n));return d}
+async function wrongAnswer(b,tm,n,r,hl){ // napaka: 1. poskusi še enkrat; 2. preštejva skupaj
+ miss++;b.classList.add('no');
+ if(tm<2){say('f-poskusi');return}
+ const ok=[...b.parentNode.children].find(e=>+e.dataset.n===n);
+ stopVoice();say('i-skupaj');await wait(900);
+ for(let i=0;i<n;i++){if(!alive(r))return;hl&&hl[i]&&hl[i].classList.add('hl');await talk(`n-${i+1}`);hl&&hl[i]&&hl[i].classList.remove('hl')}
+ ok&&ok.classList.add('hint');
+}
+
+// 1) DAJ MI N: otrok nabere točno N v košaro in pritisne Daj
+function taskDaj(n,r){let R0w;
+ n=Math.min(n,10);DBG.ans=n;const a=chooseAnimal(x=>AN[x].f.length),food=AN[a].f[0],G=layoutBase(false);
+ const A=placeAnimal(a,G.ax,G.ab,G.aw);
+ const bub=el('bubble pp',`${n}<img src="${FOOD[food]}" alt="">`,{right:px(G.W-G.ax-G.aw*.2),bottom:px(G.ab+G.aw*.95)});
+ const K=makeBasket(G),extra=Math.min(rnd(2,4),12-n),tot=n+extra;
+ const s=Math.min(Math.sqrt((R0w=G.fx1-G.W*.03)*(G.fy1-G.H*.33)/(tot*2.4)),G.W*.17,100);
+ const R={x0:G.W*.03,x1:G.fx1,y0:Math.max(G.top+10,G.H*(G.tall?.3:.36)),y1:G.fy1};
+ const avoid=[[G.bx-G.bw*.62,G.H-G.bb-G.bw*1.05,G.bx+G.bw*.62,G.H],[0,G.H-G.bb-G.bw*.75,Math.max(12,G.bx-G.bw*.5-190)+190,G.H],[G.ax-G.aw*.95,G.H-G.ab-G.aw*1.45,G.W,G.H]];
+ const P=spots(tot,s,R,avoid);let busy=false,tries=0;
+ const field=P.map((p,i)=>item(food,p[0],p[1],s,.4+i*.04));
+ const toBasket=e=>{if(busy)return;field.splice(field.indexOf(e),1);K.items.push(e);K.pile.appendChild(e);e.classList.remove('show');e.style.rotate=rnd(-20,20)+'deg';
+  const rr=rectOf(e);relayPile(K);sfx('pop',K.items.length);bump(K.b);if(lv.glas)say(`n-${K.items.length}`);e.onclick=()=>toField(e)};
+ const toField=e=>{if(busy)return;K.items.splice(K.items.indexOf(e),1);field.push(e);const p=spots(1,s,R,avoid)[0];st.appendChild(e);
+  Object.assign(e.style,{left:px(p[0]),top:px(p[1]),width:px(s),height:px(s),zIndex:''});relayPile(K);sfx('back');if(lv.glas&&K.items.length)say(`n-${K.items.length}`);e.onclick=()=>toBasket(e)};
+ field.forEach(e=>e.onclick=()=>toBasket(e));
+ const give=document.createElement('button');give.className='daj pp';give.innerHTML='<svg class="i"><use href="#i-give"/></svg>Daj';
+ Object.assign(give.style,{left:px(Math.max(12,G.bx-G.bw*.5-190)),bottom:px(G.bb+G.bw*.25)});st.appendChild(give);
+ give.onclick=async()=>{if(busy)return;const k=K.items.length;
+  if(k===n){busy=true;give.remove();bub.remove();feed(a);await eat(A,[...K.items],r);if(!alive(r))return;await talk([pick(['f-hvala','f-njam']),`n-${n}`]);leave(A,r);return}
+  miss++;tries++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
+  say(k<n?'f-premalo':'f-prevec');
+  if(tries>=2){bub.classList.add('hintme');setTimeout(()=>bub.classList.remove('hintme'),3000)}};
+ talk(['z-'+a,`d-${food}-${n}`,t<2&&L<2?'i-daj':null]);
+ $('repeat').onclick=()=>say([`d-${food}-${n}`]);
+}
+
+// 2) OTRESI DREVO: popadajo sadeži, otrok jih pobere in prešteje, izbere število
+function taskDrevo(n,r){
+ DBG.ans=n;const a=chooseAnimal(x=>AN[x].tree)||'medved',food=pick(AN[a].tree||['jabolko']),G=layoutBase(true);
+ const th=G.tw,tx=G.W*.02,tb=G.H*.26;
+ const T=el('spr tree tap hintme','<img src="slike/drevo.webp" alt="Drevo">',{left:px(tx),width:px(th),height:px(th),bottom:px(tb)});
+ const A=placeAnimal(a,G.ax,G.ab,G.aw);const K=makeBasket(G);
+ // sadeži visijo v krošnji
+ const s=Math.min(th*.13,G.W*.1,70),cx=tx+th*.5,cy=G.H-tb-th*.62,rx=th*.3,ry=th*.2;
+ const hang=[];for(let i=0;i<n;i++){let p,tries=0;do{const ang=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random());p=[cx+Math.cos(ang)*rx*rr,cy+Math.sin(ang)*ry*rr];tries++}while(tries<40&&hang.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<s*.8));hang.push(p)}
+ const fruits=hang.map((p,i)=>{const e=item(food,p[0],p[1],s,.5+i*.03);e.style.pointerEvents='none';return e});
+ let fallen=false,busy=false,tm=0;
+ const shakeIt=async()=>{if(fallen)return;fallen=true;T.classList.remove('hintme','tap');T.classList.add('shake');sfx('shake');stopVoice();
+  const R={x0:G.W*.03,x1:G.tall?G.W*.97:G.ax-G.aw*.5,y0:Math.min(G.H*.44,G.H-tb-th*.35),y1:G.tall?G.fy1:G.H-G.bb-s*.6};
+  const avoid=[[G.bx-G.bw*.62,G.H-G.bb-G.bw*.95,G.bx+G.bw*.62,G.H],[G.ax-G.aw*.5,G.H-G.ab-G.aw*.95,G.W,G.H]];
+  const P=spots(n,s*1.15,R,avoid);
+  await wait(250);
+  fruits.forEach((e,i)=>{const [x,y]=P[i],y0=parseFloat(e.style.top),x0=parseFloat(e.style.left);
+   e.animate([{left:px(x0),top:px(y0)},{left:px(x0+(x-x0)*.5),top:px(y0+(y-y0)*.85),offset:.6},{left:px(x),top:px(y)}],{duration:600+Math.random()*300,delay:i*60,easing:'ease-in',fill:'none'});
+   Object.assign(e.style,{left:px(x),top:px(y)});setTimeout(()=>sfx('thud'),600+i*60)});
+  await wait(900+n*60);if(!alive(r))return;
+  fruits.forEach(e=>{e.style.pointerEvents='';e.onclick=()=>collect(e)});
+  say([`v-${food}`,'i-poberi']);$('repeat').onclick=()=>say([`v-${food}`,'i-poberi'])};
+ T.onclick=shakeIt;
+ const collect=e=>{if(K.items.includes(e)||busy)return;K.items.push(e);K.pile.appendChild(e);e.classList.remove('show');relayPile(K);sfx('pop',K.items.length);bump(K.b);
+  if(lv.glas)say(`n-${K.items.length}`);if(K.items.length===n)setTimeout(ask,lv.glas?750:350)};
+ const ask=()=>{if(!alive(r))return;say('i-koliko');$('repeat').onclick=()=>say('i-koliko');
+  numbers(G,n,lv.hi,G.H-G.bb-G.bw-Math.min(G.W*.17,G.H*.13,112)-24,async(b,x)=>{if(busy||b.classList.contains('no'))return;
+   if(x===n){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);await talk([praise(),`n-${n}`]);b.parentNode.remove();await eat(A,[...K.items],r);if(!alive(r))return;say(pick(['f-hvala','f-njam']));leave(A,r);return}
+   tm++;wrongAnswer(b,tm,n,r,K.items)})};
+ talk(['z-'+a,'i-drevo']);$('repeat').onclick=()=>say('i-drevo');
+}
+
+// 3) KDO IMA VEČ / MANJ: dve živali, vsaka s svojo skledo
+function taskVec(n,r){
+ const G=layoutBase(false),manj=L>=3&&Math.random()<.5;
+ const a1=chooseAnimal(x=>AN[x].f.length),a2=chooseAnimal(x=>AN[x].f.length&&x!==a1);
+ const minD=L<=1?2:1;let m;do m=rnd(Math.max(1,lv.lo-2),lv.hi);while(Math.abs(m-n)<minD);
+ const counts=shuffle([n,m]),win=manj?Math.min(n,m):Math.max(n,m);DBG.ans=counts.indexOf(win);
+ const bw=Math.min(G.W*(G.tall?.46:.34),G.H*.32,300),aw=Math.min(G.W*(G.tall?.42:.28),G.H*.3,260),bb=G.H*(G.tall?.2:.1);let busy=false,tm=0;
+ [a1,a2].forEach((a,i)=>{const x=G.W*(i?.73:.27),c=counts[i],food=AN[a].f[0];
+  const A=placeAnimal(a,x,bb+bw*.55,aw,'tap'+(i?'':' right'));if(i===0)A.querySelector('img').style.transform='scaleX(-1)';
+  const B=el('spr','<img src="slike/skleda.webp" alt="">',{left:px(x-bw/2),width:px(bw),height:px(bw*.62),bottom:px(bb)});
+  // kup v skledi: vrste po 5
+  const per=5,s=Math.min(bw/per*1.05,64),rows=Math.ceil(c/per),items=[];
+  for(let k=0;k<c;k++){const rr=k/per|0,cc=k%per,rowN=Math.min(per,c-rr*per);
+   items.push(item(food,x+(cc-(rowN-1)/2)*s*.92,G.H-bb-bw*.4-rr*s*.62,s,.5+k*.03))}
+  items.forEach(e=>e.style.pointerEvents='none');
+  const choose=async()=>{if(busy)return;
+   if(c===win){busy=true;feed(a1);feed(a2);A.classList.add('happy');hearts(A);await talk([praise()]);if(!alive(r))return;await talk(`n-${c}`);await wait(400);t++;if(alive(r))next();return}
+   miss++;tm++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
+   if(tm>=2){ // namig: preštejva obe skledi
+    busy=true;say('i-skupaj');await wait(900);const all=[...st.querySelectorAll('.it')];
+    const L1=all.slice(0,counts[0]),L2=all.slice(counts[0]);
+    for(const grp of [L1,L2]){for(let k=0;k<grp.length;k++){if(!alive(r))return;grp[k].classList.add('hl');await talk(`n-${k+1}`);grp[k].classList.remove('hl')}await wait(400)}
+    busy=false;say(manj?'i-manj':'i-vec')}else say('f-poskusi')};
+  A.onclick=choose;B.style.pointerEvents='auto';B.style.cursor='pointer';B.onclick=choose;
+ });
+ const q=manj?'i-manj':'i-vec';say(q);$('repeat').onclick=()=>say(q);
+}
+
+// 4) KOLIKO JIH JE POJEDEL: N sadežev, žival jih poje nekaj, ostanejo obrisi
+function taskPojedel(n,r){
+ n=Math.min(Math.max(n,3),10);const k=rnd(1,Math.min(5,n-1));DBG.ans=k;const a=chooseAnimal(x=>AN[x].f.length),food=AN[a].f[0],G=layoutBase(false);
+ const A=placeAnimal(a,G.ax,G.ab,G.aw);
+ const fw=G.tall?G.W:G.ax-G.aw*.55,per=5,rows=Math.ceil(n/per),s=Math.min(fw/(per*1.25),G.H*.15,110),x0=fw/2-(per-1)*s*1.15/2,y0=(G.tall?G.H*.42:G.H*.5)-(rows-1)*s*.6;
+ const its=[];for(let i=0;i<n;i++){const rr=i/per|0,c=i%per;its.push(item(food,x0+c*s*1.15,y0+rr*s*1.25,s,.4+i*.04))}
+ its.forEach(e=>e.style.pointerEvents='none');let busy=false,tm=0;
+ (async()=>{await talk('z-'+a);if(!alive(r))return;
+  // najprej skupaj preštejemo, koliko jih je
+  for(let i=0;i<n;i++){if(!alive(r))return;its[i].classList.add('hl');if(lv.glas)await talk(`n-${i+1}`);else await wait(350);its[i].classList.remove('hl')}
+  await wait(500);
+  const eaten=its.slice(n-k),ar=rectOf(A);
+  for(const e of eaten){if(!alive(r))return;const g=el('ghost','',{left:e.style.left,top:e.style.top,width:px(s*.9),height:px(s*.9)});e.style.visibility='hidden';flyTo(e,ar.left+ar.width*.3,ar.top+ar.height*.4,420,.3);await wait(320);sfx('njam')}
+  A.classList.remove('in');A.classList.add('munch');await wait(600);if(!alive(r))return;
+  say('i-pojedel');$('repeat').onclick=()=>say('i-pojedel');
+  numbers(G,k,5,G.tall?G.H*.6:G.H-G.H*.06-Math.min(G.W*.17,G.H*.13,112),async(b,x)=>{if(busy||b.classList.contains('no'))return;
+   if(x===k){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);A.classList.remove('munch');A.classList.add('happy');hearts(A);await talk([praise(),`n-${k}`]);if(!alive(r))return;b.parentNode.remove();leave(A,r);return}
+   tm++;wrongAnswer(b,tm,k,r,[...st.querySelectorAll('.ghost')])});
+ })();
+}
+
+function finish(){
+ dots();const stars=miss<=1?3:miss<=3?2:1,first=!save.stars[L];
+ save.stars[L]=Math.max(save.stars[L]||0,stars);
+ const last=L===LEVELS.length-1;if(last)feed('zlatorog');store();
+ $('endstars').innerHTML=STARS(stars);
+ $('endmsg').textContent=stars==3?'Odlično! Vse brez napake.':stars==2?'Zelo dobro!':'Zmogel si! Poskusi še enkrat za več zvezdic.';
+ $('endfed').innerHTML=[...fedNow,...(last?['zlatorog']:[])].map(a=>`<img src="${img(a)}" alt="">`).join('');
+ $('next').textContent=last?'Moj travnik':'Naprej';
+ $('over').classList.add('on');confetti(40);
+ say(['f-vse',...(last?['z-zlatorog','f-konec']:first?['f-odklenil']:[])]);
+}
+function confetti(k){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const C=['#e2a93b','#c4583a','#8fa86a','#7d9bb5'];
+ for(let i=0;i<k;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%4];d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+$('back').onclick=home;
+$('again').onclick=()=>{$('over').classList.remove('on');start(L)};
+$('next').onclick=()=>{$('over').classList.remove('on');L===LEVELS.length-1?meadow():start(L+1)};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('meadow').classList.contains('on'))meadow()},200)});
+home();
+}
+</script>
+</body>
+</html>
