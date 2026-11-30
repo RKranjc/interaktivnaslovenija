@@ -80,7 +80,10 @@ def record(p, out):
             if not save(speak(p), out):
                 continue
             ok, txt = check(out, p)
-            print(f"{p['k']:16} «{txt}» {'ok' if ok else 'ponovi'}", flush=True)
+            h = f0(out)
+            if h and h < MIN_F0 - 15:  # posamezen posnetek: zavrni očitno drug (nižji) glas
+                ok = False
+            print(f"{p['k']:16} «{txt}» {h:.0f} Hz {'ok' if ok else 'ponovi'}", flush=True)
             if ok:
                 return True
         except Exception as e:

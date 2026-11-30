@@ -533,10 +533,9 @@ function taskVec(n,r){
    if(c===win){busy=true;feed(a1);feed(a2);pose(A,'vesel');A.classList.add('happy');hearts(A);await talk([praise()]);if(!alive(r))return;await talk(`n-${c}`);await wait(400);t++;if(alive(r))next();return}
    miss++;tm++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
    if(tm>=2){ // namig: preštejva obe skledi
-    busy=true;await talk('i-skupaj');const all=[...st.querySelectorAll('.it')];
-    const L1=all.slice(0,counts[0]),L2=all.slice(counts[0]);
-    for(const grp of [L1,L2]){if(!alive(r))return;await countAloud(grp,grp.length,r);await wait(300)}
-    busy=false;say(manj?'i-manj':'i-vec')}else say('f-poskusi')};
+    // namig: nad vsako skledo se pokaže število (hitro, in vadi primerjanje števil)
+    if(!st.querySelector('.cnt'))[0,1].forEach(i=>el('bubble pp nob cnt',String(counts[i]),{left:px(G.W*(i?.73:.27)-30),bottom:px(bb+bw*.62+aw*1.02)}));
+    say(manj?'i-manj':'i-vec')}else say('f-poskusi')};
   A.onclick=choose;B.style.pointerEvents='auto';B.style.cursor='pointer';B.onclick=choose;
  });
  const q=manj?'i-manj':'i-vec';say(q);$('repeat').onclick=()=>say(q);
