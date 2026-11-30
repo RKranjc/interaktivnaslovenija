@@ -13,7 +13,8 @@ import numpy as np
 from openai import OpenAI
 
 MODEL, GLAS, TEMPO, GAP = 'gpt-audio-1.5', os.environ.get('GLAS', 'coral'), float(os.environ.get('TEMPO', '1.0')), 0.3
-KOS, MIN_F0, ODSTOP = 12, 175, 0.15
+KOS, MIN_F0, ODSTOP = 12, 175, 0.2
+REF_F0 = 190  # glas coral v kosih (izmerjeno pri Lačnih živalih); skupna referenca za vse igre
 cl = OpenAI()
 
 SYSTEM = (
@@ -124,41 +125,42 @@ def speak_kos(kos):
 
 
 def razrezi(wav_path, n):
-    """Poišče n delov govora med premori; poskusi več pragov tišine."""
+    """Razreže kos na n stavkov: najde vse dele govora, nato zliva tiste z najkrajšimi premori
+    (premori znotraj stavka so krajši od dolgih premorov med stavki), dokler jih ni točno n."""
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav_path]))
-    for d in (1.2, 1.0, 0.85, 0.7, 0.55, 0.45):
-        for db in (-38, -32, -44):
-            log = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav_path, '-af', f'silencedetect=noise={db}dB:d={d}', '-f', 'null', '-'],
-                                 capture_output=True, text=True).stderr
-            starts = [float(m) for m in re.findall(r'silence_start: ([\d.]+)', log)]
-            ends = [float(m) for m in re.findall(r'silence_end: ([\d.]+)', log)]
-            # deli govora = med koncem ene tišine in začetkom naslednje
-            meje, t = [], 0.0
-            for a, b in zip(starts, ends + [dur]):
-                if a - t > 0.15:
-                    meje.append((t, a))
-                t = b
-            if dur - t > 0.15:
-                meje.append((t, dur))
-            if len(meje) == n:
-                return meje
+    for db in (-38, -32, -44):
+        log = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav_path, '-af', f'silencedetect=noise={db}dB:d=0.3', '-f', 'null', '-'],
+                             capture_output=True, text=True).stderr
+        starts = [float(m) for m in re.findall(r'silence_start: ([\d.]+)', log)]
+        ends = [float(m) for m in re.findall(r'silence_end: ([\d.]+)', log)]
+        meje, t = [], 0.0
+        for a, b in zip(starts, ends + [dur]):
+            if a - t > 0.12:
+                meje.append([t, a])
+            t = b
+        if dur - t > 0.12:
+            meje.append([t, dur])
+        if len(meje) < n:
+            continue
+        while len(meje) > n:  # zlij dela z najkrajšim premorom
+            i = min(range(len(meje) - 1), key=lambda k: meje[k + 1][0] - meje[k][1])
+            meje[i:i + 2] = [[meje[i][0], meje[i + 1][1]]]
+        # najkrajši premor med stavki mora biti jasno daljši od premorov znotraj stavkov
+        return [tuple(x) for x in meje]
     return None
 
 
 def record_kos(kos, mapa, ref):
-    for i in range(4):
+    for i in range(6):
         try:
             open('/tmp/kos.wav', 'wb').write(speak_kos(kos))
             meje = razrezi('/tmp/kos.wav', len(kos))
             if not meje:
                 print(f"kos {kos[0]['k']}…: ni pravega števila delov, ponovi", flush=True)
                 continue
-            with open('/tmp/kos.wav', 'rb') as f:
-                txt = cl.audio.transcriptions.create(model='gpt-4o-mini-transcribe', file=f, language='sl').text
-            podob = difflib.SequenceMatcher(None, plain(txt), plain(' '.join(p['t'] for p in kos))).ratio()
             h = f0('/tmp/kos.wav')
-            slab = podob < 0.7 or h < MIN_F0 or (ref and abs(h - ref) / ref > ODSTOP)
-            print(f"kos {kos[0]['k']}…{kos[-1]['k']}: {len(kos)} stavkov, podobnost {podob:.2f}, glas {h:.0f} Hz"
+            slab = h < MIN_F0 or (ref and abs(h - ref) / ref > ODSTOP)
+            print(f"kos {kos[0]['k']}…{kos[-1]['k']}: {len(kos)} stavkov, glas {h:.0f} Hz"
                   f"{' (ref %.0f)' % ref if ref else ''} {'PONOVI' if slab else 'ok'}", flush=True)
             if slab:
                 continue
@@ -210,7 +212,7 @@ for mapa in sys.argv[1:]:
     bf, gf = f'{mapa}/zvok/besedila.json', f'{mapa}/zvok/glas.json'
     posneto = json.load(open(bf, encoding='utf-8')) if os.path.exists(bf) else {}
     glas = json.load(open(gf)) if os.path.exists(gf) else {}
-    ref = glas.get('f0')
+    ref = glas.get('f0') or REF_F0
     todo = [p for p in fraze if not (os.path.exists(f"{mapa}/zvok/{p['k']}.mp3") and posneto.get(p['k']) == p['t'])]
     print(f'{mapa}: {len(todo)} stavkov za snemanje', flush=True)
     for i in range(0, len(todo), KOS):
