@@ -577,7 +577,7 @@
 },
 {
 "k": "i-uvod",
-"t": "Vedno višje! Pomagaj Zlatorogu plezati. Vsaka naloga ga pripelje višje."
+"t": "Pomagaj Zlatorogu plezati vedno višje, vsaka naloga ga pripelje višje!"
 },
 {
 "k": "i-kocka",
@@ -625,11 +625,11 @@
 },
 {
 "k": "i-zlogi",
-"t": "Koliko zlogov ima beseda? Ploskni za vsak zlog."
+"t": "Koliko zlogov ima beseda, ploskni za vsak zlog!"
 },
 {
 "k": "i-preberi",
-"t": "Preberi besedo. Katera slika je to?"
+"t": "Preberi besedo in pokaži pravo sliko!"
 },
 {
 "k": "f-bravo",
@@ -649,7 +649,7 @@
 },
 {
 "k": "f-poskusi",
-"t": "Skoraj! Poskusi še enkrat."
+"t": "Skoraj, poskusi še enkrat!"
 },
 {
 "k": "f-hop",
@@ -661,7 +661,7 @@
 },
 {
 "k": "f-dobrodosel",
-"t": "Živijo! Plezamo naprej."
+"t": "Živijo, plezamo naprej!"
 },
 {
 "k": "z-hisa",
@@ -669,7 +669,7 @@
 },
 {
 "k": "v-hisa",
-"t": "Na vrhu! Hiša je visoka deset metrov."
+"t": "Na vrhu smo, hiša je visoka deset metrov."
 },
 {
 "k": "z-drevo",
@@ -677,7 +677,7 @@
 },
 {
 "k": "v-drevo",
-"t": "Na vrhu! Drevo je visoko trideset metrov."
+"t": "Na vrhu smo, drevo je visoko trideset metrov."
 },
 {
 "k": "z-kip_svobode",
@@ -685,7 +685,7 @@
 },
 {
 "k": "v-kip_svobode",
-"t": "Na vrhu! Kip svobode je visok triindevetdeset metrov."
+"t": "Na vrhu smo, Kip svobode je visok triindevetdeset metrov."
 },
 {
 "k": "z-piramida",
@@ -693,7 +693,7 @@
 },
 {
 "k": "v-piramida",
-"t": "Na vrhu! Piramida je visoka sto devetintrideset metrov."
+"t": "Na vrhu smo, piramida je visoka sto devetintrideset metrov."
 },
 {
 "k": "z-eifflov_stolp",
@@ -701,7 +701,7 @@
 },
 {
 "k": "v-eifflov_stolp",
-"t": "Na vrhu! Eifflov stolp je visok tristo trideset metrov."
+"t": "Na vrhu smo, Eifflov stolp je visok tristo trideset metrov."
 },
 {
 "k": "z-smarna_gora",
@@ -709,7 +709,7 @@
 },
 {
 "k": "v-smarna_gora",
-"t": "Na vrhu! Šmarna gora je visoka šeststo devetinšestdeset metrov."
+"t": "Na vrhu smo, Šmarna gora je visoka šeststo devetinšestdeset metrov."
 },
 {
 "k": "z-neboticnik",
@@ -717,7 +717,7 @@
 },
 {
 "k": "v-neboticnik",
-"t": "Na vrhu! Najvišja stavba na svetu je visoka osemsto osemindvajset metrov."
+"t": "Na vrhu smo, najvišja stavba na svetu je visoka osemsto osemindvajset metrov."
 },
 {
 "k": "z-triglav",
@@ -725,7 +725,7 @@
 },
 {
 "k": "v-triglav",
-"t": "Na vrhu Triglava! Visok je dva tisoč osemsto štiriinšestdeset metrov."
+"t": "Na vrhu Triglava smo, visok je dva tisoč osemsto štiriinšestdeset metrov."
 },
 {
 "k": "z-mont_blanc",
@@ -733,7 +733,7 @@
 },
 {
 "k": "v-mont_blanc",
-"t": "Na vrhu! Mont Blanc je visok štiri tisoč osemsto osem metrov."
+"t": "Na vrhu smo, Mont Blanc je visok štiri tisoč osemsto osem metrov."
 },
 {
 "k": "z-kilimandzaro",
@@ -741,7 +741,7 @@
 },
 {
 "k": "v-kilimandzaro",
-"t": "Na vrhu! Kilimandžaro je visok pet tisoč osemsto petindevetdeset metrov."
+"t": "Na vrhu smo, Kilimandžaro je visok pet tisoč osemsto petindevetdeset metrov."
 },
 {
 "k": "z-everest",
@@ -749,7 +749,7 @@
 },
 {
 "k": "v-everest",
-"t": "Na vrhu sveta! Mount Everest je visok osem tisoč osemsto devetinštirideset metrov."
+"t": "Na vrhu sveta smo, Mount Everest je visok osem tisoč osemsto devetinštirideset metrov."
 },
 {
 "k": "z-letalo",
@@ -765,7 +765,7 @@
 },
 {
 "k": "v-raketa",
-"t": "Smo v vesolju! To je sto kilometrov visoko."
+"t": "Smo v vesolju, to je sto kilometrov visoko."
 },
 {
 "k": "z-luna",
@@ -773,10 +773,10 @@
 },
 {
 "k": "v-luna",
-"t": "Na Luni smo! Luna je tristo štiriinosemdeset tisoč kilometrov daleč."
+"t": "Na Luni smo, Luna je tristo štiriinosemdeset tisoč kilometrov daleč."
 },
 {
 "k": "f-konec",
-"t": "Zlatorog je prišel do Lune! Kakšna dolga pot!"
+"t": "Zlatorog je prišel do Lune, kakšna dolga pot!"
 }
 ]

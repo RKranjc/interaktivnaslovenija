@@ -27,7 +27,11 @@ SYSTEM = (
 )
 
 
+CIR = dict(zip('абвгдђежзийјклљмнњопрстћуфхцчџшщъыьэюяѓќѕ', ['a','b','v','g','d','d','e','z','z','i','j','j','k','l','lj','m','n','nj','o','p','r','s','t','c','u','f','h','c','c','dz','s','s','','i','','e','ju','ja','g','k','dz']))
+
+
 def plain(s):
+    s = ''.join(CIR.get(ch, ch) for ch in s.lower())  # prepis včasih vrne cirilico (sliši ruščino/makedonščino)
     s = unicodedata.normalize('NFKD', s.lower()).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z ]', '', s).strip()
 

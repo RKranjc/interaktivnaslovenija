@@ -285,11 +285,18 @@ function layoutScene(anim){
  im.src=l.img;im.alt=l.ime;Object.assign(im.style,{width:px(lw),height:px(lh),objectFit:'contain',objectPosition:'50% 100%'});
  paintSky(S,save.lm);meter();steps();
  // Zlatorog: od tal do vrha znamenitosti, desno od sredine, na vrhu na sredini
+ // dejanska velikost narisane znamenitosti (slika se prilagodi okvirju)
+ if(!im.complete||!im.naturalWidth){im.onload=()=>{im.onload=null;layoutScene()}}
+ const ar=im.naturalWidth?im.naturalHeight/im.naturalWidth:1,rh=Math.min(lh,lw*ar),rw=rh/ar;
  const f=frac(),zw=Math.min(W*.22,H*.2),z=$('zr');
- const bottom=H*.07+f*(lh*.88);
- Object.assign(z.style,{width:px(zw),left:px(W*.46+(1-f)*lw*.28),bottom:px(bottom)});
- $('alt').innerHTML=`${fmtH(altNow())}<small>${l.ime}: ${fmtH(l.h)}</small>`;
+ const bottom=H*.07+f*rh*.9-(f>=1?zw*.12:0);
+ Object.assign(z.style,{width:px(zw),left:px(W*.46+(1-f)*rw*.38),bottom:px(bottom)});
+ const to=altNow(),from=shownAlt==null?to:shownAlt,t0=performance.now();shownAlt=to;
+ const tick=now=>{const k=Math.min(1,(now-t0)/700),v=from+(to-from)*(1-Math.pow(1-k,3));$('alt').innerHTML=`${fmtH(v)}<small>${l.ime}: ${fmtH(l.h)}</small>`;if(k<1)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+ const nx=LM[save.lm+1];if(nx)new Image().src=nx.img;
 }
+let shownAlt=null;
 const px=v=>Math.round(v)+'px';
 
 // ---------- izbor nalog: predmeti se izmenjujejo, ista vrsta nikoli dvakrat zapored ----------
@@ -307,7 +314,7 @@ async function start(){
  if(save.lm>=LM.length){save.lm=0;save.pts=0;store()}
  for(let i=0;i<30&&!WORDS.length;i++)await wait(100);
  $('home').classList.remove('on');$('game').classList.add('on');$('mus').style.display='none';
- layoutScene();
+ $('zr').src='slike/zlatorog_pleza.webp';shownAlt=null;layoutScene();
  talk([save.pts||save.lm?'f-dobrodosel':null,'z-'+LM[save.lm].k]).then(()=>nextTask());
 }
 function nextTask(){
