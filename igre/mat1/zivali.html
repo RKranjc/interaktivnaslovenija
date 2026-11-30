@@ -70,6 +70,7 @@ h1 span{color:var(--brick)}
 @keyframes munch{50%{transform:scale(1.05,.93)}}
 .shadow{position:absolute;border-radius:50%;background:#3a281826;filter:blur(3px);pointer-events:none}
 .bubble{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;padding:6px 14px 6px 16px;font:700 clamp(40px,7vh,60px)/1 var(--print);animation:popin .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.bubble.nob::after{display:none}
 .bubble img{height:clamp(44px,7.5vh,64px)}
 .bubble::after{content:"";position:absolute;bottom:-14px;right:30%;width:22px;height:22px;background:var(--card);border-right:3px solid var(--line);border-bottom:3px solid var(--line);rotate:45deg;border-radius:0 0 6px 0}
 @keyframes popin{from{scale:0}}
@@ -188,21 +189,31 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // ---- slike ----
 const Z='../../zlogi/slike/',M='slike/',S='../../s/zival_';
 const FOOD={jabolko:Z+'jabolko.png',hruska:Z+'hruska.png',sliva:M+'sliva.webp',cesnja:M+'cesnja.webp',goba:M+'goba.webp',lesnik:M+'lesnik.webp',
- korenje:M+'korenje.webp',kostanj:M+'kostanj.webp',riba:Z+'riba.png',marjetica:Z+'marjetica.png'};
+ korenje:M+'korenje.webp',kostanj:M+'kostanj.webp',riba:Z+'riba.png',marjetica:Z+'marjetica.png',storz:M+'storz.webp'};
 // žival: hrana, ki jo prosi; sadje z drevesa (če ga je)
 const AN={medved:{f:['jabolko'],tree:['jabolko','cesnja']},jez:{f:['goba']},polh:{f:['lesnik']},svizec:{f:['marjetica']},
  vidra:{f:['riba']},lipicanec:{f:['korenje']},jelen:{f:['kostanj']},prasic:{f:['sliva'],tree:['hruska','sliva']},zlatorog:{f:[]}};
 const MEADOW=['medved','jez','polh','svizec','vidra','lipicanec','jelen','prasic','zlatorog'];
-const img=k=>S+k+'.webp';
+const img=k=>k==='zlatorog'?M+'zlatorog.webp':S+k+'.webp';
 
 // ---- stopnje (1. razred: štetje in primerjanje do 20, seštevanje/odštevanje do 10) ----
 // naloge: daj = daj mi točno N; drevo = otresi in preštej; vec = kdo ima več/manj; pojedel = koliko je pojedel
+const ALL4=['levo','desno','na','pod'];
+// vsaka runda: 6 nalog, premešanih iz nabora stopnje; hranjenje (daj, drevo, pojedel) največ dvakrat
 const LEVELS=[
- {name:'Do 5', lo:1,hi:5, types:['daj','drevo','daj','drevo','daj','drevo'],an:['jez','medved','polh'],glas:true},
- {name:'Do 10',lo:3,hi:10,types:['daj','drevo','vec','daj','drevo','vec'],an:['jez','medved','polh','svizec','vidra'],glas:true},
- {name:'Do 10',lo:3,hi:10,types:['daj','pojedel','drevo','vec','pojedel','daj'],an:['polh','svizec','vidra','lipicanec','medved'],glas:true,opis:'pojedel'},
- {name:'Do 20',lo:8,hi:20,types:['drevo','vec','daj','pojedel','drevo','vec'],an:['lipicanec','jelen','prasic','vidra','svizec'],glas:true},
- {name:'Do 20',lo:8,hi:20,types:['drevo','vec','daj','pojedel','vec','drevo'],an:['jelen','prasic','medved','jez','lipicanec'],glas:false,opis:'štej sam'}];
+ {name:'Do 5', lo:1,hi:5, pool:['daj','drevo','ujemi','vzorec','kje','dolzina'],an:['jez','medved','polh'],glas:true,vz:['AB'],kje:['levo','desno'],sum:5},
+ {name:'Do 10',lo:3,hi:10,pool:['daj','drevo','vec','ujemi','vzorec','skupaj','kje'],an:['jez','medved','polh','svizec','vidra'],glas:true,vz:['AB','ABB','AAB'],kje:ALL4,sum:10},
+ {name:'Do 10',lo:3,hi:10,pool:['pojedel','skupaj','vec','vzorec','dolzina','ujemi','daj','kje'],an:['polh','svizec','vidra','lipicanec','medved'],glas:true,opis:'odštevanje',vz:['ABC','ABB','AABB'],kje:ALL4,sum:10,ured:true},
+ {name:'Do 20',lo:8,hi:20,pool:['drevo','vec','skupaj','pojedel','ujemi','vzorec','dolzina'],an:['lipicanec','jelen','prasic','vidra','svizec'],glas:true,vz:['ABC','AABB','ABB'],kje:ALL4,sum:20,ured:true},
+ {name:'Do 20',lo:8,hi:20,pool:['drevo','vec','skupaj','pojedel','ujemi','vzorec','dolzina','kje','daj'],an:['jelen','prasic','medved','jez','lipicanec'],glas:false,opis:'štej sam',vz:['ABC','AABB','ABB','AAB'],kje:ALL4,sum:20,ured:true}];
+const FEED=['daj','drevo','pojedel'];
+function makePlan(){
+ for(let tries=0;tries<300;tries++){
+  const order=[...shuffle(lv.pool),...shuffle(lv.pool)],out=[];
+  for(const c of order){if(out.length>=6)break;if(out[out.length-1]===c)continue;
+   if(FEED.includes(c)&&out.filter(x=>FEED.includes(x)).length>=2)continue;if(out.filter(x=>x===c).length>=2)continue;out.push(c)}
+  if(out.length===6)return out}
+ return lv.pool.slice(0,6)}
 
 // ---- shranjevanje ----
 let save={stars:{},fed:[]};
@@ -267,8 +278,8 @@ function meadow(){
  const got=MEADOW.filter(a=>save.fed.includes(a)).length;
  $('msub').textContent=got?`Nahranil si že ${got} od ${MEADOW.length} živali`:'Nahrani živali in prišle bodo na tvoj travnik';
  const F=$('mfield'),W=F.clientWidth,H=F.clientHeight;
- const pos=[[13,52],[37,50],[63,50],[87,52],[10,92],[30,90],[70,90],[90,92],[50,94]];
- F.innerHTML=MEADOW.map((a,i)=>{const [x,y]=pos[i],w=Math.min(W*.19,H*.36,220)*(a==='zlatorog'?1.2:1);
+ const tall=W<H*.9,pos=tall?[[18,38],[50,36],[82,38],[18,64],[82,64],[18,92],[50,92],[82,92],[50,66]]:[[13,52],[37,50],[63,50],[87,52],[10,92],[30,90],[70,90],[90,92],[50,94]];
+ F.innerHTML=MEADOW.map((a,i)=>{const [x,y]=pos[i],w=(tall?Math.min(W*.3,H*.2):Math.min(W*.19,H*.36,220))*(a==='zlatorog'?1.2:1);
   return `<button class="m${save.fed.includes(a)?'':' not'}" data-a="${a}" style="left:${x}%;top:${y}%;width:${w}px;animation-delay:${-i*.37}s" aria-label="${a}"><img src="${img(a)}" alt=""></button>`}).join('');
  F.querySelectorAll('.m:not(.not)').forEach(b=>b.onclick=()=>{say('z-'+b.dataset.a);b.animate([{transform:'none'},{transform:'translateY(-24px) rotate(-5deg)'},{transform:'none'}],{duration:500})});
 }
@@ -281,12 +292,12 @@ const box=()=>({W:st.clientWidth,H:st.clientHeight});
 function start(l){
  L=l;lv=LEVELS[l];t=0;miss=0;fedNow=new Set();
  const pool=shuffle(Array.from({length:lv.hi-lv.lo+1},(_,i)=>lv.lo+i));
- plan=lv.types.map((type,i)=>({type,n:pool[i%pool.length]}));
+ plan=makePlan().map((type,i)=>({type,n:pool[i%pool.length]}));
  show('game');next();
 }
-function dots(){$('dots').innerHTML=lv.types.map((_,i)=>`<i class="${i<t?'done':i===t?'now':''}"></i>`).join('')}
+function dots(){$('dots').innerHTML=plan.map((_,i)=>`<i class="${i<t?'done':i===t?'now':''}"></i>`).join('')}
 const DBG=window.__dbg={};
-function next(){if(t>=plan.length)return finish();dots();st.innerHTML='';const p=plan[t];({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel})[p.type](p.n,++run)}
+function next(){if(t>=plan.length)return finish();dots();st.innerHTML='';const p=plan[t];DBG.type=p.type;DBG.ured=!!lv.ured;st.onpointerdown=st.onpointermove=null;({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel,vzorec:taskVzorec,skupaj:taskSkupaj,kje:taskKje,dolzina:taskDolzina,ujemi:taskUjemi})[p.type](p.n,++run)}
 const alive=r=>r===run&&$('game').classList.contains('on');
 function chooseAnimal(filter=()=>true){const c=lv.an.filter(a=>a!==lastAn&&filter(a));const a=pick(c.length?c:lv.an.filter(filter));lastAn=a;return a}
 
@@ -463,6 +474,119 @@ function taskPojedel(n,r){
    if(x===k){busy=true;b.classList.add('ok');b.classList.remove('hint');feed(a);A.classList.remove('munch');A.classList.add('happy');hearts(A);await talk([praise(),`n-${k}`]);if(!alive(r))return;b.parentNode.remove();leave(A,r);return}
    tm++;wrongAnswer(b,tm,k,r,[...st.querySelectorAll('.ghost')])});
  })();
+}
+
+// 5) VZOREC: kaj pride naslednje (ponavljajoča se zaporedja)
+function taskVzorec(n,r){
+ const G=layoutBase(false),a=chooseAnimal(),kind=pick(lv.vz);
+ const foods=shuffle(Object.keys(FOOD).filter(f=>f!=='storz')).slice(0,3);
+ const unit=[...kind].map(ch=>foods['ABC'.indexOf(ch)]);
+ const show=unit.length===2?6:unit.length===4?8:7,seq=Array.from({length:show},(_,i)=>unit[i%unit.length]),ans=unit[show%unit.length];DBG.ans=ans;
+ placeAnimal(a,G.ax,G.ab,G.aw*.8);
+ const perRow=G.tall?4:show+1,rows=Math.ceil((show+1)/perRow),s=Math.min(G.W*.92/(perRow*1.12),G.H*.16,110),gap=s*1.12;
+ const pos=i=>{const rr=i/perRow|0,c=i%perRow,rowN=Math.min(perRow,show+1-rr*perRow);return [G.W/2+(c-(rowN-1)/2)*gap,G.H*(G.tall?.3:.36)+rr*gap*1.1]};
+ const its=seq.map((f,i)=>{const [x,y]=pos(i);const e=item(f,x,y,s,.3+i*.08);e.style.pointerEvents='none';e.style.rotate='0deg';return e});
+ const [qx,qy]=pos(show);const Q=el('ghost','',{left:px(qx),top:px(qy),width:px(s*.95),height:px(s*.95),display:'grid',placeItems:'center',font:`700 ${Math.round(s*.5)}px var(--print)`,color:'#5b3a22',animationDelay:show*.08+.3+'s'});Q.textContent='?';
+ const opts=shuffle([...new Set([ans,...unit,...shuffle(Object.keys(FOOD).filter(f=>f!=='storz'))])].slice(0,3));
+ const ob=G.tall?G.H*.6:G.H*.66,d=el('nums',opts.map(f=>`<button class="num pp" data-f="${f}"><img src="${FOOD[f]}" alt="" style="width:78%;height:78%;object-fit:contain"></button>`).join(''),{left:'50%',top:px(ob)});
+ let busy=false,tm=0;
+ d.querySelectorAll('.num').forEach(b=>b.onclick=async()=>{if(busy||b.classList.contains('no'))return;
+  if(b.dataset.f===ans){busy=true;b.classList.add('ok');b.classList.remove('hint');Q.remove();const e=item(ans,qx,qy,s);e.style.rotate='0deg';e.style.pointerEvents='none';sfx('pop',3);
+   await talk(praise());if(!alive(r))return;
+   for(const x of [...its,e]){x.classList.add('hl');await wait(110);x.classList.remove('hl')}
+   await wait(500);t++;if(alive(r))next();return}
+  miss++;tm++;b.classList.add('no');
+  if(tm>=2){for(let k=0;k<2;k++)for(const x of its.slice(0,unit.length)){x.classList.add('hl');await wait(380);x.classList.remove('hl')}
+   d.querySelector(`[data-f="${ans}"]`).classList.add('hint')}else say('f-poskusi')});
+ talk(['z-'+a,'i-naslednje']);$('repeat').onclick=()=>say('i-naslednje');
+}
+
+// 6) SKUPAJ: dve skledi, koliko jih je skupaj (seštevanje do 10 / do 20 brez prehoda)
+function taskSkupaj(n,r){
+ const G=layoutBase(false);let A1,B1;
+ if((lv.sum||10)<=10){const s=rnd(Math.max(3,lv.lo),10);A1=rnd(1,s-1);B1=s-A1}else{A1=rnd(10,15);B1=rnd(1,9-A1%10)}
+ const sum=A1+B1;DBG.ans=sum;
+ const a=chooseAnimal(x=>AN[x].f.length),food=AN[a].f[0];
+ placeAnimal(a,G.ax,G.ab,G.aw*.75);
+ const bw=Math.min(G.W*(G.tall?.4:.32),G.H*.3,280),bb=G.tall?G.H*.42:G.H*.3;
+ const plus=el('spr','+',{left:px(G.W/2-30),width:'60px',bottom:px(bb+bw*.25),font:`700 ${Math.round(bw*.3)}px var(--print)`,color:'#fbf3e1',webkitTextStroke:'3px #5b3a22',textAlign:'center'});
+ const all=[];let counted=0;
+ [A1,B1].forEach((c,i)=>{const x=G.tall?G.W*(i?.75:.25):G.W*(i?.7:.3)-G.W*.05;
+  el('spr','<img src="slike/skleda.webp" alt="">',{left:px(x-bw/2),width:px(bw),height:px(bw*.62),bottom:px(bb)});
+  const per=5,s=Math.min(bw/per*1.05,62);
+  for(let k=0;k<c;k++){const rr=k/per|0,cc=k%per,rowN=Math.min(per,c-rr*per);
+   const e=item(food,x+(cc-(rowN-1)/2)*s*.92,G.H-bb-bw*.4-rr*s*.62,s,.4+k*.03);all.push(e)}});
+ all.forEach(e=>e.onclick=()=>{if(e.dataset.c)return;counted++;e.dataset.c=counted;e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),250);e.style.filter='drop-shadow(0 0 6px #fff) drop-shadow(2px 4px 0 #3a281830)';sfx('pop',counted);if(lv.glas)say(`n-${counted}`)});
+ let busy=false,tm=0;
+ numbers(G,sum,(lv.sum||10)+2,G.tall?G.H*.66:G.H*.74,async(b,x)=>{if(busy||b.classList.contains('no'))return;
+  if(x===sum){busy=true;b.classList.add('ok');b.classList.remove('hint');hearts(b);await talk([praise(),`n-${sum}`]);if(!alive(r))return;await wait(300);t++;next();return}
+  tm++;wrongAnswer(b,tm,sum,r,all)});
+ talk(['z-'+a,'i-vsota']);$('repeat').onclick=()=>say('i-vsota');
+}
+
+// 7) KJE JE: levo, desno, na drevesu, pod drevesom
+function taskKje(n,r){
+ const G=layoutBase(false),tw=Math.min(G.W*(G.tall?.55:.38),G.H*.55),tb=G.H*.2,cx=G.W/2;
+ el('spr tree','<img src="slike/drevo.webp" alt="Drevo">',{left:px(cx-tw/2),width:px(tw),height:px(tw),bottom:px(tb)});
+ const roles=lv.kje.length>2?['levo','desno','na','pod']:['levo','desno'],q=pick(lv.kje);
+ const who=shuffle(MEADOW.filter(x=>x!=='zlatorog'&&x!==lastAn)).slice(0,roles.length);
+ const aw=Math.min(G.W*(G.tall?.3:.2),G.H*.24,220);let busy=false,tm=0;DBG.ans=q;
+ const P={levo:[Math.max(aw*.55,cx-tw*.5-aw*.6),G.H*.1,aw],desno:[Math.min(G.W-aw*.55,cx+tw*.5+aw*.6),G.H*.1,aw],
+  na:[cx+tw*.12,tb+tw*.62,aw*.62],pod:[cx,G.H*.03,aw*.72]};
+ roles.forEach((role,i)=>{const [x,b,w]=P[role],A=placeAnimal(who[i],x,b,w,'tap');A.dataset.role=role;
+  A.onclick=async()=>{if(busy)return;
+   if(role===q){busy=true;A.classList.remove('in');A.classList.add('happy');hearts(A);await talk([praise(),'z-'+who[i]]);if(!alive(r))return;await wait(300);t++;next();return}
+   miss++;tm++;A.animate([{transform:'none'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'none'}],{duration:400});
+   if(tm>=2)st.querySelector(`[data-role="${q}"]`).classList.add('hintme');say('f-poskusi')}});
+ say('i-'+q);$('repeat').onclick=()=>say('i-'+q);
+}
+
+// 8) NAJVEČJI / NAJMANJŠI / UREDI: korenčki različnih velikosti
+function taskDolzina(n,r){
+ const G=layoutBase(false),k=lv.ured?4:3,a='lipicanec';placeAnimal(a,G.ax,G.ab,G.aw*.85);
+ const sizes=[.42,.6,.8,1].slice(4-k),order=shuffle(sizes.map((_,i)=>i)),base=Math.min((G.tall?G.W*.92:G.ax-G.aw*.5)/(k*.95),G.H*.3,220);
+ const q=lv.ured?'i-uredi':pick(['i-najvecji','i-najmanjsi']);let busy=false,tm=0,nextRank=0;
+ DBG.ans=q==='i-najvecji'?k-1:0;
+ const x0=(G.tall?G.W:G.ax-G.aw*.5)/2,y=G.tall?G.H*.42:G.H*.5;
+ order.forEach((rank,i)=>{const s=base*sizes[rank],x=x0+(i-(k-1)/2)*base*.95;
+  const e=el('it show',`<img src="${FOOD.korenje}" alt="">`,{left:px(x),top:px(y+(base-s)/2),width:px(s),height:px(s),animationDelay:.3+i*.1+'s'});e.dataset.r=rank;
+  e.onclick=async()=>{if(busy||e.classList.contains('done'))return;
+   const want=lv.ured?nextRank:(q==='i-najvecji'?k-1:0);
+   if(rank===want){sfx('pop',rank+1);
+    if(lv.ured){e.classList.add('done');e.style.filter='drop-shadow(0 0 8px #fff8) brightness(1.08)';el('bubble pp',String(rank+1),{left:px(x-22),top:px(y+base*1.02),fontSize:'32px',padding:'2px 12px'}).classList.add('nob');nextRank++;if(lv.glas)say(`n-${nextRank}`);if(nextRank<k)return}
+    busy=true;await talk(praise());if(!alive(r))return;await wait(300);t++;next();return}
+   miss++;tm++;e.animate([{transform:'none'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:400});say('f-poskusi');
+   if(tm>=2){const h=st.querySelector(`.it[data-r="${want}"]`);h&&h.classList.add('hintme')}}});
+ talk(['z-'+a,q]);$('repeat').onclick=()=>say(q);
+}
+
+// 9) UJEMI: sadeži padajo z neba, otrok jih lovi s košaro (pazi na storže)
+function taskUjemi(n,r){
+ const N=L===0?rnd(3,5):Math.min(Math.max(n,4),12);DBG.ans=N;
+ const a=chooseAnimal(x=>AN[x].f.length),food=AN[a].f[0],G=layoutBase(false);
+ const A=placeAnimal(a,G.ax,G.ab,G.aw*.85);
+ const bub=el('bubble pp',`${N}<img src="${FOOD[food]}" alt="">`,{right:px(G.W-G.ax-G.aw*.15),bottom:px(G.ab+G.aw*.85)});
+ const K=makeBasket(G);let bx=G.bx,caught=0,done=false,falling=[],last=0,spawnT=0;
+ const s=Math.min(G.W*.12,G.H*.11,86),catchY=G.H-G.bb-G.bw*.8,xmax=G.tall?G.W*.92:G.ax-G.aw*.6;
+ const moveTo=x=>{bx=Math.max(G.bw*.5,Math.min(G.W-G.bw*.5,x));K.b.style.left=px(bx-G.bw/2);K.pile.style.left=px(bx-G.bw*.4)};
+ st.onpointerdown=st.onpointermove=e=>{if(!done)moveTo(e.clientX-st.getBoundingClientRect().left)};
+ const speed=G.H*(L<2?.22:.3),every=L<2?1250:950;
+ const spawn=()=>{const storz=L>0&&Math.random()<.22,f=storz?'storz':food,x=s+Math.random()*(xmax-s*2);
+  const e=el('it',`<img src="${FOOD[f]}" alt="">`,{left:px(x),top:px(-s),width:px(s),height:px(s),pointerEvents:'none'});falling.push({e,x,y:-s,f})};
+ const loop=ts=>{if(!alive(r)||done){st.onpointerdown=st.onpointermove=null;return}
+  const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;spawnT+=dt*1000;
+  if(spawnT>every){spawnT=0;spawn()}
+  if(DBG.auto){const g=falling.filter(o=>o.f!=='storz').sort((p,q)=>q.y-p.y)[0];if(g)moveTo(g.x)}
+  for(const o of [...falling]){o.y+=speed*dt;o.e.style.top=px(o.y);
+   if(o.y>catchY-s*.3&&o.y<catchY+s*.4&&Math.abs(o.x-bx)<G.bw*.42){falling.splice(falling.indexOf(o),1);
+    if(o.f==='storz'){sfx('thud');say('f-storz');o.e.animate([{transform:'none'},{transform:`translate(${o.x<bx?-80:80}px,-90px) rotate(200deg)`,opacity:0}],{duration:600}).onfinish=()=>o.e.remove();continue}
+    caught++;K.items.push(o.e);K.pile.appendChild(o.e);relayPile(K);sfx('pop',caught);bump(K.b);if(lv.glas)say(`n-${caught}`);
+    if(caught>=N){done=true;finishU();return}}
+   else if(o.y>G.H+s){o.e.remove();falling.splice(falling.indexOf(o),1)}}
+  requestAnimationFrame(loop)};
+ const finishU=async()=>{falling.forEach(o=>o.e.remove());await wait(600);if(!alive(r))return;bub.remove();feed(a);await eat(A,[...K.items],r);if(!alive(r))return;await talk([pick(['f-hvala','f-njam']),`n-${N}`]);leave(A,r)};
+ (async()=>{await talk(['z-'+a,`d-${food}-${N}`,'i-ujemi']);if(alive(r))requestAnimationFrame(loop)})();
+ $('repeat').onclick=()=>say([`d-${food}-${N}`,'i-ujemi']);
 }
 
 function finish(){
