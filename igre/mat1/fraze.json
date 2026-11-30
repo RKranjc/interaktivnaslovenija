@@ -1,0 +1,194 @@
+[
+{
+"k": "n-1",
+"t": "Ena."
+},
+{
+"k": "n-2",
+"t": "Dva."
+},
+{
+"k": "n-3",
+"t": "Tri."
+},
+{
+"k": "n-4",
+"t": "Štiri."
+},
+{
+"k": "n-5",
+"t": "Pet."
+},
+{
+"k": "n-6",
+"t": "Šest."
+},
+{
+"k": "n-7",
+"t": "Sedem."
+},
+{
+"k": "n-8",
+"t": "Osem."
+},
+{
+"k": "n-9",
+"t": "Devet."
+},
+{
+"k": "n-10",
+"t": "Deset."
+},
+{
+"k": "n-11",
+"t": "Enajst."
+},
+{
+"k": "n-12",
+"t": "Dvanajst."
+},
+{
+"k": "n-13",
+"t": "Trinajst."
+},
+{
+"k": "n-14",
+"t": "Štirinajst."
+},
+{
+"k": "n-15",
+"t": "Petnajst."
+},
+{
+"k": "n-16",
+"t": "Šestnajst."
+},
+{
+"k": "n-17",
+"t": "Sedemnajst."
+},
+{
+"k": "n-18",
+"t": "Osemnajst."
+},
+{
+"k": "n-19",
+"t": "Devetnajst."
+},
+{
+"k": "n-20",
+"t": "Dvajset."
+},
+{
+"k": "v-jabolko",
+"t": "Koliko je jabolk?"
+},
+{
+"k": "v-hruska",
+"t": "Koliko je hrušk?"
+},
+{
+"k": "v-jagoda",
+"t": "Koliko je jagod?"
+},
+{
+"k": "v-banana",
+"t": "Koliko je banan?"
+},
+{
+"k": "v-limona",
+"t": "Koliko je limon?"
+},
+{
+"k": "v-pomaranca",
+"t": "Koliko je pomaranč?"
+},
+{
+"k": "v-cesnja",
+"t": "Koliko je češenj?"
+},
+{
+"k": "v-sliva",
+"t": "Koliko je sliv?"
+},
+{
+"k": "v-goba",
+"t": "Koliko je gob?"
+},
+{
+"k": "v-polz",
+"t": "Koliko je polžev?"
+},
+{
+"k": "v-metulj",
+"t": "Koliko je metuljev?"
+},
+{
+"k": "v-cebela",
+"t": "Koliko je čebel?"
+},
+{
+"k": "v-pikapolonica",
+"t": "Koliko je pikapolonic?"
+},
+{
+"k": "v-marjetica",
+"t": "Koliko je marjetic?"
+},
+{
+"k": "v-riba",
+"t": "Koliko je rib?"
+},
+{
+"k": "v-zvezda",
+"t": "Koliko je zvezd?"
+},
+{
+"k": "i-uvod",
+"t": "Preštej in poberi! Izberi stopnjo."
+},
+{
+"k": "i-poberi",
+"t": "Poberi jih v košaro in štej."
+},
+{
+"k": "i-koliko",
+"t": "Koliko jih je v košari?"
+},
+{
+"k": "i-skupaj",
+"t": "Preštejva skupaj."
+},
+{
+"k": "f-bravo",
+"t": "Bravo!"
+},
+{
+"k": "f-odlicno",
+"t": "Odlično!"
+},
+{
+"k": "f-super",
+"t": "Super!"
+},
+{
+"k": "f-takoje",
+"t": "Tako je!"
+},
+{
+"k": "f-poskusi",
+"t": "Skoraj! Poskusi še enkrat."
+},
+{
+"k": "f-vse",
+"t": "Preštel si vse!"
+},
+{
+"k": "f-odklenil",
+"t": "Odklenil si novo stopnjo!"
+},
+{
+"k": "f-konec",
+"t": "Prišel si do konca!"
+}
+]
