@@ -19,9 +19,9 @@ SLOG = (
 )
 
 
-def referenca():
+def referenca(poti=None):
     files = []
-    for p in CFG.get('referenca', []):
+    for p in (poti if poti is not None else CFG.get('referenca', [])):
         im = Image.open(p).convert('RGBA')
         bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
         bg.alpha_composite(im)
@@ -38,13 +38,17 @@ SLOG_OZADJE = (
 )
 
 
-def narisi(prompt, ozadje=False):
-    full = ("The attached images are ONLY a style reference – match their drawing style, outlines, texture and colors, "
+def narisi(prompt, ozadje=False, lik=None):
+    if lik:
+        full = ("Redraw EXACTLY the same character as in the first attached image – same species, colors, markings, "
+                "proportions, outline and drawing style – only change its pose as described. Draw: " + prompt + "\n\n" + SLOG)
+    else:
+        full = ("The attached images are ONLY a style reference – match their drawing style, outlines, texture and colors, "
             "but do NOT draw their subjects. Draw: " + prompt + "\n\n" + (SLOG_OZADJE if ozadje else SLOG))
     napaka = None
     for model in CFG['modeli']:
         try:
-            refs = referenca()
+            refs = referenca([lik] + CFG.get('referenca', [])[:1]) if lik else referenca()
             kw = dict(model=model, prompt=full, size='1536x1024' if ozadje else '1024x1024',
                       quality=CFG.get('kakovost', 'medium'), background='opaque' if ozadje else 'transparent',
                       output_format='png')
@@ -96,7 +100,7 @@ def main():
         if s.get('ozadje'):
             Image.open(io.BytesIO(narisi(s['prompt'], True))).convert('RGB').save(out, 'WEBP', quality=86, method=6)
         else:
-            obreži(narisi(s['prompt']), out)
+            obreži(narisi(s['prompt'], lik=s.get('lik')), out)
     pregled(mapa, imena)
 
 

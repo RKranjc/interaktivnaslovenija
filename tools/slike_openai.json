@@ -1,5 +1,5 @@
 {
-  "opis": "Lačne živali: Zlatorog (cel) in storž",
+  "opis": "Lačne živali: pozi jem in vesel za živali",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -74,6 +74,86 @@
     {
       "ime": "storz",
       "prompt": "one single brown spruce pine cone"
+    },
+    {
+      "ime": "medved_je",
+      "lik": "s/zival_medved.webp",
+      "prompt": "the same bear, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "medved_vesel",
+      "lik": "s/zival_medved.webp",
+      "prompt": "the same bear, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "jez_je",
+      "lik": "s/zival_jez.webp",
+      "prompt": "the same hedgehog, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "jez_vesel",
+      "lik": "s/zival_jez.webp",
+      "prompt": "the same hedgehog, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "polh_je",
+      "lik": "s/zival_polh.webp",
+      "prompt": "the same edible dormouse, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "polh_vesel",
+      "lik": "s/zival_polh.webp",
+      "prompt": "the same edible dormouse, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "svizec_je",
+      "lik": "s/zival_svizec.webp",
+      "prompt": "the same alpine marmot, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "svizec_vesel",
+      "lik": "s/zival_svizec.webp",
+      "prompt": "the same alpine marmot, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "vidra_je",
+      "lik": "s/zival_vidra.webp",
+      "prompt": "the same otter, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "vidra_vesel",
+      "lik": "s/zival_vidra.webp",
+      "prompt": "the same otter, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "lipicanec_je",
+      "lik": "s/zival_lipicanec.webp",
+      "prompt": "the same white Lipizzaner pony, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "lipicanec_vesel",
+      "lik": "s/zival_lipicanec.webp",
+      "prompt": "the same white Lipizzaner pony, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "jelen_je",
+      "lik": "s/zival_jelen.webp",
+      "prompt": "the same red deer stag, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "jelen_vesel",
+      "lik": "s/zival_jelen.webp",
+      "prompt": "the same red deer stag, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
+    },
+    {
+      "ime": "prasic_je",
+      "lik": "s/zival_prasic.webp",
+      "prompt": "the same wild boar, now happily eating: mouth wide open as if taking a big bite, eyes squeezed shut with joy, cheeks full, same body facing left, standing on the ground"
+    },
+    {
+      "ime": "prasic_vesel",
+      "lik": "s/zival_prasic.webp",
+      "prompt": "the same wild boar, now very happy and jumping for joy: big smile, front paws/legs raised, a tiny bit off the ground, facing left"
     }
   ]
 }
