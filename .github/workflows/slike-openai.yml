@@ -1,0 +1,28 @@
+name: Sličice OpenAI
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['tools/slike_openai.json', 'tools/slike_openai.py', '.github/workflows/slike-openai.yml'] }
+permissions: { contents: write }
+concurrency: { group: slike-openai, cancel-in-progress: false }
+jobs:
+  narisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q -U openai pillow
+      - name: Nariši
+        env:
+          OPENAI_API_KEY: ${{ secrets.ZVOK || secrets.OPENAI_API_KEY }}
+        run: python tools/slike_openai.py
+      - name: Shrani
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898281+github-actions[bot]@users.noreply.github.com"
+          git add igre
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Sličice OpenAI: $(python3 -c "import json;print(json.load(open('tools/slike_openai.json',encoding='utf-8'))['opis'])")"
+          for k in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((5 + k * 7)); done
+          exit 1

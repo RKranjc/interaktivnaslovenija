@@ -1,0 +1,17 @@
+{
+  "opis": "Testne sličice za igro Preštej in poberi (matematika, 1. razred)",
+  "modeli": ["gpt-image-2.6-sunburst", "gpt-image-2.5-sunburst", "chatgpt-image-latest"],
+  "kakovost": "medium",
+  "referenca": ["s/zival_jez.webp", "zlogi/slike/jabolko.png"],
+  "mapa": "igre/mat1/slike",
+  "znova": false,
+  "popravi": [],
+  "slike": [
+    {"ime": "kosara", "prompt": "an empty woven wicker basket with a handle, seen slightly from above"},
+    {"ime": "cesnja", "prompt": "two red cherries joined by their stems, with one small green leaf"},
+    {"ime": "sliva", "prompt": "one purple-blue plum with a short stem and a small leaf"},
+    {"ime": "metulj", "prompt": "a cute yellow and orange butterfly with open wings, seen from the front"},
+    {"ime": "polz", "prompt": "a cute smiling garden snail with a brown spiral shell, side view"},
+    {"ime": "goba", "prompt": "a cute porcini mushroom (jurček) with a brown cap and thick white stem"}
+  ]
+}
