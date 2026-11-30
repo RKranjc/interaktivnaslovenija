@@ -53,7 +53,12 @@ h1 span{color:var(--brick)}
 .ibtn:active{transform:translateY(3px)}.ibtn.off svg.i{opacity:.35}
 .dots{flex:1;display:flex;justify-content:center;gap:10px}
 .dots i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);box-shadow:2px 3px 0 var(--soft)}
-.dots i.done{background:var(--ochre)}.dots i.now{background:var(--sage);transform:scale(1.2)}
+.dots i.done{background:#d9ccb0}
+.dots i.gold{border:0;background:none;box-shadow:none;width:30px;height:30px;margin:-5px;animation:popin .4s}.dots i.gold svg{width:100%;height:100%}
+.jar{display:flex;align-items:center;gap:4px;font:700 26px var(--print);border-radius:16px;padding:4px 12px 4px 6px;white-space:nowrap}.jar img{height:40px}.jar.bump{animation:bump .3s}
+.stage.golden .it img,.stage.golden .bubble img{filter:sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(1.12)}
+.stage.golden::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px 20px #ffd76a88}
+.homejar{margin-top:14px;display:inline-flex}.dots i.now{background:var(--sage);transform:scale(1.2)}
 .stage{position:absolute;inset:0}
 .spr{position:absolute;pointer-events:none}
 .spr img,.it img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
@@ -145,6 +150,7 @@ h1 span{color:var(--brick)}
  <p class="sub">Nahrani živali in jim pomagaj šteti</p>
  <div class="parade"><img src="../../s/zival_jez.webp" alt=""><img src="../../s/zival_polh.webp" alt=""><img src="../../s/zival_medved.webp" alt=""></div>
  <div class="levels" id="levels"></div>
+ <div class="jar pp homejar" id="homejar"><img src="slike/zlato_jabolko.webp" alt="Zlata jabolka"><span id="happles">0</span></div>
  <button class="pill pp alt" id="toMeadow"><svg class="i" style="width:34px;height:34px"><use href="#i-meadow"/></svg>Moj travnik</button>
 </section>
 
@@ -153,6 +159,7 @@ h1 span{color:var(--brick)}
  <div class="bar">
   <button class="ibtn pp" id="back" aria-label="Domov"><svg class="i"><use href="#i-home"/></svg></button>
   <div class="dots" id="dots"></div>
+  <div class="jar pp" id="jar"><img src="slike/zlato_jabolko.webp" alt="Zlata jabolka"><span id="apples">0</span></div>
   <button class="ibtn pp" id="repeat" aria-label="Ponovi navodilo"><svg class="i"><use href="#i-say"/></svg></button>
   <button class="ibtn pp" id="mus2" aria-label="Glasba"><svg class="i"><use href="#i-mus"/></svg></button>
  </div>
@@ -171,6 +178,7 @@ h1 span{color:var(--brick)}
   <div class="big" id="endstars"></div>
   <p id="endmsg"></p>
   <div class="fed" id="endfed"></div>
+  <p id="endapples" style="display:flex;align-items:center;justify-content:center;gap:6px;font:700 26px var(--print);margin:4px 0"></p>
   <div class="row">
    <button class="pill pp alt" id="again">Še enkrat</button>
    <button class="pill pp" id="next">Naprej</button>
@@ -248,6 +256,7 @@ function sfx(kind,n=0){try{ensureAudio();const t=actx.currentTime;
   const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=900;g.gain.value=.5;s.connect(f).connect(g).connect(actx.destination);s.start(t+i*.13)}}
  if(kind==='shake'){for(let i=0;i<6;i++){const b=actx.createBuffer(1,actx.sampleRate*.06,actx.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);
   const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=b;f.type='highpass';f.frequency.value=2500;g.gain.value=.25;s.connect(f).connect(g).connect(actx.destination);s.start(t+i*.07)}}
+ if(kind==='chime'){[1318,1760].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.14,t+i*.09+.01);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.5);o.connect(g).connect(actx.destination);o.start(t+i*.09);o.stop(t+i*.09+.55)})}
  if(kind==='thud'){const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(70,t+.1);
   g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.15)}
 }catch(e){}}
@@ -272,6 +281,7 @@ function home(){
   return `<button class="lvl pp${open?'':' lock'}${i===c?' cur':''}" data-l="${i}" ${open?'':'disabled'} aria-label="${open?'Stopnja '+(i+1)+': '+l.name:'Zaklenjeno'}">`+
    (open?`<b>${i+1}</b><small>${l.name}${l.opis?' · '+l.opis:''}</small><span class="who">${l.an.slice(0,3).map(a=>`<img src="${img(a)}" alt="">`).join('')}</span><span class="st">${STARS(save.stars[i]||0)}</span>`:'<svg class="i"><use href="#i-lock"/></svg>')+'</button>'}).join('');
  $('levels').querySelectorAll('.lvl:not(.lock)').forEach(b=>b.onclick=()=>start(+b.dataset.l));
+ $('happles').textContent=save.apples||0;
 }
 function meadow(){
  stopVoice();show('meadow');
@@ -286,18 +296,27 @@ function meadow(){
 $('toMeadow').onclick=meadow;$('mback').onclick=home;
 
 // ---- igra ----
-let L=0,lv=null,t=0,miss=0,plan=[],run=0,fedNow=new Set(),lastAn=null;
+let L=0,lv=null,t=0,miss=0,plan=[],run=0,fedNow=new Set(),lastAn=null,results=[],missStart=0,streak=0,golden=false,roundApples=0;
 const st=$('stage');
 const box=()=>({W:st.clientWidth,H:st.clientHeight});
 function start(l){
- L=l;lv=LEVELS[l];t=0;miss=0;fedNow=new Set();
+ L=l;lv=LEVELS[l];t=0;miss=0;fedNow=new Set();results=[];missStart=0;streak=0;golden=false;roundApples=0;$('apples').textContent=save.apples||0;
  const pool=shuffle(Array.from({length:lv.hi-lv.lo+1},(_,i)=>lv.lo+i));
  plan=makePlan().map((type,i)=>({type,n:pool[i%pool.length]}));
  show('game');next();
 }
-function dots(){$('dots').innerHTML=plan.map((_,i)=>`<i class="${i<t?'done':i===t?'now':''}"></i>`).join('')}
+function dots(){$('dots').innerHTML=plan.map((_,i)=>i<t&&results[i]?'<i class="gold"><svg class="star on"><use href="#i-star"/></svg></i>':`<i class="${i<t?'done':i===t?'now':''}"></i>`).join('')}
+// zlata jabolka: za vsako nalogo, rešeno v prvem poskusu (zlata naloga: 2); se samo zbirajo
+function award(k){roundApples+=k;const j=$('jar').getBoundingClientRect();for(let i=0;i<k;i++)setTimeout(()=>{const a=document.createElement('img');a.src='slike/zlato_jabolko.webp';a.className='it';
+ Object.assign(a.style,{position:'fixed',left:px(innerWidth/2),top:px(innerHeight*.45),width:'90px',height:'90px',zIndex:45,pointerEvents:'none'});document.body.appendChild(a);
+ a.animate([{transform:'translate(0,0) scale(.3)'},{transform:'translate(0,-40px) scale(1.2)',offset:.3},{transform:`translate(${j.left+20-innerWidth/2}px,${j.top+20-innerHeight*.45}px) scale(.4)`}],{duration:900,easing:'ease-in-out'}).onfinish=()=>{a.remove();
+  save.apples=(save.apples||0)+1;store();$('apples').textContent=save.apples;bump($('jar'));sfx('chime')}},i*250)}
 const DBG=window.__dbg={};
-function next(){if(t>=plan.length)return finish();dots();st.innerHTML='';const p=plan[t];DBG.type=p.type;DBG.ured=!!lv.ured;st.onpointerdown=st.onpointermove=null;({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel,vzorec:taskVzorec,skupaj:taskSkupaj,kje:taskKje,dolzina:taskDolzina,ujemi:taskUjemi})[p.type](p.n,++run)}
+async function next(){
+ if(t>0&&results.length<t){const ok=miss===missStart;results.push(ok);dots();
+  if(ok){award(golden?2:1);streak++}else streak=0;golden=false;
+  if(ok&&streak>=3&&t<plan.length){streak=0;golden=true;const r0=run;confetti(50);await talk('f-niz');if(r0!==run||!$('game').classList.contains('on'))return}}
+ missStart=miss;if(t>=plan.length)return finish();dots();st.innerHTML='';st.classList.toggle('golden',golden);const p=plan[t];DBG.type=p.type;DBG.ured=!!lv.ured;st.onpointerdown=st.onpointermove=null;({daj:taskDaj,drevo:taskDrevo,vec:taskVec,pojedel:taskPojedel,vzorec:taskVzorec,skupaj:taskSkupaj,kje:taskKje,dolzina:taskDolzina,ujemi:taskUjemi})[p.type](p.n,++run)}
 const alive=r=>r===run&&$('game').classList.contains('on');
 function chooseAnimal(filter=()=>true){const c=lv.an.filter(a=>a!==lastAn&&filter(a));const a=pick(c.length?c:lv.an.filter(filter));lastAn=a;return a}
 
@@ -592,12 +611,14 @@ function taskUjemi(n,r){
  $('repeat').onclick=()=>say([`d-${food}-${N}`,'i-ujemi']);
 }
 
-function finish(){
- dots();const stars=miss<=1?3:miss<=3?2:1,first=!save.stars[L];
+async function finish(){
+ dots();st.classList.remove('golden');const stars=miss<=1?3:miss<=3?2:1,first=!save.stars[L],perfect=results.length===plan.length&&results.every(x=>x);
+ if(perfect){const r0=run;confetti(60);await talk('f-brez');if(r0!==run)return;award(3);await wait(1700)}
  save.stars[L]=Math.max(save.stars[L]||0,stars);
  const last=L===LEVELS.length-1;if(last)feed('zlatorog');store();
  $('endstars').innerHTML=STARS(stars);
- $('endmsg').textContent=stars==3?'Odlično! Vse brez napake.':stars==2?'Zelo dobro!':'Zmogel si! Poskusi še enkrat za več zvezdic.';
+ $('endmsg').textContent=perfect?'Vse brez napake!':stars==3?'Odlično!':stars==2?'Zelo dobro!':'Zmogel si! Poskusi še enkrat za več zvezdic.';
+ $('endapples').innerHTML=roundApples?`+${roundApples} <img src="slike/zlato_jabolko.webp" alt="zlata jabolka" style="height:44px">`:'';
  $('endfed').innerHTML=[...fedNow,...(last?['zlatorog']:[])].map(a=>`<img src="${img(a)}" alt="">`).join('');
  $('next').textContent=last?'Moj travnik':'Naprej';
  $('over').classList.add('on');confetti(40);
