@@ -1,0 +1,782 @@
+[
+{
+"k": "n-1",
+"t": "Ena."
+},
+{
+"k": "n-2",
+"t": "Dva."
+},
+{
+"k": "n-3",
+"t": "Tri."
+},
+{
+"k": "n-4",
+"t": "Štiri."
+},
+{
+"k": "n-5",
+"t": "Pet."
+},
+{
+"k": "n-6",
+"t": "Šest."
+},
+{
+"k": "n-7",
+"t": "Sedem."
+},
+{
+"k": "n-8",
+"t": "Osem."
+},
+{
+"k": "n-9",
+"t": "Devet."
+},
+{
+"k": "n-10",
+"t": "Deset."
+},
+{
+"k": "n-11",
+"t": "Enajst."
+},
+{
+"k": "n-12",
+"t": "Dvanajst."
+},
+{
+"k": "n-13",
+"t": "Trinajst."
+},
+{
+"k": "n-14",
+"t": "Štirinajst."
+},
+{
+"k": "n-15",
+"t": "Petnajst."
+},
+{
+"k": "n-16",
+"t": "Šestnajst."
+},
+{
+"k": "n-17",
+"t": "Sedemnajst."
+},
+{
+"k": "n-18",
+"t": "Osemnajst."
+},
+{
+"k": "n-19",
+"t": "Devetnajst."
+},
+{
+"k": "n-20",
+"t": "Dvajset."
+},
+{
+"k": "w-zaba",
+"t": "Žaba."
+},
+{
+"k": "w-muca",
+"t": "Muca."
+},
+{
+"k": "w-riba",
+"t": "Riba."
+},
+{
+"k": "w-luna",
+"t": "Luna."
+},
+{
+"k": "w-hisa",
+"t": "Hiša."
+},
+{
+"k": "w-zoga",
+"t": "Žoga."
+},
+{
+"k": "w-koza",
+"t": "Koza."
+},
+{
+"k": "w-roza",
+"t": "Roža."
+},
+{
+"k": "w-voda",
+"t": "Voda."
+},
+{
+"k": "w-sova",
+"t": "Sova."
+},
+{
+"k": "w-kolo",
+"t": "Kolo."
+},
+{
+"k": "w-pica",
+"t": "Pica."
+},
+{
+"k": "w-kaca",
+"t": "Kača."
+},
+{
+"k": "w-raca",
+"t": "Raca."
+},
+{
+"k": "w-buca",
+"t": "Buča."
+},
+{
+"k": "w-sola",
+"t": "Šola."
+},
+{
+"k": "w-noga",
+"t": "Noga."
+},
+{
+"k": "w-roka",
+"t": "Roka."
+},
+{
+"k": "w-kapa",
+"t": "Kapa."
+},
+{
+"k": "w-vaza",
+"t": "Vaza."
+},
+{
+"k": "w-taca",
+"t": "Taca."
+},
+{
+"k": "w-pero",
+"t": "Pero."
+},
+{
+"k": "w-sani",
+"t": "Sani."
+},
+{
+"k": "w-ura",
+"t": "Ura."
+},
+{
+"k": "w-mleko",
+"t": "Mleko."
+},
+{
+"k": "w-krava",
+"t": "Krava."
+},
+{
+"k": "w-zebra",
+"t": "Zebra."
+},
+{
+"k": "w-ladja",
+"t": "Ladja."
+},
+{
+"k": "w-hlace",
+"t": "Hlače."
+},
+{
+"k": "w-metla",
+"t": "Metla."
+},
+{
+"k": "w-knjiga",
+"t": "Knjiga."
+},
+{
+"k": "w-hruska",
+"t": "Hruška."
+},
+{
+"k": "w-miska",
+"t": "Miška."
+},
+{
+"k": "w-zajec",
+"t": "Zajec."
+},
+{
+"k": "w-pajek",
+"t": "Pajek."
+},
+{
+"k": "w-ovca",
+"t": "Ovca."
+},
+{
+"k": "w-tiger",
+"t": "Tiger."
+},
+{
+"k": "w-panda",
+"t": "Panda."
+},
+{
+"k": "w-avto",
+"t": "Avto."
+},
+{
+"k": "w-torta",
+"t": "Torta."
+},
+{
+"k": "w-sonce",
+"t": "Sonce."
+},
+{
+"k": "w-zvezda",
+"t": "Zvezda."
+},
+{
+"k": "w-oblak",
+"t": "Oblak."
+},
+{
+"k": "w-deznik",
+"t": "Dežnik."
+},
+{
+"k": "w-jajce",
+"t": "Jajce."
+},
+{
+"k": "w-metulj",
+"t": "Metulj."
+},
+{
+"k": "w-pingvin",
+"t": "Pingvin."
+},
+{
+"k": "w-delfin",
+"t": "Delfin."
+},
+{
+"k": "w-klobuk",
+"t": "Klobuk."
+},
+{
+"k": "w-traktor",
+"t": "Traktor."
+},
+{
+"k": "w-banana",
+"t": "Banana."
+},
+{
+"k": "w-papiga",
+"t": "Papiga."
+},
+{
+"k": "w-zirafa",
+"t": "Žirafa."
+},
+{
+"k": "w-jagoda",
+"t": "Jagoda."
+},
+{
+"k": "w-raketa",
+"t": "Raketa."
+},
+{
+"k": "w-lisica",
+"t": "Lisica."
+},
+{
+"k": "w-kamela",
+"t": "Kamela."
+},
+{
+"k": "w-cebela",
+"t": "Čebela."
+},
+{
+"k": "w-koruza",
+"t": "Koruza."
+},
+{
+"k": "w-limona",
+"t": "Limona."
+},
+{
+"k": "w-kitara",
+"t": "Kitara."
+},
+{
+"k": "w-koala",
+"t": "Koala."
+},
+{
+"k": "w-kosara",
+"t": "Košara."
+},
+{
+"k": "w-telefon",
+"t": "Telefon."
+},
+{
+"k": "w-petelin",
+"t": "Petelin."
+},
+{
+"k": "w-nosorog",
+"t": "Nosorog."
+},
+{
+"k": "w-jabolko",
+"t": "Jabolko."
+},
+{
+"k": "w-avtobus",
+"t": "Avtobus."
+},
+{
+"k": "w-krokodil",
+"t": "Krokodil."
+},
+{
+"k": "w-kenguru",
+"t": "Kenguru."
+},
+{
+"k": "w-lubenica",
+"t": "Lubenica."
+},
+{
+"k": "w-pomaranca",
+"t": "Pomaranča."
+},
+{
+"k": "w-hobotnica",
+"t": "Hobotnica."
+},
+{
+"k": "w-gosenica",
+"t": "Gosenica."
+},
+{
+"k": "w-marjetica",
+"t": "Marjetica."
+},
+{
+"k": "w-helikopter",
+"t": "Helikopter."
+},
+{
+"k": "w-televizor",
+"t": "Televizor."
+},
+{
+"k": "w-pikapolonica",
+"t": "Pikapolonica."
+},
+{
+"k": "g-A",
+"t": "Kaj se začne na glas A, kot Ana?"
+},
+{
+"k": "g-B",
+"t": "Kaj se začne na glas B, kot babica?"
+},
+{
+"k": "g-Č",
+"t": "Kaj se začne na glas Č, kot čaj?"
+},
+{
+"k": "g-D",
+"t": "Kaj se začne na glas D, kot dan?"
+},
+{
+"k": "g-G",
+"t": "Kaj se začne na glas G, kot gora?"
+},
+{
+"k": "g-H",
+"t": "Kaj se začne na glas H, kot hrib?"
+},
+{
+"k": "g-J",
+"t": "Kaj se začne na glas J, kot jutro?"
+},
+{
+"k": "g-K",
+"t": "Kaj se začne na glas K, kot kruh?"
+},
+{
+"k": "g-L",
+"t": "Kaj se začne na glas L, kot lev?"
+},
+{
+"k": "g-M",
+"t": "Kaj se začne na glas M, kot mama?"
+},
+{
+"k": "g-N",
+"t": "Kaj se začne na glas N, kot nos?"
+},
+{
+"k": "g-O",
+"t": "Kaj se začne na glas O, kot oče?"
+},
+{
+"k": "g-P",
+"t": "Kaj se začne na glas P, kot pes?"
+},
+{
+"k": "g-R",
+"t": "Kaj se začne na glas R, kot rak?"
+},
+{
+"k": "g-S",
+"t": "Kaj se začne na glas S, kot sir?"
+},
+{
+"k": "g-Š",
+"t": "Kaj se začne na glas Š, kot šal?"
+},
+{
+"k": "g-T",
+"t": "Kaj se začne na glas T, kot tata?"
+},
+{
+"k": "g-U",
+"t": "Kaj se začne na glas U, kot uho?"
+},
+{
+"k": "g-V",
+"t": "Kaj se začne na glas V, kot veter?"
+},
+{
+"k": "g-Z",
+"t": "Kaj se začne na glas Z, kot zima?"
+},
+{
+"k": "g-Ž",
+"t": "Kaj se začne na glas Ž, kot žlica?"
+},
+{
+"k": "c-A",
+"t": "Poišči črko A."
+},
+{
+"k": "c-B",
+"t": "Poišči črko B."
+},
+{
+"k": "c-C",
+"t": "Poišči črko C."
+},
+{
+"k": "c-Č",
+"t": "Poišči črko Č."
+},
+{
+"k": "c-D",
+"t": "Poišči črko D."
+},
+{
+"k": "c-E",
+"t": "Poišči črko E."
+},
+{
+"k": "c-F",
+"t": "Poišči črko F."
+},
+{
+"k": "c-G",
+"t": "Poišči črko G."
+},
+{
+"k": "c-H",
+"t": "Poišči črko H."
+},
+{
+"k": "c-I",
+"t": "Poišči črko I."
+},
+{
+"k": "c-J",
+"t": "Poišči črko J."
+},
+{
+"k": "c-K",
+"t": "Poišči črko K."
+},
+{
+"k": "c-L",
+"t": "Poišči črko L."
+},
+{
+"k": "c-M",
+"t": "Poišči črko M."
+},
+{
+"k": "c-N",
+"t": "Poišči črko N."
+},
+{
+"k": "c-O",
+"t": "Poišči črko O."
+},
+{
+"k": "c-P",
+"t": "Poišči črko P."
+},
+{
+"k": "c-R",
+"t": "Poišči črko R."
+},
+{
+"k": "c-S",
+"t": "Poišči črko S."
+},
+{
+"k": "c-Š",
+"t": "Poišči črko Š."
+},
+{
+"k": "c-T",
+"t": "Poišči črko T."
+},
+{
+"k": "c-U",
+"t": "Poišči črko U."
+},
+{
+"k": "c-V",
+"t": "Poišči črko V."
+},
+{
+"k": "c-Z",
+"t": "Poišči črko Z."
+},
+{
+"k": "c-Ž",
+"t": "Poišči črko Ž."
+},
+{
+"k": "i-uvod",
+"t": "Vedno višje! Pomagaj Zlatorogu plezati. Vsaka naloga ga pripelje višje."
+},
+{
+"k": "i-kocka",
+"t": "Koliko pik vidiš?"
+},
+{
+"k": "i-vec",
+"t": "Kje je več?"
+},
+{
+"k": "i-manj",
+"t": "Kje je manj?"
+},
+{
+"k": "i-vsota",
+"t": "Koliko je skupaj?"
+},
+{
+"k": "i-manjka",
+"t": "Katero število manjka?"
+},
+{
+"k": "i-pari",
+"t": "Poišči pare!"
+},
+{
+"k": "i-nesodi",
+"t": "Kaj ne sodi zraven?"
+},
+{
+"k": "i-vzorec",
+"t": "Kaj pride naslednje?"
+},
+{
+"k": "i-senca",
+"t": "Čigava je ta senca?"
+},
+{
+"k": "i-zapomni",
+"t": "Zapomni si slike!"
+},
+{
+"k": "i-izginila",
+"t": "Katera slika je izginila?"
+},
+{
+"k": "i-zlogi",
+"t": "Koliko zlogov ima beseda? Ploskni za vsak zlog."
+},
+{
+"k": "i-preberi",
+"t": "Preberi besedo. Katera slika je to?"
+},
+{
+"k": "f-bravo",
+"t": "Bravo!"
+},
+{
+"k": "f-odlicno",
+"t": "Odlično!"
+},
+{
+"k": "f-super",
+"t": "Super!"
+},
+{
+"k": "f-takoje",
+"t": "Tako je!"
+},
+{
+"k": "f-poskusi",
+"t": "Skoraj! Poskusi še enkrat."
+},
+{
+"k": "f-hop",
+"t": "Hop, še višje!"
+},
+{
+"k": "f-visje",
+"t": "Vedno višje!"
+},
+{
+"k": "f-dobrodosel",
+"t": "Živijo! Plezamo naprej."
+},
+{
+"k": "z-hisa",
+"t": "Zdaj plezamo na hišo!"
+},
+{
+"k": "v-hisa",
+"t": "Na vrhu! Hiša je visoka deset metrov."
+},
+{
+"k": "z-drevo",
+"t": "Zdaj plezamo na drevo!"
+},
+{
+"k": "v-drevo",
+"t": "Na vrhu! Drevo je visoko trideset metrov."
+},
+{
+"k": "z-kip_svobode",
+"t": "Zdaj plezamo na Kip svobode v Ameriki!"
+},
+{
+"k": "v-kip_svobode",
+"t": "Na vrhu! Kip svobode je visok triindevetdeset metrov."
+},
+{
+"k": "z-piramida",
+"t": "Zdaj plezamo na piramido v Egiptu!"
+},
+{
+"k": "v-piramida",
+"t": "Na vrhu! Piramida je visoka sto devetintrideset metrov."
+},
+{
+"k": "z-eifflov_stolp",
+"t": "Zdaj plezamo na Eifflov stolp v Parizu!"
+},
+{
+"k": "v-eifflov_stolp",
+"t": "Na vrhu! Eifflov stolp je visok tristo trideset metrov."
+},
+{
+"k": "z-smarna_gora",
+"t": "Zdaj plezamo na Šmarno goro!"
+},
+{
+"k": "v-smarna_gora",
+"t": "Na vrhu! Šmarna gora je visoka šeststo devetinšestdeset metrov."
+},
+{
+"k": "z-neboticnik",
+"t": "Zdaj plezamo na najvišjo stavbo na svetu!"
+},
+{
+"k": "v-neboticnik",
+"t": "Na vrhu! Najvišja stavba na svetu je visoka osemsto osemindvajset metrov."
+},
+{
+"k": "z-triglav",
+"t": "Zdaj plezamo na Triglav, najvišjo goro v Sloveniji!"
+},
+{
+"k": "v-triglav",
+"t": "Na vrhu Triglava! Visok je dva tisoč osemsto štiriinšestdeset metrov."
+},
+{
+"k": "z-mont_blanc",
+"t": "Zdaj plezamo na Mont Blanc, najvišjo goro v Alpah!"
+},
+{
+"k": "v-mont_blanc",
+"t": "Na vrhu! Mont Blanc je visok štiri tisoč osemsto osem metrov."
+},
+{
+"k": "z-kilimandzaro",
+"t": "Zdaj plezamo na Kilimandžaro v Afriki!"
+},
+{
+"k": "v-kilimandzaro",
+"t": "Na vrhu! Kilimandžaro je visok pet tisoč osemsto petindevetdeset metrov."
+},
+{
+"k": "z-everest",
+"t": "Zdaj plezamo na Mount Everest, najvišjo goro na svetu!"
+},
+{
+"k": "v-everest",
+"t": "Na vrhu sveta! Mount Everest je visok osem tisoč osemsto devetinštirideset metrov."
+},
+{
+"k": "z-letalo",
+"t": "Skočimo na letalo!"
+},
+{
+"k": "v-letalo",
+"t": "Letalo leti enajst tisoč metrov visoko!"
+},
+{
+"k": "z-raketa",
+"t": "Z raketo letimo v vesolje!"
+},
+{
+"k": "v-raketa",
+"t": "Smo v vesolju! To je sto kilometrov visoko."
+},
+{
+"k": "z-luna",
+"t": "Zdaj letimo na Luno!"
+},
+{
+"k": "v-luna",
+"t": "Na Luni smo! Luna je tristo štiriinosemdeset tisoč kilometrov daleč."
+},
+{
+"k": "f-konec",
+"t": "Zlatorog je prišel do Lune! Kakšna dolga pot!"
+}
+]
