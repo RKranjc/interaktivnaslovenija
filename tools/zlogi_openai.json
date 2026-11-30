@@ -33,5 +33,13 @@
       "glas": "coral",
       "tempo": 1.12
     }
-  }
+  },
+  "test_slovenija": [
+    "Ljubljana je glavno mesto Slovenije.",
+    "Grintovec je visok 2558 metrov.",
+    "Sedem imen, ena reka: Trbuhovica, Obrh, Stržen, Rak, Pivka, Unica in Ljubljanica.",
+    "Kje je Kolpa?"
+  ],
+  "soniox_glasovi": [],
+  "soniox_hitrost": 1.0
 }

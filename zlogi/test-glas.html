@@ -21,7 +21,7 @@
 </head>
 <body>
 <h1>Zlogolov – primerjava glasov</h1>
-<p class="n">Isti zlogi, besede in stavki z več glasovi OpenAI (gpt-audio-1.5). V zadnjem stolpcu je za primerjavo zdajšnja Maya.</p>
+<p class="n">Isti zlogi, besede in stavki z različnimi glasovi. Prvi stolpec je OpenAI coral, nato glasovi Soniox (sx), v zadnjem stolpcu je Maya.</p>
 <div id="app">Nalagam …</div>
 <script>
 const audio = new Audio();
@@ -29,7 +29,9 @@ let cur = null;
 function play(btn, src) {
   if (cur) cur.classList.remove('on');
   cur = btn; btn.classList.add('on');
-  audio.src = src + '?v=' + Date.now(); audio.play();
+  audio.src = src + '?v=' + Date.now();
+  audio.play().catch(() => { btn.classList.remove('on'); btn.disabled = true; btn.textContent = '–'; });
+  audio.onerror = () => { btn.classList.remove('on'); btn.disabled = true; btn.textContent = '–'; };
   audio.onended = () => btn.classList.remove('on');
 }
 fetch('zvok_test/seznam.json?v=' + Date.now())
@@ -38,7 +40,7 @@ fetch('zvok_test/seznam.json?v=' + Date.now())
     const head = '<tr><th>Besedilo</th>' + glasovi.map(g => `<th>${g.replace(/-/g," ")}</th>`).join('') + '<th>Maya</th></tr>';
     const rows = fraze.map(([k, t]) => {
       const cells = glasovi.map(g => `<td><button onclick="play(this,'zvok_test/${g}/${k}.mp3')">▶</button></td>`).join('');
-      const maya = k.startsWith('s-') ? '<td><button class="maya" disabled>–</button></td>'
+      const maya = (k.startsWith('s-') || k.startsWith('m-')) ? '<td><button class="maya" disabled>–</button></td>'
         : `<td><button class="maya" onclick="play(this,'zvok/${k}.mp3')">▶</button></td>`;
       return `<tr><td class="t">${t}</td>${cells}${maya}</tr>`;
     }).join('');

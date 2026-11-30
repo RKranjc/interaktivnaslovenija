@@ -1,0 +1,27 @@
+name: Glas Soniox – test
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['tools/soniox_test.py', '.github/workflows/soniox-test.yml'] }
+permissions: { contents: write }
+concurrency: { group: soniox-test, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Posnemi
+        env:
+          SONIOX_API_KEY: ${{ secrets.SONIOX_API_KEY || secrets.SONIOX }}
+        run: |
+          if [ -z "$SONIOX_API_KEY" ]; then echo "::error::Ni ključa – shrani ga kot secret SONIOX_API_KEY"; exit 1; fi
+          pip install -q requests
+          python tools/soniox_test.py
+      - name: Shrani
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898281+github-actions[bot]@users.noreply.github.com"
+          git add zlogi/zvok_test
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Glas Soniox: testni posnetki"
+          for k in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((5 + k * 7)); done
+          exit 1
