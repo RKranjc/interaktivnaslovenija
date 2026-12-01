@@ -32,14 +32,18 @@ svg.i{width:60%;height:60%;fill:none;stroke:var(--line);stroke-width:2.4;stroke-
 /* ---------- nebo in svet ---------- */
 .sky{position:relative;overflow:hidden;background:linear-gradient(var(--s1,#a9dbf5),var(--s2,#eaf7ff))}
 .stars{position:absolute;inset:0;pointer-events:none;opacity:var(--st,0);transition:opacity 1s;background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 33% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 51% 28%,#fff,transparent),radial-gradient(2px 2px at 74% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 54%,#fff,transparent),radial-gradient(2px 2px at 22% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 78%,#fff,transparent),radial-gradient(2px 2px at 92% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 52%,#fff,transparent),radial-gradient(1.5px 1.5px at 42% 8%,#fff,transparent),radial-gradient(2px 2px at 58% 46%,#fff,transparent)}
-.mountains{position:absolute;left:-10%;width:120%;bottom:0;pointer-events:none;transition:transform 1s cubic-bezier(.4,0,.2,1),opacity 1s;opacity:.9}
-.world{position:absolute;left:0;right:0;bottom:0;height:0;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.mountains{position:absolute;left:-10%;width:120%;bottom:0;pointer-events:none;transition:opacity 1s;opacity:.9;will-change:transform}
+.world{position:absolute;left:0;right:0;bottom:0;height:0;will-change:transform}
 .w{position:absolute;translate:-50% 0;pointer-events:none}
 .w img{width:100%;display:block}
 .ground{position:absolute;left:-5%;right:-5%;height:60vh;background:url(../mat1/slike/travnik.webp) center 78%/cover;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
 .ledge{filter:drop-shadow(3px 6px 0 #3a281826)}
-.zr{position:absolute;z-index:5;translate:-50% 0;filter:drop-shadow(3px 5px 0 #3a281840)}
-.zr img{width:100%;display:block}
+.zr{position:absolute;z-index:5;translate:-50% 0;filter:drop-shadow(3px 5px 0 #3a281840);will-change:transform;transform-origin:50% 100%}
+.zr img{width:100%;display:block;transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
+.zr.air img{animation:none}
+@keyframes breathe{50%{transform:scale(1.02,.97)}}
+.dust{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.85;pointer-events:none;translate:-50% 50%;animation:dust .6s ease-out forwards}
+@keyframes dust{to{transform:translate(var(--dx),-14px) scale(1.8);opacity:0}}
 .bird{animation:fly 9s linear infinite}
 @keyframes fly{from{transform:translateX(-60vw)}to{transform:translateX(60vw)}}
 .drift{animation:drift2 14s ease-in-out infinite alternate}
@@ -125,7 +129,7 @@ svg.i{width:60%;height:60%;fill:none;stroke:var(--line);stroke-width:2.4;stroke-
 .claps{display:flex;gap:2px}.claps svg{width:26px;height:26px}
 .conf{position:fixed;top:-20px;width:14px;height:16px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards;border-radius:40% 60% 45% 55%}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){.conf,.burst{display:none}.opt.hint,.pick.hint,.homezr,.bird{animation:none}.world,.mountains{transition:none}}
+@media (prefers-reduced-motion:reduce){.conf,.burst{display:none}.opt.hint,.pick.hint,.homezr,.bird{animation:none}.zr img{animation:none}}
 @media (max-width:520px){.ibtn{width:46px;height:46px}.opt{min-width:68px;min-height:68px}.claps svg{width:18px;height:18px}.meter{width:36px}.meter i{width:22px;height:22px}.meter .me{width:32px;height:32px}.subj{font-size:19px}.subj svg{width:26px;height:26px}.banner img{height:46px}}
 </style>
 </head>
@@ -137,7 +141,7 @@ svg.i{width:60%;height:60%;fill:none;stroke:var(--line);stroke-width:2.4;stroke-
  <symbol id="i-clap" viewBox="0 0 24 24"><path d="M7 13.5 4.6 11a1.4 1.4 0 0 1 2-2l3.6 3.6M9 10.5l-3-3a1.4 1.4 0 0 1 2-2l4.6 4.6M11 8.2 9.6 6.8a1.4 1.4 0 0 1 2-2l5.2 5.2c2 2 2 5.2 0 7.2l-.6.6c-2 2-5.2 2-7.2 0L5.6 14.4a1.4 1.4 0 0 1 2-2"/><path d="M16.5 3.5l.7-1.6M19.4 5.2l1.5-.9M20.3 8.4l1.7.1"/></symbol>
  <symbol id="i-mat" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 8h4M9 6v4M14 8h3.5M7 15.5l3 3M10 15.5l-3 3M14 16h3.5M14 18.5h3.5"/></symbol>
  <symbol id="i-log" viewBox="0 0 24 24"><path d="M9.5 3.5h5v3a1.8 1.8 0 1 0 3.5 0v-.5h2.5v5h-.5a1.8 1.8 0 1 0 0 3.5h.5v5h-5v-.5a1.8 1.8 0 1 0-3.5 0v.5H3.5v-5h3a1.8 1.8 0 1 0 0-3.5h-3v-5h6z"/></symbol>
- <symbol id="i-slo" viewBox="0 0 24 24"><path d="M5 19.5 10.2 5h1.6L17 19.5M7.3 13.6h7.4"/><path d="M18.5 4.5c1.4.9 2 2.4 1.6 4"/></symbol>
+ <symbol id="i-slo" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M6 8.5c1.5 0 2.8.3 4 .9M6 11.5c1.5 0 2.8.3 4 .9M14 9.4c1.2-.6 2.5-.9 4-.9M14 12.4c1.2-.6 2.5-.9 4-.9"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.3.6-4.8 4.2 1.5 6.3L12 16.5l-5.7 3.3 1.5-6.3L3 9.3l6.3-.6z"/></symbol>
 </svg>
 
@@ -297,19 +301,39 @@ function buildWorld(){
  // znamenitosti, ki smo jih nedavno dosegli: stojijo ob poti, vrh v višini police
  for(let i=0;i<LM.length;i++){const k=AT[i];if(k<s-6||k>s)continue;placeLandmark(i,false)}
  W.insertAdjacentHTML('beforeend',`<div class="zr" id="zr" style="width:${px(G.zw)}"><img src="slike/zlatorog_pleza.webp" alt="Zlatorog" onerror="this.onerror=null;this.src='../mat1/slike/zlatorog.webp'"></div>`);
- placeZr(s,false);camera(false);
+ placeZr(s);camera(false);
 }
 function placeLandmark(i,rise){const k=AT[i],l=LM[i],W=$('world'),side=lx(k)<44?72:24;
  if(l.fly){W.insertAdjacentHTML('beforeend',`<div class="w lmk${rise?' rise':''}" data-lm="${i}" style="left:${side}%;bottom:${px(wy(k)+G.step*.1)};width:${px(Math.min(G.W*.4,G.H*.45))}"><img src="${l.img}" alt="${l.ime}"></div>`);return}
  const h=G.H*1.05,w=Math.min(G.W*.5,h*.9);
  W.insertAdjacentHTML('beforeend',`<div class="w lmk${rise?' rise':''}" data-lm="${i}" style="left:${side}%;bottom:${px(wy(k)-h+G.zw*.15)};width:${px(w)};height:${px(h)}"><img src="${l.img}" alt="${l.ime}" style="width:100%;height:100%;object-fit:contain;object-position:50% 0"></div>`)}
-function placeZr(k,anim){const z=$('zr');if(!z)return;const x=lx(k),b=wy(k)+G.lw*.08;
- if(anim){const x0=parseFloat(z.style.left)||x,b0=parseFloat(z.style.bottom)||b;
-  z.animate([{left:x0+'%',bottom:px(b0)},{left:(x0+x)/2+'%',bottom:px(b+G.step*.55),offset:.55},{left:x+'%',bottom:px(b)}],{duration:800,easing:'cubic-bezier(.3,.6,.4,1)'})}
- z.style.left=x+'%';z.style.bottom=px(b)}
-function camera(anim){const W=$('world');W.style.transition=anim?'':'none';W.style.transform=`translateY(${px(Math.max(0,wy(save.step)-G.H*.34))})`;
- const m=$('mtn');m.style.transition=anim?'':'none';const lift=Math.max(0,wy(save.step)-G.H*.34);m.style.transform=`translateY(${px(lift*.12)})`;m.style.opacity=Math.max(0,1-altAt(save.step)/9000);
- paintSky($('scene'),altAt(save.step));hud(anim)}
+// Zlatorog stoji na polici k (osnovni položaj; med skokom ga premika transform)
+function placeZr(k){const z=$('zr');if(!z)return;z.style.left=lx(k)+'%';z.style.bottom=px(wy(k)+G.lw*.08);z.style.transform=''}
+let camY=0;
+const camFor=k=>Math.max(0,wy(k)-G.H*.34);
+function setCam(y){camY=y;$('world').style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;$('mtn').style.transform=`translate3d(0,${(y*.12).toFixed(1)}px,0)`}
+function camera(anim){if(!anim)setCam(camFor(save.step));$('mtn').style.opacity=Math.max(0,1-altAt(save.step)/9000);paintSky($('scene'),altAt(save.step));hud(anim)}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+// skok: počep → let po loku (raztegne se) → pristanek (stisne se, prah); kamera sledi v istem ritmu
+function jumpTo(k){
+ const z=$('zr'),img=z.querySelector('img');if(!z)return Promise.resolve();
+ const x0=parseFloat(z.style.left)/100*G.W,b0=parseFloat(z.style.bottom),x1=lx(k)/100*G.W,b1=wy(k)+G.lw*.08;
+ img.style.scale=x1<x0-4?'-1 1':'1 1';             // obrne se v smer skoka (slika gleda desno)
+ const c0=camY,c1=camFor(k),peak=Math.max(G.step*.45,40),D=matchMedia('(prefers-reduced-motion:reduce)').matches?300:1050;
+ z.style.transform=`translate3d(${(x0-x1).toFixed(1)}px,${(b1-b0).toFixed(1)}px,0)`;z.style.left=lx(k)+'%';z.style.bottom=px(b1);z.classList.add('air');
+ return new Promise(res=>{const t0=performance.now();let landed=false,jumped=false;
+  const f=now=>{const T=Math.min(1,(now-t0)/D);let dx=x0-x1,db=b0-b1,sx=1,sy=1;
+   if(T<.16){const u=T/.16;sx=1+.12*Math.sin(u*Math.PI/2);sy=1-.18*Math.sin(u*Math.PI/2)}          // počep
+   else if(T<.86){const u=(T-.16)/.7,e=ease(u);dx=(x0-x1)*(1-e);db=(b0-b1)*(1-e)+peak*4*u*(1-u);   // let
+    const st=Math.sin(Math.min(1,u*1.6)*Math.PI);sx=1-.08*st;sy=1+.14*st;if(!jumped){jumped=true;sfx('jump')}}
+   else{const u=(T-.86)/.14;dx=0;db=0;const q=Math.sin(u*Math.PI);sx=1+.14*q;sy=1-.16*q;        // pristanek
+    if(!landed){landed=true;sfx('land');dust(x1,b1)}}
+   z.style.transform=`translate3d(${dx.toFixed(1)}px,${(-db).toFixed(1)}px,0) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+   const cu=Math.min(1,Math.max(0,(T-.12)/.82));setCam(c0+(c1-c0)*(cu*cu*(3-2*cu)));
+   if(T<1)requestAnimationFrame(f);else{z.style.transform='';z.classList.remove('air');setCam(c1);res()}};
+  requestAnimationFrame(f)})}
+function dust(x,b){const W=$('world');for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dust';
+ d.style.left=px(x+(i-3)*8);d.style.bottom=px(b);d.style.setProperty('--dx',px((i-3)*14));d.style.animationDelay=i*15+'ms';W.appendChild(d);setTimeout(()=>d.remove(),900)}}
 let shownAlt=null;
 function hud(anim){
  const s=save.step,i=Math.min(passed(s),LM.length-1),to=altAt(s),from=shownAlt==null||!anim?to:shownAlt,t0=performance.now();shownAlt=to;
@@ -369,7 +393,7 @@ async function done(r){
  for(let k=s+3;k<=Math.min(TOTAL,s+4);k++){if(W.querySelector(`[data-k="${k}"]`))continue;
   W.insertAdjacentHTML('beforeend',`<div class="w ledge" data-k="${k}" style="left:${lx(k)}%;bottom:${px(wy(k)-G.lw*.32)};width:${px(G.lw)}"><img src="slike/polica_${zone(altAt(k))}.webp" alt=""></div>`);
   for(const d of decorFor(k))W.insertAdjacentHTML('beforeend',`<div class="w ${d.cls}" style="left:${d.x}%;bottom:${px(wy(k)+d.dy)};width:${px(G.W*d.w)};opacity:${d.op||1}"><img src="slike/${d.img}.webp" alt=""></div>`)}
- await wait(250);sfx('jump');placeZr(s,true);setTimeout(()=>sfx('land'),760);camera(true);
+ await wait(200);camera(true);await jumpTo(s);
  const i=AT.indexOf(s);
  if(i>=0){await wait(700);return milestone(i,r)}
  await wait(900);if(alive(r))nextTask();
