@@ -1,8 +1,11 @@
 """Vzorci glasov Soniox za izbiro: vsak glas prebere isto besedilo -> igre/vzorci-glasov/<glas>.mp3."""
 import json, os, subprocess, sys, urllib.request
 
-KEY = os.environ['SONIOX_API_KEY']
-H = {'Authorization': f'Bearer {KEY}', 'Content-Type': 'application/json'}
+KEY = os.environ.get('SONIOX_API_KEY', '')
+if not KEY:
+    sys.exit('Ni API ključa: dodaj GitHub secret SONIOX.')
+# brez User-Agent Cloudflare zavrne zahtevo (napaka 1010)
+H = {'Authorization': f'Bearer {KEY}', 'Content-Type': 'application/json', 'User-Agent': 'interaktivnaslovenija/1.0'}
 BESEDILO = 'Bravo, tako je! Koliko jabolk je v košari? Kaj se začne na glas M, kot mama? Zlatorog pleza vedno višje.'
 
 # poskusi dobiti seznam vgrajenih glasov (ženski); sicer znan nabor

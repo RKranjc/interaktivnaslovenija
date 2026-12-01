@@ -19,7 +19,8 @@ def tts(text):
     if CFG.get('hitrost', 1.0) != 1.0:
         body['speed'] = CFG['hitrost']
     req = urllib.request.Request(URL, data=json.dumps(body).encode(), method='POST',
-                                 headers={'Authorization': f'Bearer {KEY}', 'Content-Type': 'application/json'})
+                                 headers={'Authorization': f'Bearer {KEY}', 'Content-Type': 'application/json',
+                                          'User-Agent': 'interaktivnaslovenija/1.0'})  # brez tega Cloudflare zavrne (1010)
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
