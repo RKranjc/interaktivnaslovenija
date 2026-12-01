@@ -1,5 +1,5 @@
 {
-  "opis": "Vedno višje: Zlatorog na vrhu s slovensko zastavo",
+  "opis": "Vedno višje: police, oblaki, gore, ptica, balon, satelit",
   "modeli": [
     "gpt-image-2.6-sunburst",
     "gpt-image-2.5-sunburst",
@@ -12,9 +12,7 @@
   ],
   "mapa": "igre/visje/slike",
   "znova": false,
-  "popravi": [
-    "zlatorog_vrh"
-  ],
+  "popravi": [],
   "slike": [
     {
       "ime": "kip_svobode",
@@ -73,6 +71,50 @@
       "ime": "zlatorog_vrh",
       "lik": "igre/mat1/slike/zlatorog.webp",
       "prompt": "the same white chamois with golden horns, now standing proudly on its hind legs, cheering with a big smile, holding up a small flag of Slovenia with one front leg: three horizontal stripes WHITE on top, BLUE in the middle, RED at the bottom"
+    },
+    {
+      "ime": "polica_trava",
+      "prompt": "a small floating platform ledge for a platform game: a flat chunk of earth with green grass and a few tiny flowers on top, brown earthy rocky underside, wide and short, side view"
+    },
+    {
+      "ime": "polica_skala",
+      "prompt": "a small floating platform ledge for a platform game: a flat grey rock ledge with a little moss on top, rocky underside, wide and short, side view"
+    },
+    {
+      "ime": "polica_sneg",
+      "prompt": "a small floating platform ledge for a platform game: a flat grey rock ledge covered with white snow on top, a few icicles below, wide and short, side view"
+    },
+    {
+      "ime": "polica_oblak",
+      "prompt": "a small fluffy white cloud shaped like a flat platform to stand on, wide and short, side view"
+    },
+    {
+      "ime": "polica_kamen",
+      "prompt": "a small floating space rock platform: a flat purple-grey asteroid chunk with small craters, wide and short, side view"
+    },
+    {
+      "ime": "gore",
+      "prompt": "a wide range of distant blue-grey alpine mountains with snowy peaks, seen from far away, a long horizontal strip, no sky, no ground below the mountains"
+    },
+    {
+      "ime": "oblak1",
+      "prompt": "a single big fluffy white cumulus cloud"
+    },
+    {
+      "ime": "oblak2",
+      "prompt": "a single long flat soft white cloud"
+    },
+    {
+      "ime": "ptica",
+      "prompt": "a small cute swallow bird flying, wings spread, side view facing right"
+    },
+    {
+      "ime": "balon",
+      "prompt": "a colourful hot air balloon with red and yellow stripes and a small wicker basket"
+    },
+    {
+      "ime": "satelit",
+      "prompt": "a small cute space satellite with two blue solar panels"
     }
   ]
 }
