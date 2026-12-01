@@ -576,10 +576,6 @@
 "t": "Poišči črko Ž."
 },
 {
-"k": "i-uvod",
-"t": "Pomagaj Zlatorogu plezati vedno višje, vsaka naloga ga pripelje višje!"
-},
-{
 "k": "i-kocka",
 "t": "Koliko pik vidiš?"
 },
@@ -664,119 +660,63 @@
 "t": "Živijo, plezamo naprej!"
 },
 {
-"k": "z-hisa",
-"t": "Zdaj plezamo na hišo!"
+"k": "k-hisa",
+"t": "Zdaj si visoko kot hiša, to je deset metrov!"
 },
 {
-"k": "v-hisa",
-"t": "Na vrhu smo, hiša je visoka deset metrov."
+"k": "k-drevo",
+"t": "Zdaj si visoko kot visoko drevo, trideset metrov!"
 },
 {
-"k": "z-drevo",
-"t": "Zdaj plezamo na drevo!"
+"k": "k-kip_svobode",
+"t": "Zdaj si visoko kot Kip svobode v Ameriki, triindevetdeset metrov!"
 },
 {
-"k": "v-drevo",
-"t": "Na vrhu smo, drevo je visoko trideset metrov."
+"k": "k-piramida",
+"t": "Zdaj si visoko kot piramida v Egiptu, sto devetintrideset metrov!"
 },
 {
-"k": "z-kip_svobode",
-"t": "Zdaj plezamo na Kip svobode v Ameriki!"
+"k": "k-eifflov_stolp",
+"t": "Zdaj si visoko kot Eifflov stolp v Parizu, tristo trideset metrov!"
 },
 {
-"k": "v-kip_svobode",
-"t": "Na vrhu smo, Kip svobode je visok triindevetdeset metrov."
+"k": "k-smarna_gora",
+"t": "Zdaj si visoko kot Šmarna gora, šeststo devetinšestdeset metrov!"
 },
 {
-"k": "z-piramida",
-"t": "Zdaj plezamo na piramido v Egiptu!"
+"k": "k-neboticnik",
+"t": "Zdaj si visoko kot najvišja stavba na svetu, osemsto osemindvajset metrov!"
 },
 {
-"k": "v-piramida",
-"t": "Na vrhu smo, piramida je visoka sto devetintrideset metrov."
+"k": "k-triglav",
+"t": "Zdaj si visoko kot Triglav, naša najvišja gora, dva tisoč osemsto štiriinšestdeset metrov!"
 },
 {
-"k": "z-eifflov_stolp",
-"t": "Zdaj plezamo na Eifflov stolp v Parizu!"
+"k": "k-mont_blanc",
+"t": "Zdaj si visoko kot Mont Blanc, najvišja gora v Alpah!"
 },
 {
-"k": "v-eifflov_stolp",
-"t": "Na vrhu smo, Eifflov stolp je visok tristo trideset metrov."
+"k": "k-kilimandzaro",
+"t": "Zdaj si visoko kot Kilimandžaro, najvišja gora v Afriki!"
 },
 {
-"k": "z-smarna_gora",
-"t": "Zdaj plezamo na Šmarno goro!"
+"k": "k-everest",
+"t": "Zdaj si visoko kot Mount Everest, najvišja gora na svetu, skoraj devet tisoč metrov!"
 },
 {
-"k": "v-smarna_gora",
-"t": "Na vrhu smo, Šmarna gora je visoka šeststo devetinšestdeset metrov."
+"k": "k-letalo",
+"t": "Zdaj si tako visoko, kot letijo letala, enajst tisoč metrov!"
 },
 {
-"k": "z-neboticnik",
-"t": "Zdaj plezamo na najvišjo stavbo na svetu!"
+"k": "k-raketa",
+"t": "Zdaj si v vesolju, sto kilometrov visoko!"
 },
 {
-"k": "v-neboticnik",
-"t": "Na vrhu smo, najvišja stavba na svetu je visoka osemsto osemindvajset metrov."
-},
-{
-"k": "z-triglav",
-"t": "Zdaj plezamo na Triglav, najvišjo goro v Sloveniji!"
-},
-{
-"k": "v-triglav",
-"t": "Na vrhu Triglava smo, visok je dva tisoč osemsto štiriinšestdeset metrov."
-},
-{
-"k": "z-mont_blanc",
-"t": "Zdaj plezamo na Mont Blanc, najvišjo goro v Alpah!"
-},
-{
-"k": "v-mont_blanc",
-"t": "Na vrhu smo, Mont Blanc je visok štiri tisoč osemsto osem metrov."
-},
-{
-"k": "z-kilimandzaro",
-"t": "Zdaj plezamo na Kilimandžaro v Afriki!"
-},
-{
-"k": "v-kilimandzaro",
-"t": "Na vrhu smo, Kilimandžaro je visok pet tisoč osemsto petindevetdeset metrov."
-},
-{
-"k": "z-everest",
-"t": "Zdaj plezamo na Mount Everest, najvišjo goro na svetu!"
-},
-{
-"k": "v-everest",
-"t": "Na vrhu sveta smo, Mount Everest je visok osem tisoč osemsto devetinštirideset metrov."
-},
-{
-"k": "z-letalo",
-"t": "Skočimo na letalo!"
-},
-{
-"k": "v-letalo",
-"t": "Letalo leti enajst tisoč metrov visoko!"
-},
-{
-"k": "z-raketa",
-"t": "Z raketo letimo v vesolje!"
-},
-{
-"k": "v-raketa",
-"t": "Smo v vesolju, to je sto kilometrov visoko."
-},
-{
-"k": "z-luna",
-"t": "Zdaj letimo na Luno!"
-},
-{
-"k": "v-luna",
-"t": "Na Luni smo, Luna je tristo štiriinosemdeset tisoč kilometrov daleč."
-},
-{
-"k": "f-konec",
+"k": "k-luna",
 "t": "Zlatorog je prišel do Lune, kakšna dolga pot!"
+},
+{
+"k": "i-uvod",
+"t": "Zlatorog pleza vedno višje, reši nalogo in skoči na naslednjo polico!"
 }
 ]
