@@ -1,0 +1,20 @@
+name: Soniox – vzorci glasov
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['tools/soniox_vzorci.py', '.github/workflows/soniox-vzorci.yml'] }
+permissions: { contents: write }
+jobs:
+  vzorci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Vzorci
+        env: { SONIOX_API_KEY: '${{ secrets.SONIOX }}' }
+        run: python tools/soniox_vzorci.py
+      - name: Shrani
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898281+github-actions[bot]@users.noreply.github.com"
+          git add igre/vzorci-glasov; git diff --cached --quiet && exit 0
+          git commit -q -m "Soniox: vzorci glasov"
+          for k in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
