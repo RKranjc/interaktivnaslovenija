@@ -241,9 +241,9 @@ const wimg=w=>Z+w.id+'.png';
 
 // ---------- shranjevanje ----------
 let save={step:0};
-try{save=Object.assign(save,JSON.parse(localStorage.getItem('visje-v2')||'{}'))}catch(e){}
+try{save=Object.assign(save,JSON.parse(localStorage.getItem('visje-v3')||'{}'))}catch(e){}
 Object.defineProperty(save,'lm',{get(){return Math.min(passed(this.step),LM.length-1)},enumerable:false}); // težavnost nalog
-const store=()=>{try{localStorage.setItem('visje-v2',JSON.stringify({step:save.step,music:save.music}))}catch(e){}};
+const store=()=>{try{localStorage.setItem('visje-v3',JSON.stringify({step:save.step,music:save.music}))}catch(e){}};
 
 // ---------- zvok ----------
 let actx=null,SPR=null,SPRI=null,sprRaw=null,TXT={},seq=0,cur=null,voice=null;
@@ -522,6 +522,13 @@ const T={
 
 
 $('go').onclick=start;
+function reset(){save.step=0;store();home()}
+if(/[?&]znova\b/.test(location.search)){save.step=0;store();history.replaceState(null,'',location.pathname)}
+{let t;const h=document.querySelector('#home h1');h.style.webkitTouchCallout='none';
+ h.addEventListener('pointerdown',()=>{t=setTimeout(()=>{if(confirmReset())reset()},2000)});
+ ['pointerup','pointerleave','pointercancel'].forEach(e=>h.addEventListener(e,()=>clearTimeout(t)))}
+function confirmReset(){const w=$('where');w.innerHTML='<span>Začnem od začetka?</span><button class="pill pp" id="rsy" style="min-height:48px;font-size:22px">Da</button><button class="pill pp" id="rsn" style="min-height:48px;font-size:22px;--bg:var(--card)">Ne</button>';
+ $('rsy').onclick=reset;$('rsn').onclick=home;return false}
 $('back').onclick=home;
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('game').classList.contains('on'))buildWorld()},150)});
 home();
